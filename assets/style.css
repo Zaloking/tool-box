@@ -71,6 +71,17 @@ h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.1; }
 .tool .about { margin-top: .9rem; }
 .tool .more { margin-top: 1.25rem; }
 
+/* 작은 칸 두 줄 */
+.tray {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start;
+  gap: clamp(3rem, 6vw, 4.5rem) clamp(1.75rem, 4vw, 3.25rem); margin-top: clamp(3.75rem, 7vw, 5.25rem);
+}
+.tray .tool { display: block; }
+.tray .recess { display: block; margin-bottom: 2.75rem; }
+.tray .recess img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0; }
+.tray .tool h2 { font-size: clamp(2rem, 3.4vw, 2.7rem); }
+.tray .about { max-width: 32rem; }
+
 /* 받기 버튼 */
 .gets { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
 .get {
@@ -107,6 +118,8 @@ footer { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding: 1.75rem 0 3re
 .views button[aria-pressed="true"] { background: var(--chalk); border-color: var(--chalk); color: var(--foam); }
 .caption { margin-top: .9rem; color: var(--chalk-soft); min-height: 1.7em; }
 
+.caption.below { margin-top: 2.4rem; }
+
 .part { padding-top: clamp(3rem, 6vw, 4.5rem); }
 .part h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
 .note { margin-top: .75rem; color: var(--chalk-soft); }
@@ -124,7 +137,7 @@ footer { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding: 1.75rem 0 3re
   .wrap { width: min(100% - 1.5rem, 1200px); }
   .top { padding: 2rem .25rem 1.25rem; }
   .drawer { border-width: 8px; border-radius: 18px; }
-  .tool, .empty, .intro, .can { grid-template-columns: minmax(0, 1fr); }
+  .tool, .tray, .empty, .intro, .can { grid-template-columns: minmax(0, 1fr); }
   .tool .recess { margin-bottom: 1.1rem; }
   .empty { gap: 1.25rem; }
   .know > div { grid-template-columns: minmax(0, 1fr); }
