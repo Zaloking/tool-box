@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-hour="5">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI MEDIA | TOOL-BOX</title>
 <meta name="description" content="글로 적으면 AI가 사진이나 영상을 만들어 주는 웹 서비스예요.">
 <meta property="og:type" content="website">
@@ -10,55 +10,68 @@
 <meta property="og:description" content="글로 적으면 AI가 사진이나 영상을 만들어 주는 웹 서비스예요.">
 <meta property="og:url" content="https://zaloking.github.io/tool-box/ai-media/">
 <meta property="og:image" content="https://zaloking.github.io/tool-box/images/ai-media.jpg">
-<meta name="theme-color" content="#1f5f63">
+<meta name="theme-color" content="#040617">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sunflower:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/home.css?v=2">
+<link rel="stylesheet" href="../assets/page.css?v=2">
+<!-- 물을 그릴 수 있는 기기에서만 움직이는 화면을 쓴다 -->
+<script>if (window.WebGL2RenderingContext) document.documentElement.classList.add('gl');</script>
 </head>
-<body>
-<header class="wrap">
-  <a class="back" href="../">TOOL-BOX</a>
-  <div class="intro">
-    <h1>AI MEDIA</h1>
-    <div>
-      <p>글로 적으면 AI가 사진이나 영상을 만들어 주는 웹 서비스예요. 가지고 있는 사진을 고치거나 움직이게 할 수도 있어요.</p>
-      <div class="gets">
-        <a class="get" href="https://jayland.duckdns.org:1614/" target="_blank" rel="noopener"><b>AI MEDIA 열기</b><span>새 창, 로그인 필요</span></a>
+<body class="page">
+<main>
+<div class="film"><div class="stage">
+  <canvas aria-hidden="true"></canvas>
+  <a class="back glass late" href="../">TOOL-BOX</a>
+
+  <!-- data-side: 화면이 놓이는 쪽(1 오른쪽, -1 왼쪽). 첫 화면에서 이 프로그램이 놓인 쪽과 맞춘다 -->
+  <section class="scene late" data-side="1">
+    <div class="words">
+      <h1>AI MEDIA</h1>
+      <div class="panel">
+        <p class="tell">글로 적으면 AI가 사진이나 영상을 만들어 주는 웹 서비스예요. 가지고 있는 사진을 고치거나 움직이게 할 수도 있어요.</p>
+        <div class="gets">
+          <a class="get" href="https://jayland.duckdns.org:1614/" target="_blank" rel="noopener">AI MEDIA 열기<span>새 창, 로그인 필요</span></a>
+        </div>
+        <p class="more"><a href="#can">할 수 있는 일 보기</a></p>
       </div>
     </div>
-  </div>
-</header>
-
-<main class="wrap drawer">
-  <figure>
-    <div class="recess"><img src="../images/ai-media.jpg" width="1600" height="1000" alt="벚꽃길, 강아지, 바다, 운동화, 음식, 고양이, 노을, 머그잔 그림 모음"></div>
-    <figcaption class="caption below">모두 AI MEDIA로 만든 예시 그림이에요. 실제로 찍은 사진이 아니에요.</figcaption>
-  </figure>
-
-  <section class="part">
-    <h2>할 수 있는 일</h2>
-    <div class="can">
-      <div><h3>글로 만들기</h3><p>만들고 싶은 장면을 적고 비율과 스타일을 고르면 사진이나 영상을 만들어요.</p></div>
-      <div><h3>사진 고치기</h3><p>사진을 올려 배경을 지우거나, 적은 대로 바꿔요.</p></div>
-      <div><h3>사진을 영상으로</h3><p>그림 한 장을 움직이는 영상으로 만들고 효과음을 넣어요.</p></div>
-      <div><h3>아이디어에서 시작하기</h3><p>제품, 음식, 배경화면 같은 용도별 예시를 골라 그대로 만들어 봐요.</p></div>
+    <div class="view"><img class="pic" src="../images/ai-media.jpg" width="1600" height="1000" alt="벚꽃길, 강아지, 바다, 운동화, 음식, 고양이, 노을, 머그잔 그림 모음"></div>
+    <div class="viewer glass">
+      <p aria-live="polite">모두 AI MEDIA로 만든 예시 그림이에요. 실제로 찍은 사진이 아니에요.</p>
     </div>
   </section>
+</div></div>
 
-  <section class="part">
-    <h2>열기 전에 확인하세요</h2>
-    <dl class="know">
-      <div><dt>계정</dt><dd>로그인해야 쓸 수 있어요. 가입하려면 관리자에게 받은 초대 코드가 필요해요.</dd></div>
-      <div><dt>AI 생성 표시</dt><dd>만든 사진과 영상 파일 안에는 AI로 만들었다는 정보가 들어가요.</dd></div>
-      <div><dt>설치</dt><dd>설치할 것 없이 브라우저에서 바로 써요. 서버가 꺼져 있을 때는 열리지 않아요.</dd></div>
-    </dl>
-  </section>
+<section class="part" id="can">
+  <h2>할 수 있는 일</h2>
+  <div class="can">
+    <div><h3>글로 만들기</h3><p>만들고 싶은 장면을 적고 비율과 스타일을 고르면 사진이나 영상을 만들어요.</p></div>
+    <div><h3>사진 고치기</h3><p>사진을 올려 배경을 지우거나, 적은 대로 바꿔요.</p></div>
+    <div><h3>사진을 영상으로</h3><p>그림 한 장을 움직이는 영상으로 만들고 효과음을 넣어요.</p></div>
+    <div><h3>아이디어에서 시작하기</h3><p>제품, 음식, 배경화면 같은 용도별 예시를 골라 그대로 만들어 봐요.</p></div>
+  </div>
+</section>
+
+<section class="part check">
+  <h2>열기 전에 확인하세요</h2>
+  <dl class="know">
+    <div><dt>계정</dt><dd>로그인해야 쓸 수 있어요. 가입하려면 관리자에게 받은 초대 코드가 필요해요.</dd></div>
+    <div><dt>AI 생성 표시</dt><dd>만든 사진과 영상 파일 안에는 AI로 만들었다는 정보가 들어가요.</dd></div>
+    <div><dt>설치</dt><dd>설치할 것 없이 브라우저에서 바로 써요. 서버가 꺼져 있을 때는 열리지 않아요.</dd></div>
+  </dl>
+</section>
 </main>
 
-<footer class="wrap">
+<footer>
   <a href="../">TOOL-BOX 처음으로</a>
 </footer>
+
+<script src="../assets/water.js?v=2" onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="../assets/sea.js?v=2" onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="../assets/page.js?v=2" onerror="document.documentElement.classList.remove('gl')"></script>
 </body>
 </html>
