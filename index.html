@@ -11,11 +11,12 @@
 <meta property="og:url" content="https://zaloking.github.io/tool-box/">
 <meta property="og:image" content="https://zaloking.github.io/tool-box/images/ai-editor.png">
 <meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sunflower:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/home.css?v=2">
 <!-- 물을 그릴 수 있는 기기에서만 움직이는 화면을 쓴다. 아니면 프로그램이 차례로 쌓인 화면이 나온다 -->
 <script>if (window.WebGL2RenderingContext) document.documentElement.classList.add('gl');</script>
 </head>
@@ -118,8 +119,9 @@
   <footer><a href="https://github.com/Zaloking/tool-box">깃허브에서 tool-box 보기</a></footer>
 </section>
 
-<script src="assets/water.js" onerror="document.documentElement.classList.remove('gl')"></script>
-<script src="assets/home.js" onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="assets/water.js?v=2" onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="assets/sea.js?v=2" onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="assets/home.js?v=2" onerror="document.documentElement.classList.remove('gl')"></script>
 <script src="assets/releases.js"></script>
 </body>
 </html>
