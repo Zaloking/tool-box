@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOOL-BOX</title>
+<meta name="description" content="직접 만든 프로그램을 모아 둔 공구함이에요. 필요한 것을 골라 받아 쓰세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TOOL-BOX">
+<meta property="og:description" content="직접 만든 프로그램을 모아 둔 공구함이에요. 필요한 것을 골라 받아 쓰세요.">
+<meta property="og:url" content="https://zaloking.github.io/tool-box/">
+<meta property="og:image" content="https://raw.githubusercontent.com/Zaloking/ai-editor/main/images/02-edit.png">
+<meta name="theme-color" content="#1f5f63">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/releases.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <h1>TOOL-BOX</h1>
+  <p>직접 만든 프로그램을 모아 둔 공구함이에요. 필요한 것을 골라 받아 쓰세요.</p>
+</header>
+
+<main class="wrap drawer">
+  <!-- 프로그램을 더할 때: 아래 article을 복사해 바꾸고, 프로젝트명/index.html을 만든다 -->
+  <article class="tool">
+    <a class="recess" href="ai-editor/" aria-label="AI 편집기 자세히 보기">
+      <img src="https://raw.githubusercontent.com/Zaloking/ai-editor/main/images/02-edit.png" width="1600" height="1000" alt="AI 편집기의 편집 화면. 위에는 모니터, 아래에는 타임라인이 있어요.">
+    </a>
+    <div>
+      <h2><a href="ai-editor/">AI 편집기</a></h2>
+      <p class="about">프리미어 프로 방식으로 영상을 편집하는 프로그램이에요. 받아 적기, 자막, 번역 같은 AI 기능이 내 기기 안에서 돌아가고, 말로 편집을 시킬 수도 있어요.</p>
+      <div class="gets">
+        <a class="get" data-repo="Zaloking/ai-editor" data-tag="v" data-file=".exe" href="https://github.com/Zaloking/ai-editor/releases/download/v1.1.17/AI-Editor-Setup-1.1.17.exe"><b>윈도우용 받기</b><span>1.1.17, 약 946MB</span></a>
+        <a class="get" data-repo="Zaloking/ai-editor" data-tag="android-v" data-file=".apk" href="https://github.com/Zaloking/ai-editor/releases/download/android-v1.1.0/AI-Editor-Android-1.1.0.apk"><b>안드로이드용 받기</b><span>1.1.0, 약 1.4GB</span></a>
+      </div>
+      <p class="more"><a href="ai-editor/">AI 편집기 자세히 보기</a></p>
+    </div>
+  </article>
+
+  <section class="empty">
+    <svg viewBox="0 0 640 224" aria-hidden="true">
+      <defs>
+        <filter id="cut" x="-5%" y="-10%" width="110%" height="120%">
+          <feOffset in="SourceAlpha" dy="6"/><feGaussianBlur stdDeviation="3.5" result="b"/>
+          <feComposite in="SourceAlpha" in2="b" operator="out" result="edge"/>
+          <feFlood flood-color="#4a2e00" flood-opacity=".75"/><feComposite in2="edge" operator="in" result="shade"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge>
+        </filter>
+        <mask id="wrench"><rect width="640" height="210" fill="#fff"/><circle cx="50" cy="152" r="19"/><path d="M640 132h-62l-14 20 14 20h62z"/></mask>
+      </defs>
+      <g fill="#ffc62b">
+        <g filter="url(#cut)">
+          <rect x="8" y="30" width="128" height="46" rx="17"/><path d="M130 40h22l8 6v14l-8 6h-22z"/><rect x="156" y="47" width="122" height="12"/><path d="M274 47l22-6h18v24h-18l-22-6z"/>
+        </g>
+        <g filter="url(#cut)">
+          <rect x="362" y="42" width="190" height="24" rx="12"/><path d="M546 16q0-8 8-8h28q8 0 8 8l-5 14v42l9 27q-20 4-38-6-9-6-10-21z"/>
+        </g>
+        <g filter="url(#cut)" transform="translate(0 14)"><g mask="url(#wrench)">
+          <circle cx="50" cy="152" r="40"/><path d="M78 138h470v28H78z"/><circle cx="580" cy="152" r="46"/>
+        </g></g>
+      </g>
+    </svg>
+    <p>아직 비어 있는 자리예요. 새 프로그램이 나오면 여기에 들어와요.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="https://github.com/Zaloking/tool-box">깃허브에서 tool-box 보기</a>
+</footer>
+</body>
+</html>
