@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-hour="2">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>발자취 | TOOL-BOX</title>
 <meta name="description" content="구글 지도 타임라인에서 내보낸 기록을 지도 위에서 시간 순서대로 재생하는 윈도우 프로그램이에요.">
 <meta property="og:type" content="website">
@@ -10,67 +10,80 @@
 <meta property="og:description" content="구글 지도 타임라인에서 내보낸 기록을 지도 위에서 시간 순서대로 재생하는 윈도우 프로그램이에요.">
 <meta property="og:url" content="https://zaloking.github.io/tool-box/footprints/">
 <meta property="og:image" content="https://zaloking.github.io/tool-box/images/footprints-play.jpg">
-<meta name="theme-color" content="#1f5f63">
+<meta name="theme-color" content="#1473d4">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/releases.js" defer></script>
-<script src="../assets/views.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sunflower:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/home.css?v=2">
+<link rel="stylesheet" href="../assets/page.css?v=2">
+<!-- 물을 그릴 수 있는 기기에서만 움직이는 화면을 쓴다 -->
+<script>if (window.WebGL2RenderingContext) document.documentElement.classList.add('gl');</script>
 </head>
-<body>
-<header class="wrap">
-  <a class="back" href="../">TOOL-BOX</a>
-  <div class="intro">
-    <h1>발자취</h1>
-    <div>
-      <p>구글 지도 타임라인에서 내보낸 기록을 지도 위에서 시간 순서대로 재생하는 프로그램이에요. 위치 기록은 내 컴퓨터 안에서만 읽어요.</p>
-      <div class="gets">
-        <a class="get" data-repo="Zaloking/footprints" data-tag="v" data-file=".msi" href="https://github.com/Zaloking/footprints/releases/download/v1.0.0/Footprints-1.0.0-x64.msi"><b>윈도우용 받기</b><span>1.0.0, 약 57MB</span></a>
+<body class="page">
+<main>
+<div class="film"><div class="stage">
+  <canvas aria-hidden="true"></canvas>
+  <a class="back glass" href="../">TOOL-BOX</a>
+
+  <!-- data-side: 화면이 놓이는 쪽(1 오른쪽, -1 왼쪽). 첫 화면에서 이 프로그램이 놓인 쪽과 맞춘다 -->
+  <section class="scene" data-side="-1">
+    <div class="words">
+      <h1>발자취</h1>
+      <div class="panel">
+        <p class="tell">구글 지도 타임라인에서 내보낸 기록을 지도 위에서 시간 순서대로 재생하는 프로그램이에요. 위치 기록은 내 컴퓨터 안에서만 읽어요.</p>
+        <div class="gets">
+          <a class="get" data-repo="Zaloking/footprints" data-tag="v" data-file=".msi" href="https://github.com/Zaloking/footprints/releases/download/v1.0.0/Footprints-1.0.0-x64.msi">윈도우용 받기<span>1.0.0, 약 57MB</span></a>
+        </div>
+        <p class="more"><a href="#can">할 수 있는 일 보기</a></p>
       </div>
     </div>
+    <div class="view"><img class="pic" src="../images/footprints-play.jpg" width="1600" height="1000" alt="서울 지도 위에 이동 수단마다 다른 색으로 그려진 경로"></div>
+    <div class="viewer glass">
+      <p aria-live="polite">다닌 길이 이동 수단마다 다른 색으로 그려져요.</p>
+      <div class="views" role="group" aria-label="화면 고르기">
+        <button type="button" aria-pressed="true" data-img="../images/footprints-play.jpg" data-alt="서울 지도 위에 이동 수단마다 다른 색으로 그려진 경로" data-text="다닌 길이 이동 수단마다 다른 색으로 그려져요.">재생</button>
+        <button type="button" aria-pressed="false" data-img="../images/footprints-stats.jpg" data-alt="이동한 거리와 날짜별 막대그래프가 있는 통계 화면" data-text="이동한 거리와 들른 장소, 가장 많이 움직인 날을 봐요.">통계</button>
+        <button type="button" aria-pressed="false" data-img="../images/footprints-places.jpg" data-alt="오래 머문 순서로 늘어놓은 장소 목록" data-text="오래 머문 곳부터 차례로 보고, 누르면 지도에서 찾아가요.">장소</button>
+        <button type="button" aria-pressed="false" data-img="../images/footprints-view.jpg" data-alt="지도 모양과 경로 색을 고르는 보기 설정" data-text="지도 모양, 경로 색, 선 굵기를 바꾸고 히트맵을 켜요.">보기 설정</button>
+        <button type="button" aria-pressed="false" data-img="../images/footprints-export.jpg" data-alt="영상, GIF, 그림, GPX를 고르는 내보내기 창" data-text="재생하는 모습을 영상이나 GIF로 남겨요.">내보내기</button>
+      </div>
+    </div>
+  </section>
+</div></div>
+
+<p class="note under">화면 속 기록은 지어낸 예시예요. 지도: OpenFreeMap, © OpenMapTiles, 데이터 © OpenStreetMap 기여자</p>
+
+<section class="part" id="can">
+  <h2>할 수 있는 일</h2>
+  <div class="can">
+    <div><h3>지나온 길 재생</h3><p>기간을 고르고 재생을 누르면 그날 다닌 순서대로 길이 이어져요. 머문 시간과 빈 시간은 빨리 넘겨요.</p></div>
+    <div><h3>여러 파일을 하나로</h3><p>안드로이드와 아이폰에서 내보낸 파일, 예전 Takeout zip을 읽고, 여러 개를 넣으면 합쳐서 보여 줘요.</p></div>
+    <div><h3>통계와 달력</h3><p>이동 수단별 거리와 집에서 가장 멀리 간 곳을 보고, 달력에서 하루를 눌러 그날을 재생해요.</p></div>
+    <div><h3>영상으로 남기기</h3><p>MP4 영상, GIF, 지금 화면 그림, GPX 경로로 내보내요.</p></div>
   </div>
-</header>
+</section>
 
-<main class="wrap drawer">
-  <figure>
-    <div class="recess"><img id="shot" src="../images/footprints-play.jpg" width="1600" height="1000" alt="서울 지도 위에 이동 수단마다 다른 색으로 그려진 경로"></div>
-    <div class="views" role="group" aria-label="화면 고르기">
-      <button type="button" aria-pressed="true" data-img="../images/footprints-play.jpg" data-alt="서울 지도 위에 이동 수단마다 다른 색으로 그려진 경로" data-text="다닌 길이 이동 수단마다 다른 색으로 그려져요.">재생</button>
-      <button type="button" aria-pressed="false" data-img="../images/footprints-stats.jpg" data-alt="이동한 거리와 날짜별 막대그래프가 있는 통계 화면" data-text="이동한 거리와 들른 장소, 가장 많이 움직인 날을 봐요.">통계</button>
-      <button type="button" aria-pressed="false" data-img="../images/footprints-places.jpg" data-alt="오래 머문 순서로 늘어놓은 장소 목록" data-text="오래 머문 곳부터 차례로 보고, 누르면 지도에서 찾아가요.">장소</button>
-      <button type="button" aria-pressed="false" data-img="../images/footprints-view.jpg" data-alt="지도 모양과 경로 색을 고르는 보기 설정" data-text="지도 모양, 경로 색, 선 굵기를 바꾸고 히트맵을 켜요.">보기 설정</button>
-      <button type="button" aria-pressed="false" data-img="../images/footprints-export.jpg" data-alt="영상, GIF, 그림, GPX를 고르는 내보내기 창" data-text="재생하는 모습을 영상이나 GIF로 남겨요.">내보내기</button>
-    </div>
-    <figcaption class="caption" id="caption" aria-live="polite">다닌 길이 이동 수단마다 다른 색으로 그려져요.</figcaption>
-  </figure>
-  <p class="note">화면 속 기록은 지어낸 예시예요. 지도: OpenFreeMap, © OpenMapTiles, 데이터 © OpenStreetMap 기여자</p>
-
-  <section class="part">
-    <h2>할 수 있는 일</h2>
-    <div class="can">
-      <div><h3>지나온 길 재생</h3><p>기간을 고르고 재생을 누르면 그날 다닌 순서대로 길이 이어져요. 머문 시간과 빈 시간은 빨리 넘겨요.</p></div>
-      <div><h3>여러 파일을 하나로</h3><p>안드로이드와 아이폰에서 내보낸 파일, 예전 Takeout zip을 읽고, 여러 개를 넣으면 합쳐서 보여 줘요.</p></div>
-      <div><h3>통계와 달력</h3><p>이동 수단별 거리와 집에서 가장 멀리 간 곳을 보고, 달력에서 하루를 눌러 그날을 재생해요.</p></div>
-      <div><h3>영상으로 남기기</h3><p>MP4 영상, GIF, 지금 화면 그림, GPX 경로로 내보내요.</p></div>
-    </div>
-  </section>
-
-  <section class="part">
-    <h2>받기 전에 확인하세요</h2>
-    <dl class="know">
-      <div><dt>윈도우 PC</dt><dd>64비트 Windows 10(1607) 이상이 필요해요. 관리자 권한 없이 내 계정에 설치돼요. 지도 화면에 쓰는 WebView2는 Windows 11과 최신 Windows 10에 들어 있어요.</dd></div>
-      <div><dt>타임라인 파일</dt><dd>구글 지도 타임라인에서 내보낸 파일이 필요해요. 받는 방법은 프로그램 안에 적혀 있고, 파일이 없으면 예시 데이터로 먼저 써 볼 수 있어요.</dd></div>
-      <div><dt>인터넷</dt><dd>지도 그림을 받을 때 필요해요. 기록 파일은 보내지 않지만, 보고 있는 지역의 지도 조각을 OpenFreeMap에서 받아 와요.</dd></div>
-      <div><dt>"Windows의 PC 보호" 창</dt><dd>유료 인증서 서명이 없어서 처음에 한 번 물어볼 수 있어요. [추가 정보]를 누른 다음 [실행]을 누르세요. "스마트 앱 컨트롤"이 켜진 PC에는 설치할 수 없어요.</dd></div>
-    </dl>
-  </section>
+<section class="part check">
+  <h2>받기 전에 확인하세요</h2>
+  <dl class="know">
+    <div><dt>윈도우 PC</dt><dd>64비트 Windows 10(1607) 이상이 필요해요. 관리자 권한 없이 내 계정에 설치돼요. 지도 화면에 쓰는 WebView2는 Windows 11과 최신 Windows 10에 들어 있어요.</dd></div>
+    <div><dt>타임라인 파일</dt><dd>구글 지도 타임라인에서 내보낸 파일이 필요해요. 받는 방법은 프로그램 안에 적혀 있고, 파일이 없으면 예시 데이터로 먼저 써 볼 수 있어요.</dd></div>
+    <div><dt>인터넷</dt><dd>지도 그림을 받을 때 필요해요. 기록 파일은 보내지 않지만, 보고 있는 지역의 지도 조각을 OpenFreeMap에서 받아 와요.</dd></div>
+    <div><dt>"Windows의 PC 보호" 창</dt><dd>유료 인증서 서명이 없어서 처음에 한 번 물어볼 수 있어요. [추가 정보]를 누른 다음 [실행]을 누르세요. "스마트 앱 컨트롤"이 켜진 PC에는 설치할 수 없어요.</dd></div>
+  </dl>
+</section>
 </main>
 
-<footer class="wrap">
+<footer>
   <a href="../">TOOL-BOX 처음으로</a>
   <a href="https://github.com/Zaloking/footprints/releases">모든 버전</a>
 </footer>
+
+<script src="../assets/water.js?v=2" onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="../assets/sea.js?v=2" onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="../assets/page.js?v=2" onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="../assets/releases.js"></script>
 </body>
 </html>
