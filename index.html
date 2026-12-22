@@ -2,125 +2,124 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TOOL-BOX</title>
 <meta name="description" content="직접 만든 프로그램을 모아 둔 공구함이에요. 필요한 것을 골라 받아 쓰세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TOOL-BOX">
 <meta property="og:description" content="직접 만든 프로그램을 모아 둔 공구함이에요. 필요한 것을 골라 받아 쓰세요.">
 <meta property="og:url" content="https://zaloking.github.io/tool-box/">
-<meta property="og:image" content="https://raw.githubusercontent.com/Zaloking/ai-editor/main/images/02-edit.png">
-<meta name="theme-color" content="#1f5f63">
+<meta property="og:image" content="https://zaloking.github.io/tool-box/images/ai-editor.png">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/releases.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sunflower:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/home.css">
+<!-- 물을 그릴 수 있는 기기에서만 움직이는 화면을 쓴다. 아니면 프로그램이 차례로 쌓인 화면이 나온다 -->
+<script>if (window.WebGL2RenderingContext) document.documentElement.classList.add('gl');</script>
 </head>
 <body>
-<header class="wrap top">
-  <h1>TOOL-BOX</h1>
-  <p>직접 만든 프로그램을 모아 둔 공구함이에요. 필요한 것을 골라 받아 쓰세요.</p>
-</header>
+<main class="film"><div class="stage">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hello"><h1>TOOL-BOX</h1><p>직접 만든 프로그램을 모아 둔 공구함이에요. 필요한 것을 골라 받아 쓰세요. 아래로 내리면 하루가 흘러가요.</p></div>
 
-<main class="wrap drawer">
-  <!-- 프로그램을 더할 때: 아래 tray에 칸을 넣고, 프로젝트명/index.html을 만든다 -->
-  <article class="tool">
-    <a class="recess" href="ai-editor/" aria-label="AI 편집기 자세히 보기">
-      <img src="https://raw.githubusercontent.com/Zaloking/ai-editor/main/images/02-edit.png" width="1600" height="1000" alt="AI 편집기의 편집 화면. 위에는 모니터, 아래에는 타임라인이 있어요.">
-    </a>
-    <div>
-      <h2><a href="ai-editor/">AI 편집기</a></h2>
-      <p class="about">프리미어 프로 방식으로 영상을 편집하는 프로그램이에요. 받아 적기, 자막, 번역 같은 AI 기능이 내 기기 안에서 돌아가고, 말로 편집을 시킬 수도 있어요.</p>
-      <div class="gets">
-        <a class="get" data-repo="Zaloking/ai-editor" data-tag="v" data-file=".exe" href="https://github.com/Zaloking/ai-editor/releases/download/v1.1.17/AI-Editor-Setup-1.1.17.exe"><b>윈도우용 받기</b><span>1.1.17, 약 946MB</span></a>
-        <a class="get" data-repo="Zaloking/ai-editor" data-tag="android-v" data-file=".apk" href="https://github.com/Zaloking/ai-editor/releases/download/android-v1.1.0/AI-Editor-Android-1.1.0.apk"><b>안드로이드용 받기</b><span>1.1.0, 약 1.4GB</span></a>
+  <!-- 프로그램을 더할 때: section 하나를 복사하고, 프로젝트명/index.html을 만든다. 메뉴와 맨 아래 목록은 저절로 늘어난다.
+       data-zoom: 그림에서 가까이 비출 곳(가로, 세로 위치 0~1)과 배율. data-crop: 그림의 일부만 쓸 때 가운데 위치와 너비, 높이.
+       say, tell의 두 문단은 전체 화면일 때와 가까이 비출 때 차례로 나온다.
+       받는 프로그램은 data-repo 버튼, 웹 서비스는 새 창 버튼을 쓴다 -->
+  <section class="scene" id="ai-editor" data-zoom=".655 .7 1.7"
+    data-about="프리미어 프로 방식으로 영상을 편집하는 프로그램이에요. 받아 적기, 자막, 번역 같은 AI 기능이 내 기기 안에서 돌아가고, 말로 편집을 시킬 수도 있어요.">
+    <div class="view"><img class="pic" src="images/ai-editor.png" width="1600" height="1000" alt="AI 편집기의 편집 화면. 위에는 모니터, 아래에는 타임라인이 있어요."></div>
+    <div class="words">
+      <h2 class="up"><a href="ai-editor/">AI 편집기</a></h2>
+      <div class="panel">
+        <div class="two say"><p>말로 시키면 AI가 편집해 줘요</p><p>말소리는 자막이 돼요</p></div>
+        <div class="two tell"><p>프리미어 프로 방식의 영상 편집 프로그램이에요. AI 기능은 내 기기 안에서 돌아가요.</p><p>받아 적고, 말한 사람을 나누고, 다른 언어로 번역까지 해요.</p></div>
+        <div class="gets">
+          <a class="get" data-repo="Zaloking/ai-editor" data-tag="v" data-file=".exe" href="https://github.com/Zaloking/ai-editor/releases/download/v1.1.17/AI-Editor-Setup-1.1.17.exe">윈도우용 받기<span>1.1.17, 약 946MB</span></a>
+          <a class="get" data-repo="Zaloking/ai-editor" data-tag="android-v" data-file=".apk" href="https://github.com/Zaloking/ai-editor/releases/download/android-v1.1.0/AI-Editor-Android-1.1.0.apk">안드로이드용 받기<span>1.1.0, 약 1.4GB</span></a>
+        </div>
+        <p class="more"><a href="ai-editor/">AI 편집기 자세히 보기</a></p>
       </div>
-      <p class="more"><a href="ai-editor/">AI 편집기 자세히 보기</a></p>
     </div>
-  </article>
-
-  <!-- 작은 칸. 프로그램을 더할 때 article 하나를 복사한다. 받는 프로그램은 data-repo 버튼, 웹 서비스는 새 창 버튼 -->
-  <div class="tray">
-    <article class="tool">
-      <a class="recess" href="footprints/" aria-label="발자취 자세히 보기">
-        <img src="images/footprints-play.jpg" width="1600" height="1000" alt="서울 지도 위에 이동 수단마다 다른 색으로 그려진 경로">
-      </a>
-      <h2><a href="footprints/">발자취</a></h2>
-      <p class="about">구글 지도 타임라인에서 내보낸 기록을 지도 위에서 시간 순서대로 재생해요.</p>
-      <div class="gets">
-        <a class="get" data-repo="Zaloking/footprints" data-tag="v" data-file=".msi" href="https://github.com/Zaloking/footprints/releases/download/v1.0.0/Footprints-1.0.0-x64.msi"><b>윈도우용 받기</b><span>1.0.0, 약 57MB</span></a>
-      </div>
-      <p class="more"><a href="footprints/">발자취 자세히 보기</a></p>
-    </article>
-
-    <article class="tool">
-      <a class="recess" href="tasklens/" aria-label="TaskLens 자세히 보기">
-        <img src="images/tasklens-process.png" width="1200" height="514" alt="CPU와 메모리 사용량, 프로세스 목록이 있는 TaskLens 화면">
-      </a>
-      <h2><a href="tasklens/">TaskLens</a></h2>
-      <p class="about">무엇이 컴퓨터를 느리게 하는지 보기 쉽게 보여 주는 작업 관리자예요. 위젯으로도 띄워요.</p>
-      <div class="gets">
-        <a class="get" data-repo="Zaloking/tasklens" data-tag="v" data-file=".msi" href="https://github.com/Zaloking/tasklens/releases/download/v1.2.0/TaskLens-1.2.0-x64.msi"><b>윈도우용 받기</b><span>1.2.0, 약 56MB</span></a>
-      </div>
-      <p class="more"><a href="tasklens/">TaskLens 자세히 보기</a></p>
-    </article>
-
-    <article class="tool">
-      <a class="recess" href="cut-master/" aria-label="CUT MASTER 자세히 보기">
-        <img src="images/cut-master.jpg" width="1600" height="1000" alt="다시보기 링크를 넣는 칸이 있는 CUT MASTER 첫 화면">
-      </a>
-      <h2><a href="cut-master/">CUT MASTER</a></h2>
-      <p class="about">방송 다시보기에서 채팅이 몰린 순간을 찾아 세로 숏폼으로 만들어 주는 웹 서비스예요.</p>
-      <div class="gets">
-        <a class="get" href="https://jayland.duckdns.org:1613/" target="_blank" rel="noopener"><b>CUT MASTER 열기</b><span>새 창, 비밀번호 필요</span></a>
-      </div>
-      <p class="more"><a href="cut-master/">CUT MASTER 자세히 보기</a></p>
-    </article>
-
-    <article class="tool">
-      <a class="recess" href="ai-media/" aria-label="AI MEDIA 자세히 보기">
-        <img src="images/ai-media.jpg" width="1600" height="1000" alt="AI MEDIA로 만든 벚꽃길, 강아지, 바다, 고양이 그림 모음">
-      </a>
-      <h2><a href="ai-media/">AI MEDIA</a></h2>
-      <p class="about">글로 적으면 AI가 사진이나 영상을 만들어 주는 웹 서비스예요.</p>
-      <div class="gets">
-        <a class="get" href="https://jayland.duckdns.org:1614/" target="_blank" rel="noopener"><b>AI MEDIA 열기</b><span>새 창, 로그인 필요</span></a>
-      </div>
-      <p class="more"><a href="ai-media/">AI MEDIA 자세히 보기</a></p>
-    </article>
-  </div>
-
-  <section class="empty">
-    <svg viewBox="0 0 640 224" aria-hidden="true">
-      <defs>
-        <filter id="cut" x="-5%" y="-10%" width="110%" height="120%">
-          <feOffset in="SourceAlpha" dy="6"/><feGaussianBlur stdDeviation="3.5" result="b"/>
-          <feComposite in="SourceAlpha" in2="b" operator="out" result="edge"/>
-          <feFlood flood-color="#4a2e00" flood-opacity=".75"/><feComposite in2="edge" operator="in" result="shade"/>
-          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge>
-        </filter>
-        <mask id="wrench"><rect width="640" height="210" fill="#fff"/><circle cx="50" cy="152" r="19"/><path d="M640 132h-62l-14 20 14 20h62z"/></mask>
-      </defs>
-      <g fill="#ffc62b">
-        <g filter="url(#cut)">
-          <rect x="8" y="30" width="128" height="46" rx="17"/><path d="M130 40h22l8 6v14l-8 6h-22z"/><rect x="156" y="47" width="122" height="12"/><path d="M274 47l22-6h18v24h-18l-22-6z"/>
-        </g>
-        <g filter="url(#cut)">
-          <rect x="362" y="42" width="190" height="24" rx="12"/><path d="M546 16q0-8 8-8h28q8 0 8 8l-5 14v42l9 27q-20 4-38-6-9-6-10-21z"/>
-        </g>
-        <g filter="url(#cut)" transform="translate(0 14)"><g mask="url(#wrench)">
-          <circle cx="50" cy="152" r="40"/><path d="M78 138h470v28H78z"/><circle cx="580" cy="152" r="46"/>
-        </g></g>
-      </g>
-    </svg>
-    <p>아직 비어 있는 자리예요. 새 프로그램이 나오면 여기에 들어와요.</p>
   </section>
-</main>
 
-<footer class="wrap">
-  <a href="https://github.com/Zaloking/tool-box">깃허브에서 tool-box 보기</a>
-</footer>
+  <section class="scene" id="footprints" data-zoom=".61 .49 1.55"
+    data-about="구글 지도 타임라인에서 내보낸 기록을 지도 위에서 시간 순서대로 재생해요.">
+    <div class="view"><img class="pic" src="images/footprints-play.jpg" width="1600" height="1000" alt="서울 지도 위에 이동 수단마다 다른 색으로 그려진 경로"></div>
+    <div class="words">
+      <h2 class="up"><a href="footprints/">발자취</a></h2>
+      <div class="panel">
+        <div class="two say"><p>지나온 길이 다시 움직여요</p><p>버스도 걸음도 다른 색으로</p></div>
+        <div class="two tell"><p>구글 지도 타임라인에서 내보낸 기록을 지도 위에서 시간 순서대로 재생해요.</p><p>이동 수단마다 색을 나눠 그려요. 위치 기록은 내 컴퓨터 안에서만 읽어요.</p></div>
+        <div class="gets">
+          <a class="get" data-repo="Zaloking/footprints" data-tag="v" data-file=".msi" href="https://github.com/Zaloking/footprints/releases/download/v1.0.0/Footprints-1.0.0-x64.msi">윈도우용 받기<span>1.0.0, 약 57MB</span></a>
+        </div>
+        <p class="more"><a href="footprints/">발자취 자세히 보기</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="tasklens" data-zoom=".3 .27 1.85"
+    data-about="무엇이 컴퓨터를 느리게 하는지 보기 쉽게 보여 주는 작업 관리자예요. 위젯으로도 띄워요.">
+    <div class="view"><img class="pic" src="images/tasklens-process.png" width="1200" height="514" alt="CPU와 메모리 사용량, 프로세스 목록이 있는 TaskLens 화면"></div>
+    <div class="words">
+      <h2 class="up"><a href="tasklens/">TaskLens</a></h2>
+      <div class="panel">
+        <div class="two say"><p>무엇이 느리게 하는지 보여요</p><p>느려졌던 때도 되짚어요</p></div>
+        <div class="two tell"><p>같은 프로그램끼리 묶어서 무엇이 많이 쓰는지 보여 주는 작업 관리자예요.</p><p>켜져 있는 동안의 기록을 3일까지 남겨요. 작은 위젯으로 띄워 둘 수도 있어요.</p></div>
+        <div class="gets">
+          <a class="get" data-repo="Zaloking/tasklens" data-tag="v" data-file=".msi" href="https://github.com/Zaloking/tasklens/releases/download/v1.2.0/TaskLens-1.2.0-x64.msi">윈도우용 받기<span>1.2.0, 약 56MB</span></a>
+        </div>
+        <p class="more"><a href="tasklens/">TaskLens 자세히 보기</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="cut-master" data-zoom=".722 .5 2" data-crop=".5 .5 1 .6"
+    data-about="방송 다시보기에서 채팅이 몰린 순간을 찾아 세로 숏폼으로 만들어 주는 웹 서비스예요.">
+    <div class="view"><img class="pic" src="images/cut-master.jpg" width="1600" height="1000" alt="다시보기 링크를 넣는 칸이 있는 CUT MASTER 첫 화면"></div>
+    <div class="words">
+      <h2 class="up"><a href="cut-master/">CUT MASTER</a></h2>
+      <div class="panel">
+        <div class="two say"><p>긴 방송에서 터진 순간만</p><p>채팅이 몰린 곳을 찾아요</p></div>
+        <div class="two tell"><p>치지직, SOOP 다시보기를 세로 숏폼으로 만들어 주는 웹 서비스예요.</p><p>시간대별 채팅 그래프에서 반응이 터진 순간을 골라 줘요.</p></div>
+        <div class="gets">
+          <a class="get" href="https://jayland.duckdns.org:1613/" target="_blank" rel="noopener">CUT MASTER 열기<span>새 창, 비밀번호 필요</span></a>
+        </div>
+        <p class="more"><a href="cut-master/">CUT MASTER 자세히 보기</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="ai-media" data-zoom=".415 .28 2"
+    data-about="글로 적으면 AI가 사진이나 영상을 만들어 주는 웹 서비스예요.">
+    <div class="view"><img class="pic" src="images/ai-media.jpg" width="1600" height="1000" alt="AI MEDIA로 만든 벚꽃길, 강아지, 바다, 고양이 그림 모음"></div>
+    <div class="words">
+      <h2 class="up"><a href="ai-media/">AI MEDIA</a></h2>
+      <div class="panel">
+        <div class="two say"><p>글로 적으면 그림이 돼요</p><p>사진 한 장도 움직여요</p></div>
+        <div class="two tell"><p>AI가 사진이나 영상을 만들어 주는 웹 서비스예요.</p><p>가진 사진을 고치거나 영상으로 바꿔요. 화면 속 사진은 모두 AI로 만든 예시예요.</p></div>
+        <div class="gets">
+          <a class="get" href="https://jayland.duckdns.org:1614/" target="_blank" rel="noopener">AI MEDIA 열기<span>새 창, 로그인 필요</span></a>
+        </div>
+        <p class="more"><a href="ai-media/">AI MEDIA 자세히 보기</a></p>
+      </div>
+    </div>
+  </section>
+
+  <p class="last" aria-hidden="true">필요할 때마다<br>꺼내 쓰세요</p>
+  <nav class="tabs" aria-label="프로그램 바로 가기"></nav>
+</div></main>
+
+<section class="all" aria-label="프로그램 전체 목록">
+  <ul></ul>
+  <footer><a href="https://github.com/Zaloking/tool-box">깃허브에서 tool-box 보기</a></footer>
+</section>
+
+<script src="assets/water.js" onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="assets/home.js" onerror="document.documentElement.classList.remove('gl')"></script>
+<script src="assets/releases.js"></script>
 </body>
 </html>
