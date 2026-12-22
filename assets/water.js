@@ -1,4 +1,4 @@
-/* 물결과 유리 굴절 효과 (WebGL2). 첫 화면의 home.js가 쓴다.
+/* 물결과 유리 굴절 효과 (WebGL2). 첫 화면의 home.js와 프로그램 페이지의 page.js가 쓴다.
    물결 높이를 계산하고, 배경을 그린 다음, 유리판 자리에서 배경을 굴절시킨다. */
 (() => {
   const VERT = `#version 300 es
@@ -10,7 +10,8 @@ in vec2 v; out vec4 o;
 uniform vec2 uRes, uOrigin, uPage; uniform float uT, uView, uPx;
 uniform sampler2D uS, uCau;
 vec2 PX(){ return vec2(v.x,1.-v.y)*uRes; }
-float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+// 정수로만 계산한다. 소수로 계산하면 폰의 그래픽 칩에서 칸의 경계마다 값이 어긋나 물에 금이 간다
+float hash(vec2 p){ uvec2 q=uvec2(ivec2(p))*uvec2(1597334673u,3812015801u); return float((q.x^q.y)*1597334673u)*(1./4294967296.); }
 float vnoise(float x,float s){ float i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(hash(vec2(i,s)),hash(vec2(i+1.,s)),f); }
 vec2 simGrad(vec2 px){
   vec2 u=vec2(px.x,uRes.y-px.y)/uRes, e=1./vec2(textureSize(uS,0));

@@ -1,0 +1,62 @@
+/* 프로그램 페이지(프로젝트명/index.html)의 모양. home.css 다음에 부른다.
+   html의 data-hour가 하늘의 시간대다: 1 아침, 2 한낮, 3 오후, 4 노을, 5 밤 */
+[data-hour="1"] { --zen: #54a3e0; --hor: #d4f0f2; --deep: #3d7ba6; --tint: #e4f3f9; }
+[data-hour="2"] { --zen: #1473d4; --hor: #a8e3f7; --deep: #0f5596; --tint: #dff1fc; }
+[data-hour="3"] { --zen: #476bbd; --hor: #ffd48f; --deep: #34508f; --tint: #fff1dc; }
+[data-hour="4"] { --zen: #4d266b; --hor: #ff6b40; --deep: #40204f; --tint: #ffe9e1; }
+[data-hour="5"] { --zen: #040617; --hor: #1a2454; --deep: #050a1f; --tint: #e7eaf6; }
+
+.page canvas { clip-path: none; background: linear-gradient(var(--zen), var(--hor) 58%, var(--deep) 58.4%); }
+.page h1 { font-size: clamp(2.5rem, 1.3rem + min(4.6vw, 7.4svh), 7rem); line-height: 1.02; }
+.back { display: inline-grid; place-items: center; height: 46px; margin: 16px var(--edge) 0; padding: 0 20px; border-radius: 99px; font: 700 1.2rem/1 "Sunflower", sans-serif; text-decoration: none; }
+.back:hover { text-decoration: underline; text-underline-offset: .25em; }
+.viewer { display: grid; gap: 10px; justify-items: center; }
+.viewer p { display: grid; text-align: center; text-wrap: balance; font-weight: 600; font-size: clamp(1.05rem, 1rem + .35vw, 1.4rem); line-height: 1.4; letter-spacing: -.02em; }
+.viewer p > * { grid-area: 1 / 1; align-self: center; } .viewer p > [hidden] { display: block; visibility: hidden; }
+.views { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.views button { height: 42px; padding: 0 clamp(12px, 1.2vw, 18px); border-radius: 99px; font-weight: 600; font-size: clamp(1rem, .95rem + .15vw, 1.12rem); }
+.views button:hover { background: #7f93a838; }
+.views button[aria-pressed="true"] { background: #0d2036; color: #fff; }
+
+.gl .page .film { height: 250svh; }
+.gl .page .scene { visibility: visible; color: var(--ink); }
+.gl .page .words { padding-bottom: 20px; }
+@media (min-aspect-ratio: 21/20) { .gl .page [data-side="-1"] .words { left: auto; right: var(--edge); } }
+.gl .back { position: absolute; z-index: 2; margin: 0; left: max(14px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); color: var(--ink); --ink: #0d2036; }
+.gl .back.late { --ink: #fff; --pane: #150e2a; }
+.gl .viewer { position: absolute; left: 50%; translate: -50% 0; bottom: max(14px, env(safe-area-inset-bottom)); width: max-content; max-width: 94vw; padding: 14px 22px 12px; border-radius: 34px; visibility: hidden; opacity: 0; }
+.gl .viewer.alone { padding-block: 15px; border-radius: 99px; }
+.gl .late .views button[aria-pressed="true"] { background: #fff; color: #1a1035; }
+
+/* 바다 아래의 설명 */
+.note { font-size: clamp(.95rem, .92rem + .1vw, 1.05rem); color: #4a5a6c; }
+.under { padding: 26px var(--edge) 0; }
+.part { padding: clamp(56px, 8vw, 150px) var(--edge) 0; display: grid; gap: clamp(22px, 3vw, 40px) clamp(24px, 5vw, 110px); }
+.part h2 { font-size: clamp(2.1rem, 1.3rem + 2.9vw, 4.8rem); line-height: 1.08; }
+.can, .know { display: grid; gap: clamp(30px, 3.6vw, 64px); }
+.can h3, .know dt { font-weight: 700; font-size: clamp(1.35rem, 1.12rem + .95vw, 2.2rem); line-height: 1.3; letter-spacing: -.035em; }
+.can p, .know dd { margin: .35em 0 0; max-width: 36em; font-size: clamp(1.06rem, 1rem + .3vw, 1.32rem); }
+.check { margin: clamp(56px, 8vw, 150px) clamp(8px, 1.2vw, 22px) 0; padding: clamp(40px, 6vw, 110px) calc(var(--edge) - clamp(8px, 1.2vw, 22px)); background: var(--tint); border-radius: clamp(30px, 4vw, 64px); }
+.know dt { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.7rem); }
+.guides { list-style: none; padding: 0; display: grid; gap: .55em; font-weight: 600; font-size: clamp(1.15rem, 1.02rem + .6vw, 1.7rem); }
+.guides a, .note a { text-underline-offset: .22em; text-decoration-thickness: .07em; }
+.page > footer { display: flex; flex-wrap: wrap; gap: .6em 2em; padding: clamp(50px, 6vw, 110px) var(--edge) clamp(60px, 7vw, 130px); }
+.page .come { opacity: 0; translate: 0 40px; } .page .come.on { opacity: 1; translate: 0 0; transition: opacity .7s, translate .9s cubic-bezier(.16, 1, .3, 1); }
+
+@media (min-width: 860px) {
+  .part { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .part > * { grid-column: 2; }
+  .part > h2 { grid-column: 1; grid-row: 1 / span 4; align-self: start; position: sticky; top: 14vh; }
+}
+@media (max-aspect-ratio: 21/20) {
+  .page h1 { font-size: clamp(2.1rem, 1.2rem + 5vw, 5rem); }
+  .gl .page .words { bottom: 14px; padding-bottom: clamp(18px, 5vw, 46px); }
+  .views { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; } .views button { padding: 0 4px; }
+  .gl .viewer { left: 12px; right: 12px; translate: none; width: auto; max-width: none; padding: 16px 14px 14px; }
+}
+@media (max-aspect-ratio: 21/20) and (max-height: 700px) { .page .words .more { display: none; } }
+@media (max-height: 520px) and (min-aspect-ratio: 21/20) {
+  .gl .viewer { padding: 6px 10px; border-radius: 99px; } .gl .viewer:not(.alone) p { display: none; }
+  .gl .page .words { width: 40vw; padding: 66px 0 10px; } .gl .page .tell { display: block; font-size: .95rem; line-height: 1.45; } .page .words .get { padding: .4em 1em; }
+}
+@media (prefers-reduced-motion: reduce) { .page .come { opacity: 1; translate: 0 0; } }
