@@ -11,3 +11,4 @@
 | [TaskLens](tasklens) | 보기 쉬운 작업 관리자와 위젯 | 윈도우 | [홈페이지](https://zaloking.github.io/tool-box/tasklens/) |
 | [CUT MASTER](cut-master) | 방송 하이라이트를 찾아 세로 숏폼으로 만들기 | 웹 브라우저 | [열기](https://jayland.duckdns.org:1613/) |
 | [AI MEDIA](ai-media) | 글로 사진과 영상 만들기 | 웹 브라우저 | [열기](https://jayland.duckdns.org:1614/) |
+| [큐보드](cueboard) | 태블릿이나 폰을 방송 버튼판으로 쓰기. OBS, 노래, 효과음, 치지직 | 윈도우, 안드로이드 | [홈페이지](https://zaloking.github.io/tool-box/cueboard/) |
