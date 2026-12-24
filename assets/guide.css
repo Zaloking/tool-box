@@ -1,0 +1,69 @@
+/* 따라 하는 가이드(프로젝트명/guide/)의 모양. home.css, page.css 다음에 부른다. 움직이는 바다 대신 고요한 수평선을 쓴다 */
+.guide { --line: #d3dfea; --pale: #eef5fb; }
+.guide b, .guide strong { font-weight: 600; }
+.guide a { text-underline-offset: .22em; text-decoration-thickness: .07em; }
+
+/* 머리: 밤바다 위에 버튼판이 떠 있다. 바다가 끝나는 곳에서 글이 시작된다 */
+.lead { background-color: #131c46; position: relative; padding: max(14px, env(safe-area-inset-top)) var(--edge) 0; color: #fff; background-image: linear-gradient(var(--zen), var(--hor) 72%, var(--deep) 72.3%, #0d1a40); overflow: hidden; }
+.lead .back { height: 44px; margin: 0 0 0 -12px; padding: 0 12px; }
+.lead h1 { margin-top: clamp(28px, 6vw, 84px); }
+.lead .say { margin-top: .8em; max-width: 25em; font-weight: 500; text-wrap: balance; }
+.lead img { width: min(100%, 940px); margin: clamp(30px, 4vw, 60px) auto 0; border-radius: clamp(16px, 2.4vw, 34px) clamp(16px, 2.4vw, 34px) 0 0; box-shadow: 0 0 90px #5fb8d840; }
+
+.body { padding: 0 var(--edge); }
+.toc { position: sticky; top: 0; z-index: 5; margin: 0 calc(var(--edge) * -1); background: #fff; box-shadow: 0 1px 0 var(--line); }
+.toc > button { display: flex; gap: .8em; align-items: baseline; width: 100%; min-height: 54px; padding: 13px var(--edge); text-align: left; font-weight: 700; }
+.toc > button::after { content: ""; flex: none; align-self: center; width: .55em; height: .55em; margin-left: auto; border: solid; border-width: 0 .13em .13em 0; rotate: 45deg; translate: 0 -.12em; transition: rotate .25s; }
+.toc > button[aria-expanded="true"]::after { rotate: 225deg; translate: 0 .12em; }
+.toc > button span { font-weight: 500; color: #4a5a6c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:not(.js) .toc { position: static; } html:not(.js) .toc > button { display: none; }
+.js .toc .list { display: none; } .js .toc.open .list { display: block; }
+.toc .list { padding: 4px var(--edge) 26px; max-height: calc(100dvh - 54px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #c3d2e0 transparent; }
+.toc p { margin: 1.1em 0 .2em; font-weight: 700; }
+.toc ol, .toc ul { list-style: none; padding: 0; } .toc a { display: block; padding: .42em .7em; margin: 0 -.7em; border-radius: 12px; text-decoration: none; }
+.toc a:hover { background: var(--pale); } .toc a[aria-current] { background: #0d2036; color: #fff; }
+
+.group { padding-top: clamp(60px, 8vw, 120px); }
+.group > h2 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 4rem); line-height: 1.1; } .group > h2 + p { margin-top: .8em; max-width: 36em; }
+.job { padding-top: clamp(48px, 5vw, 76px); scroll-margin-top: 40px; }
+.job > h3 { font: 700 clamp(1.6rem, 1.25rem + 1.3vw, 2.5rem)/1.2 "Sunflower", sans-serif; letter-spacing: -.03em; }
+.job h4 { margin-top: 1.9em; font-size: 1.16em; font-weight: 700; line-height: 1.4; letter-spacing: -.02em; }
+.job p, .job li, .job dd { line-height: 1.72; } .job p { margin-top: .75em; max-width: 38em; }
+.job ol, .job ul { margin-top: .8em; padding-left: 1.55em; max-width: 38em; } .job li + li { margin-top: .5em; } .job li::marker { font-weight: 700; color: #3d6f98; }
+/* 프로그램에 적힌 버튼 이름. 프로그램의 버튼과 닮은 모양으로 보여서 화면에서 바로 찾게 한다 */
+.job kbd, .fix kbd, .sheet kbd { display: inline-block; max-width: 100%; padding: 0 .55em .04em; border-radius: .85em; background: #dcebf6; color: #0d2036; font: inherit; font-weight: 600; font-size: .95em; line-height: 1.55; }
+.job code { padding: .1em .4em; border-radius: 6px; background: var(--pale); font: inherit; font-weight: 500; }
+.box { margin-top: 1.4em; padding: 1em 1.25em 1.1em; border-radius: 20px; background: var(--pale); max-width: 40em; } .box.hot { background: #ffe9e1; } .box p { margin: 0; } .box p + p { margin-top: .5em; }
+.new { display: inline-block; vertical-align: .22em; margin-left: .35em; padding: .3em .7em; border-radius: 99px; background: #ffe2a8; color: #0d2036; font: 600 .95rem/1 "IBM Plex Sans KR", sans-serif; letter-spacing: 0; }
+
+figure { margin: 1.6em 0 0; } figure a { display: block; } figure img { border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -22px #0d203666; }
+figcaption { margin-top: .75em; font-size: clamp(.95rem, .92rem + .1vw, 1.05rem); line-height: 1.55; color: #4a5a6c; }
+.phones { display: flex; flex-wrap: wrap; gap: 24px clamp(18px, 3vw, 40px); align-items: flex-start; } .phones figure { flex: 0 1 240px; min-width: 0; } .phones .wide { flex: 0 1 420px; }
+.phones, .panels { margin-top: 1.6em; } .phones > *, .panels > * { margin-top: 0; }
+.panels { display: flex; flex-wrap: wrap; gap: 24px clamp(18px, 3vw, 40px); align-items: flex-start; } .panels figure { flex: 0 1 290px; }
+.small { max-width: 460px; } .mid { max-width: 660px; }
+.marks { position: relative; } .marks i { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: clamp(20px, 2.6vw, 32px); aspect-ratio: 1; border-radius: 50%; background: #ffd24a; color: #0d2036; box-shadow: 0 0 0 2px #fff; font: 700 clamp(.75rem, 1.4vw, 1.05rem)/1 "IBM Plex Sans KR", sans-serif; }
+.looks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 24px; } .looks figure { margin-top: 0; } .looks { margin-top: 1.6em; }
+.job dl { margin-top: 1.2em; display: grid; gap: 1.1em; max-width: 40em; } .job dt { font-weight: 700; } .job dd { margin: .15em 0 0; }
+.scroll { margin-top: 1.4em; overflow-x: auto; } table { border-collapse: collapse; width: 100%; max-width: 52em; line-height: 1.6; } th, td { padding: .75em 1.1em .8em 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); } th { font-weight: 700; } td:first-child { font-weight: 600; min-width: 8.5em; }
+
+/* 방송 전 점검표 */
+.sheet { margin-top: 1.6em; padding: clamp(18px, 2.4vw, 34px); border-radius: 26px; background: var(--tint); max-width: 46em; }
+.sheet label { display: grid; grid-template-columns: auto 1fr; gap: .9em; padding: .7em 0; cursor: pointer; line-height: 1.6; } .sheet input { width: 1.45em; height: 1.45em; margin: .08em 0 0; accent-color: #0d2036; } .sheet input:checked + span { color: #5b6a7b; text-decoration: line-through; text-decoration-thickness: .06em; }
+.sheet button { margin-top: .8em; padding: .6em 1.2em; border-radius: 99px; background: #0d2036; color: #fff; font-weight: 600; } html:not(.js) .sheet button { display: none; }
+
+/* 잘 안될 때. 화면에 나온 글을 그대로 제목으로 쓴다 */
+.fix { margin-top: 1em; max-width: 50em; } .fix details { border-bottom: 1px solid var(--line); } .fix summary { padding: .85em 2em .9em 0; font-weight: 600; line-height: 1.5; cursor: pointer; list-style: none; position: relative; } .fix summary::-webkit-details-marker { display: none; }
+.fix summary::after { content: ""; position: absolute; right: .5em; top: 1.45em; width: .5em; height: .5em; border: solid; border-width: 0 .13em .13em 0; rotate: 45deg; transition: rotate .25s; } .fix details[open] summary::after { rotate: 225deg; }
+.fix details > div { padding: 0 0 1.3em; } .fix details > div > :first-child { margin-top: 0; }
+.guide .gets { margin-top: 1.3em; }
+
+@media (min-width: 1100px) {
+  .body { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(40px, 6vw, 120px); }
+  .toc { align-self: start; margin: 0; box-shadow: none; padding-top: 34px; } .toc > button { display: none; }
+  .js .toc .list, .toc .list { display: block; padding: 0 12px 40px 12px; max-height: calc(100vh - 34px); font-size: 1.02rem; } .toc p:first-child { margin-top: 0; }
+  .job { scroll-margin-top: 0; }
+}
+@media (max-width: 560px) { .phones:not(.keep) figure { flex-basis: 100%; } .phones:not(.keep) figure img { max-width: 260px; margin-inline: auto; } .phones .wide img { max-width: 100% !important; } .panels figure { flex-basis: 100%; } .panels figure img { max-width: 300px; } td:first-child { min-width: 6.5em; } }
+@media (prefers-reduced-motion: no-preference) { html:has(.guide) { scroll-behavior: smooth; } }
+@media print { .toc, .lead .back, .sheet button { display: none !important; } .body { display: block; } .fix details > div { display: block; } }
