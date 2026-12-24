@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발자취 사용 설명서</title>
+<meta name="description" content="구글 타임라인 기록을 지도 위에 다시 그려 보는 Windows 앱, 발자취의 사용 설명서입니다.">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="layout">
+
+<nav class="rail" aria-label="차례">
+  <a class="site-back" href="../" hidden>TOOL-BOX 발자취 페이지</a>
+  <a class="rail-title" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25c6 0 7-1 6-7s9-4 11-11" fill="none" stroke="url(#bg)" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="7" r="3.2" fill="#ffb547"/><defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs></svg>
+    <div>발자취<span>사용 설명서</span></div>
+  </a>
+  <ul class="trail">
+    <li class="group">준비</li>
+    <li><a href="#install">설치하기</a></li>
+    <li><a href="#get-file">타임라인 파일 받기</a></li>
+    <li><a href="#open">파일 열기</a></li>
+    <li class="group">사용하기</li>
+    <li><a href="#tour">화면 둘러보기</a></li>
+    <li><a href="#play">재생하기</a></li>
+    <li><a href="#range">기간 고르기</a></li>
+    <li><a href="#map">지도 움직이기</a></li>
+    <li><a href="#view">보기 설정</a></li>
+    <li><a href="#stats">통계</a></li>
+    <li><a href="#calendar">달력</a></li>
+    <li><a href="#places">장소</a></li>
+    <li><a href="#export">영상과 그림으로 내보내기</a></li>
+    <li class="group">참고</li>
+    <li><a href="#keys">단축키</a></li>
+    <li><a href="#privacy">개인 정보와 저장되는 것</a></li>
+    <li><a href="#faq">문제가 생겼을 때</a></li>
+    <li><a href="#remove">제거와 초기화</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<header id="top">
+  <h1>발자취 사용 설명서</h1>
+  <p class="lead">발자취는 구글 타임라인에 쌓인 위치 기록을 지도 위에 시간 순서대로 다시 그려 주는 Windows 앱이에요. 하루, 한 달, 몇 년 동안 다닌 길을 영상처럼 재생하고, 얼마나 움직였는지 정리해 보고, 영상이나 그림으로 남길 수 있어요.</p>
+  <p class="lead">위치 기록은 이 컴퓨터 안에서만 읽어요. 인터넷으로는 지도 그림만 받아요.</p>
+
+  <ol class="start" aria-label="처음 쓰는 순서">
+    <li><b>설치하기</b><span>설치 파일을 실행해요. 관리자 권한은 필요 없어요.</span></li>
+    <li><b>휴대폰에서 내보내기</b><span>타임라인 데이터를 JSON 파일로 내보내 컴퓨터로 옮겨요.</span></li>
+    <li><b>창에 끌어다 놓기</b><span>지도에 길이 그려지면 재생 단추를 눌러요.</span></li>
+  </ol>
+  <p class="prose">파일이 아직 없다면 <a href="#samples">예시 데이터</a>로 먼저 둘러볼 수 있어요. 앱에서 <kbd>F1</kbd>을 누르거나 이름 옆의 <span class="ui">?</span> 단추를 누르면 언제든 이 설명서가 열려요.</p>
+</header>
+
+<!-- ───────────────────────── 준비 ───────────────────────── -->
+
+<section id="install" class="prose">
+  <h2>설치하기</h2>
+  <p>Windows 10 또는 Windows 11 64비트에서 쓸 수 있어요. 앱을 움직이는 데 필요한 것은 설치 파일 안에 함께 들어 있어서 따로 받을 것은 없어요. 지도 화면은 Windows에 들어 있는 Microsoft Edge WebView2로 그리는데, Windows 11과 대부분의 Windows 10에는 이미 있어요.</p>
+
+  <ol class="steps">
+    <li>설치 파일은 TOOL-BOX의 <a href="https://zaloking.github.io/tool-box/footprints/">발자취 페이지</a>에서 받아요. 받은 <span class="path">Footprints-1.1.0-x64.msi</span>처럼 판 번호가 붙은 파일을 두 번 눌러 실행해요.</li>
+    <li>인터넷에서 받은 파일이면 <span class="ui">Windows의 PC 보호</span> 창이 뜰 수 있어요. 이 설치 파일에는 아직 디지털 서명이 없어서 그래요. 믿을 수 있는 곳에서 받은 파일이 맞다면 <span class="ui">추가 정보</span>를 누르고 <span class="ui">실행</span>을 눌러요.</li>
+    <li>설치할 폴더를 확인해요. 처음에는 <span class="path">%LOCALAPPDATA%\Programs\Footprints</span>로 정해져 있고, <span class="ui">찾아보기...</span>로 바꿀 수 있어요. 지금 쓰는 Windows 계정에만 설치하므로 관리자 허용 창은 뜨지 않아요.</li>
+    <li>바탕 화면에 아이콘이 필요하면 <span class="ui">바탕 화면에 바로 가기 만들기</span>를 켜요. 그리고 <span class="ui">설치</span>를 눌러요. 1분쯤 걸릴 수 있어요.</li>
+    <li><span class="ui">설치가 끝났습니다</span>가 보이면 <span class="ui">마침</span>을 눌러요. <span class="ui">지금 발자취 실행</span>이 켜져 있으면 바로 열려요.</li>
+  </ol>
+  <p>설치가 끝나면 시작 메뉴에 <span class="ui">발자취</span>와 <span class="ui">발자취 사용 설명서</span>가 생겨요.</p>
+
+  <h3>새 버전으로 바꾸기</h3>
+  <p>새 설치 파일을 그대로 실행하면 돼요. 지우고 다시 설치할 필요는 없어요. 발자취가 켜져 있으면 설치하면서 닫고, 보기 설정은 그대로 이어져요.</p>
+
+  <h3>같은 버전을 다시 실행하면</h3>
+  <p>이미 설치된 버전의 설치 파일을 다시 열면 <span class="ui">다시 설치</span>와 <span class="ui">제거</span> 중에 고를 수 있어요. 다시 설치는 지워지거나 망가진 파일을 원래대로 되돌려요.</p>
+
+  <div class="note"><p>처음 켤 때 <span class="ui">Microsoft Edge WebView2 런타임이 필요합니다</span>라는 창이 뜨면, 창에 적힌 Microsoft 주소에서 WebView2 런타임을 설치한 뒤 발자취를 다시 켜요.</p></div>
+</section>
+
+<section id="get-file" class="prose">
+  <h2>타임라인 파일 받기</h2>
+  <p>구글 타임라인 기록은 이제 구글 서버가 아니라 휴대폰 안에 저장돼요. 그래서 타임라인 파일은 컴퓨터가 아니라 <b>기록이 쌓인 휴대폰에서</b> 내보내야 해요. 웹 브라우저로는 새 기록을 받을 수 없어요.</p>
+
+  <h3>안드로이드 휴대폰</h3>
+  <ol class="steps">
+    <li>휴대폰의 <span class="ui">설정</span> 앱을 열어요.</li>
+    <li><span class="ui">위치</span> → <span class="ui">위치 서비스</span> → <span class="ui">타임라인</span>으로 들어가요.</li>
+    <li><span class="ui">타임라인 데이터 내보내기</span>를 누르고 저장할 곳을 골라요. <span class="path">Timeline.json</span> 파일이 만들어져요.</li>
+  </ol>
+
+  <h3>아이폰</h3>
+  <ol class="steps">
+    <li>Google 지도 앱을 열고 오른쪽 위의 프로필 사진을 눌러요.</li>
+    <li><span class="ui">설정</span> → <span class="ui">개인 콘텐츠</span>로 들어가요.</li>
+    <li><span class="ui">타임라인 데이터 내보내기</span>를 누르고 파일 앱 같은 곳에 저장해요. <span class="path">location-history.json</span> 파일이 만들어져요.</li>
+  </ol>
+  <p>메뉴 이름은 휴대폰 제조사, 운영 체제, Google 지도 앱 버전에 따라 조금 다를 수 있어요. 찾기 어려우면 설정에서 ‘타임라인’을 검색해 보세요.</p>
+
+  <h3>예전에 받아 둔 Takeout 파일</h3>
+  <p>takeout.google.com에서 예전에 받아 둔 위치 기록이 있다면 그대로 쓸 수 있어요. 받은 <b>zip 파일을 압축을 풀지 않고</b> 넣어도 되고, 안에 있는 <span class="path">Records.json</span>이나 <span class="path">2023_APRIL.json</span> 같은 월별 파일을 골라 넣어도 돼요.</p>
+
+  <h3>휴대폰에서 컴퓨터로 옮기기</h3>
+  <ul>
+    <li>USB 케이블로 휴대폰을 연결하고 파일 탐색기에서 컴퓨터로 복사해요.</li>
+    <li>또는 내가 쓰는 클라우드 저장소(Google 드라이브, OneDrive, iCloud Drive 등)에 올린 뒤 컴퓨터에서 내려받아요.</li>
+  </ul>
+  <div class="note caution">
+    <p>위치 기록에는 집과 회사, 자주 가는 곳이 그대로 담겨 있어요. 단체 대화방이나 남과 함께 쓰는 폴더에는 올리지 말고, 컴퓨터로 옮긴 뒤에는 휴대폰 다운로드 폴더나 클라우드에 남은 사본을 지워 두는 게 좋아요.</p>
+  </div>
+</section>
+
+<section id="open">
+  <div class="prose">
+    <h2>파일 열기</h2>
+    <p>타임라인 파일을 여는 방법은 세 가지예요.</p>
+    <ul>
+      <li>파일 탭의 <span class="ui">파일 열기</span>를 누르고 파일을 골라요. 처음 화면 가운데에도 같은 단추가 있어요. 여러 파일을 한꺼번에 고를 수 있어요.</li>
+      <li>파일 탐색기에서 파일을 발자취 창 위 아무 데나 끌어다 놓아요.</li>
+      <li>발자취 아이콘(시작 메뉴나 바탕 화면의 바로 가기) 위에 파일을 끌어다 놓아요. 앱이 켜지면서 바로 열어요.</li>
+    </ul>
+  </div>
+
+  <figure class="shot wide">
+    <img src="img/start.webp" width="1600" height="1000" alt="처음 켠 발자취 화면. 가운데에 '지나온 길을 다시 걸어 볼까요?'라는 안내와 파일 열기, 예시 데이터로 체험 단추가 있고, 왼쪽 판에는 파일을 끌어다 놓는 곳과 예시 데이터 단추 다섯 개가 있다.">
+    <figcaption>처음 켠 화면이에요. 열어 둔 기록은 저장하지 않기 때문에 앱을 켤 때마다 이 화면에서 시작해요.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h3>여러 파일을 함께 열면</h3>
+    <p>여러 파일을 넣으면 하나로 합쳐서 시간 순서대로 이어 그려요. 안드로이드와 아이폰에서 내보낸 기록, 예전 Takeout 기록을 함께 넣어도 돼요. 이미 열어 둔 파일을 또 넣으면 건너뛰고 알려 줘요. 이미 열어 둔 기록이 있을 때 파일을 더 넣으면 기존 기록에 더해져요.</p>
+    <p>큰 파일은 읽는 데 시간이 걸려요. 읽는 동안 진행 상황이 보이고, <span class="ui">그만두기</span>를 누르면 전에 열어 둔 기록은 그대로 둔 채 멈춰요.</p>
+
+    <h3>열린 파일 목록</h3>
+    <p>파일 탭에는 연 파일마다 위치 개수, 방문한 곳, 이동 횟수와 형식이 나와요. <span class="ui">모두 지우기</span>를 누르면 열어 둔 기록을 모두 닫아요. 원래 파일은 지워지지 않아요.</p>
+  </div>
+
+  <figure class="shot wide">
+    <img src="img/loaded.webp" width="1600" height="1000" alt="예시 파일 네 개를 연 화면. 왼쪽 파일 탭에 2023_APRIL.json, location-history-ios.json, Records.json, Timeline.json이 위치 개수, 방문 수, 형식 표시와 함께 나열되어 있고, 지도에는 한반도가 보인다.">
+    <figcaption>파일 네 개를 함께 연 모습이에요. 파일 이름 아래 초록 글씨가 앱이 알아본 형식이에요.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h3>읽을 수 있는 파일</h3>
+  </div>
+  <div class="table-wrap">
+    <table class="wrap">
+      <thead><tr><th>화면에 나오는 형식</th><th>파일 이름 예</th><th>어디서 나오나요</th></tr></thead>
+      <tbody>
+        <tr><td>Android 휴대폰 내보내기</td><td><span class="path">Timeline.json</span></td><td>안드로이드 설정의 타임라인 데이터 내보내기</td></tr>
+        <tr><td>iOS 휴대폰 내보내기</td><td><span class="path">location-history.json</span></td><td>아이폰 Google 지도 앱의 타임라인 데이터 내보내기</td></tr>
+        <tr><td>Takeout 월별 기록 (Semantic)</td><td><span class="path">2023_APRIL.json</span></td><td>예전 Takeout의 Semantic Location History 폴더. 방문한 장소 이름과 이동 수단이 들어 있어요.</td></tr>
+        <tr><td>Takeout Records.json</td><td><span class="path">Records.json</span></td><td>예전 Takeout의 원래 위치 기록. 위치 점만 있고 장소 정보는 없어요.</td></tr>
+        <tr><td>zip</td><td><span class="path">takeout-….zip</span></td><td>Takeout에서 받은 zip 파일 그대로. 안에 있는 위치 기록 파일을 모두 찾아 읽어요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h3>파일을 읽지 못했을 때</h3>
+    <p>읽지 못한 파일은 파일 탭 목록에 빨간 <span class="ui">읽지 못함</span> 표시가 붙고, 파일 이름 아래에 이유가 나와요.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="wrap">
+      <thead><tr><th>나오는 말</th><th>뜻과 해결 방법</th></tr></thead>
+      <tbody>
+        <tr><td>구글 타임라인 형식이 아닙니다.</td><td>다른 앱이 만든 JSON이에요. 위의 표에 있는 파일인지 확인해요.</td></tr>
+        <tr><td>위치 기록이 들어 있지 않습니다.</td><td>형식은 맞지만 기록이 비어 있어요. 기록이 쌓인 휴대폰과 계정에서 다시 내보내요.</td></tr>
+        <tr><td>JSON 파일이 중간에 끝났습니다.</td><td>파일이 끝까지 옮겨지지 않았어요. 휴대폰에서 다시 복사해요.</td></tr>
+        <tr><td>zip 안에서 위치 기록 JSON을 찾지 못했습니다.</td><td>Takeout을 받을 때 위치 기록을 고르지 않았어요.</td></tr>
+        <tr><td>파일을 열지 못했습니다: …</td><td>다른 프로그램이 파일을 쓰고 있거나 열 권한이 없어요. 파일을 다른 폴더로 복사해서 다시 열어 봐요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose" id="samples">
+    <h3>예시 데이터로 먼저 해 보기</h3>
+    <p>파일 탭 아래 <span class="ui">예시 데이터로 체험하기</span>에 단추가 다섯 개 있어요. 지어낸 인물이 2023년 4월, 2024년 9월, 2025년 3월에 서울, 부산, 제주를 다닌 가짜 기록이에요. <span class="ui">월별 기록 (Semantic)</span>, <span class="ui">아이폰 내보내기</span>, <span class="ui">Records.json</span>, <span class="ui">안드로이드 Timeline</span>은 그 형식의 예시를 하나씩 열고, <span class="ui">모두 함께</span>는 네 가지를 합쳐서 열어요.</p>
+    <p>예시를 열면 지금 열어 둔 기록은 닫히고 예시로 바뀌어요. 이 설명서의 그림은 모두 이 예시 데이터로 찍었어요.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── 사용하기 ───────────────────────── -->
+
+<section id="tour">
+  <div class="prose">
+    <h2>화면 둘러보기</h2>
+    <p>왼쪽은 기간과 설정을 고르는 판이고, 오른쪽이 지도예요. 지도 아래에는 재생 단추와 시간 막대가 있어요.</p>
+  </div>
+  <figure class="shot wide tour">
+    <div class="pins-on"><div class="pins-box">
+      <img src="img/playing.webp" width="1600" height="1000" alt="2024년 9월 7일 오후 5시 52분을 재생하는 화면. 지도에 주황색 도보 경로가 서울 종로 근처까지 그려져 있고, 왼쪽 위 카드에 '걸어서 이동 중, 이 기간에 지금까지 20.9 km 이동'이라고 나온다.">
+      <span class="pin" style="left:calc(var(--o) * -1);top:13.5%" aria-hidden="true">1</span>
+      <span class="pin" style="left:calc(var(--o) * -1);top:24%" aria-hidden="true">2</span>
+      <span class="pin" style="left:calc(var(--o) * -1);top:45%" aria-hidden="true">3</span>
+      <span class="pin" style="left:36.6%;top:calc(var(--o) * -1)" aria-hidden="true">4</span>
+      <span class="pin" style="left:calc(100% + var(--o));top:12.4%" aria-hidden="true">5</span>
+      <span class="pin" style="left:52.4%;top:84.6%" aria-hidden="true">6</span>
+      <span class="pin" style="left:66%;top:73%" aria-hidden="true">7</span>
+      <span class="pin" style="left:29.8%;top:calc(100% + var(--o))" aria-hidden="true">8</span>
+      <span class="pin" style="left:59.8%;top:calc(100% + var(--o))" aria-hidden="true">9</span>
+      <span class="pin" style="left:93.3%;top:calc(100% + var(--o))" aria-hidden="true">10</span>
+    </div></div>
+    <ol class="legend">
+      <li><span class="n" aria-hidden="true">1</span><b>기간</b><span>지도에 그릴 날짜 범위예요. <a href="#range">기간 고르기</a></span></li>
+      <li><span class="n" aria-hidden="true">2</span><b>탭</b><span>파일, 보기, 통계, 달력, 장소로 판의 내용을 바꿔요.</span></li>
+      <li><span class="n" aria-hidden="true">3</span><b>판 내용</b><span>고른 탭의 내용이 나와요. 길면 아래로 굴려 봐요.</span></li>
+      <li><span class="n" aria-hidden="true">4</span><b>상태 카드</b><span>지금 재생 중인 날짜와 시각, 그때 무엇을 하고 있었는지, 이 기간에 지금까지 움직인 거리예요.</span></li>
+      <li><span class="n" aria-hidden="true">5</span><b>지도 도구</b><span>위에서부터 따라가기, 기간 전체 보기, 내보내기, 전체 화면이에요. <a href="#map">지도 움직이기</a></span></li>
+      <li><span class="n" aria-hidden="true">6</span><b>범례</b><span>경로 색이 뜻하는 이동 수단이에요. 누르면 그 수단의 경로를 숨겨요.</span></li>
+      <li><span class="n" aria-hidden="true">7</span><b>현재 위치</b><span>재생 중인 시각에 있던 곳이에요. 이동 중에는 그 수단의 색으로, 머무는 동안에는 주황색으로 빛나요.</span></li>
+      <li><span class="n" aria-hidden="true">8</span><b>재생 단추</b><span>재생과 일시정지예요. <kbd>Space</kbd>로도 돼요.</span></li>
+      <li><span class="n" aria-hidden="true">9</span><b>시간 막대</b><span>기간 안에서 지금 어디쯤인지 보여 주고, 누르거나 끌어서 옮겨요.</span></li>
+      <li><span class="n" aria-hidden="true">10</span><b>재생 속도</b><span>실제 시간이 1초에 얼마나 흐를지 골라요.</span></li>
+    </ol>
+  </figure>
+</section>
+
+<section id="play" class="prose">
+  <h2>재생하기</h2>
+  <p>재생 단추를 누르거나 <kbd>Space</kbd>를 누르면 고른 기간의 처음부터 길이 그려지기 시작해요. 다시 누르면 멈춰요. 끝까지 재생하면 멈추고, <a href="#view">보기 설정</a>에서 <span class="ui">끝나면 처음부터 다시</span>를 켜 두면 계속 되풀이해요.</p>
+
+  <h3>시간 막대</h3>
+  <figure class="shot">
+    <img src="img/timeline.webp" width="1175" height="94" alt="재생 단추와 시간 막대. 막대 위에 날짜가 적혀 있고, 막대 안에는 파란 세로 막대 묶음과 주황색 띠, 하루를 나누는 옅은 세로줄이 있다.">
+    <figcaption>9월 2일부터 15일까지의 시간 막대예요. 옅게 칠해진 부분이 이미 재생한 시간이고, 그 끝의 주황색 세로선이 지금 재생 중인 시각이에요.</figcaption>
+  </figure>
+  <ul>
+    <li><b>파란 막대</b>는 그때 움직인 거리예요. 높을수록 많이 움직였어요.</li>
+    <li>막대 맨 아래 <b>주황색 띠</b>는 한곳에 머문 시간이에요.</li>
+    <li>기간이 21일 이하이면 <b>옅은 세로줄</b>로 하루하루를 나눠 보여 줘요.</li>
+    <li>막대를 누르면 그 시각으로 가고, 누른 채 끌면 앞뒤로 훑어볼 수 있어요. 막대 위 가운데 글씨가 지금 시각이에요.</li>
+  </ul>
+
+  <h3>재생 속도</h3>
+  <p>오른쪽 아래 <span class="ui">속도</span>에서 실제 시간이 1초에 얼마나 흐를지 골라요. <span class="ui">초당 1분</span>부터 <span class="ui">초당 1년</span>까지 있어요. 기간을 바꾸면 그 기간을 40초쯤에 다 볼 수 있는 속도로 저절로 맞춰 줘요. <kbd>-</kbd>와 <kbd>+</kbd>로 한 단계씩 바꿀 수 있어요.</p>
+  <p><span class="ui">머문 시간과 빈 시간은 빨리 감기</span>가 켜져 있으면(처음에는 켜져 있어요) 한곳에 머물러 있거나 기록이 없는 시간은 빠르게 지나가요. 밤새 집에 있던 시간을 기다리지 않아도 돼요.</p>
+
+  <h3>시각을 한 칸씩 옮기기</h3>
+  <p><kbd>←</kbd> <kbd>→</kbd>는 1시간, <kbd>Shift</kbd>를 함께 누르면 하루씩 앞뒤로 옮겨요. <kbd>Home</kbd>은 기간의 처음, <kbd>End</kbd>는 끝으로 가요.</p>
+
+  <h3>상태 카드 읽기</h3>
+  <p>지도 왼쪽 위 카드에는 날짜와 시각, 그리고 그때의 상태가 한 줄로 나와요.</p>
+  <ul>
+    <li><b>머무는 중 · 장소 이름</b>: 한곳에 머물러 있던 시간이에요. 집과 회사처럼 구글이 붙인 이름이 있으면 그 이름이 나와요.</li>
+    <li><b>걸어서 이동 중</b>, <b>자전거로 이동 중</b>, <b>차로 이동 중</b>, <b>버스로 이동 중</b>, <b>지하철·기차로 이동 중</b>, <b>비행기로 이동 중</b>, <b>배로 이동 중</b>: 구글이 알아본 이동 수단이에요. 모르면 그냥 <b>이동 중</b>이라고 나와요.</li>
+    <li><b>잠시 멈춤</b>: 이동하다 잠깐 멈춰 있던 때예요.</li>
+    <li><b>기록이 비어 있는 시간</b>: 휴대폰이 위치를 남기지 않은 사이예요. 전원이 꺼졌거나 위치 기능이 꺼져 있던 때일 수 있어요.</li>
+    <li><b>기록 없음</b>: 기간 안이지만 앞뒤로 기록이 없는 때예요.</li>
+  </ul>
+  <p>맨 아랫줄 <span class="ui">이 기간에 지금까지 … 이동</span>은 고른 기간의 처음부터 지금 재생 중인 시각까지 움직인 거리예요.</p>
+  <div class="note"><p>시각은 이 컴퓨터에 설정된 시간대로 보여 줘요. 해외에서 쌓인 기록도 현지 시각이 아니라 컴퓨터 시각으로 나와요.</p></div>
+</section>
+
+<section id="range" class="prose">
+  <h2>기간 고르기</h2>
+  <figure class="shot">
+    <img src="img/range.webp" width="424" height="271" alt="기간을 고르는 부분. 시작 날짜 2023-04-03과 끝 날짜 2025-03-12 칸, 그 아래 전체, 이전, 다음 단추와 월 고르기 목록이 있다." style="width:min(340px, 100%)">
+  </figure>
+  <p>판 맨 위에서 지도에 그릴 날짜 범위를 정해요. 기록을 처음 열면 불러온 기록 전체가 기간이 돼요.</p>
+  <dl class="opts">
+    <dt>시작 날짜와 끝 날짜</dt>
+    <dd>칸을 눌러 숫자를 바로 고치거나, 오른쪽 달력 아이콘을 눌러 날짜를 골라요.</dd>
+    <dt>전체</dt>
+    <dd>불러온 기록 전체로 되돌려요.</dd>
+    <dt>‹ 이전 기간과 › 다음 기간</dt>
+    <dd>지금 기간과 같은 길이만큼 앞이나 뒤로 옮겨요. 일주일을 보고 있었다면 지난주나 다음 주가 돼요. <kbd>[</kbd> <kbd>]</kbd>로도 돼요.</dd>
+    <dt>월 고르기</dt>
+    <dd>기록이 있는 달이 목록으로 나오고, 달마다 기록된 날 수가 함께 적혀 있어요. 고르면 그 달 한 달이 기간이 돼요.</dd>
+  </dl>
+  <p><a href="#calendar">달력</a> 탭에서 하루를 누르면 그날 하루만 기간으로 정하고 바로 재생해요.</p>
+  <p>기간을 바꾸면 시간 막대, 재생 속도, <a href="#stats">통계</a>와 <a href="#places">장소</a>가 새 기간에 맞춰 다시 계산되고, 지도는 새 기간이 한눈에 보이게 움직여요.</p>
+</section>
+
+<section id="map" class="prose">
+  <h2>지도 움직이기</h2>
+  <p>지도는 마우스로 끌어서 옮기고, 휠로 확대·축소해요. 지도는 돌아가지 않고 언제나 북쪽이 위예요.</p>
+
+  <h3>카메라가 현재 위치 따라가기</h3>
+  <p>오른쪽 위 첫 번째 도구 단추, 또는 <kbd>F</kbd>로 켜고 꺼요. 켜 두면 재생하는 동안 지도가 현재 위치를 가운데에 두고 따라가요.</p>
+  <ul>
+    <li>지도를 손으로 끌면 따라가기가 꺼지고 안내가 떠요. 다시 따라가려면 <kbd>F</kbd>를 눌러요.</li>
+    <li>따라가는 동안 휠로 확대·축소하면, 8초 동안은 손으로 맞춘 배율을 그대로 지켜요.</li>
+    <li><span class="ui">속도에 맞춰 자동 확대·축소</span>가 켜져 있으면, 걸을 때는 골목이 보이게 가까이, 기차나 비행기를 탈 때는 넓게 보여 줘요.</li>
+    <li>기록이 멀리 건너뛰면(다른 도시에서 하루가 시작될 때 등) 카메라가 그곳으로 날아가는 동안 재생이 잠깐 기다려요.</li>
+  </ul>
+
+  <h3>다른 도구 단추</h3>
+  <dl class="opts">
+    <dt>기간 전체가 보이게</dt>
+    <dd>고른 기간의 길이 모두 들어오게 지도를 맞춰요. 따라가기가 켜져 있었다면 함께 꺼요.</dd>
+    <dt>영상·GIF·그림으로 내보내기</dt>
+    <dd><a href="#export">내보내기</a> 창을 열어요.</dd>
+    <dt>전체 화면</dt>
+    <dd>판을 숨기고 지도를 화면 가득 보여 줘요. <kbd>F11</kbd>로도 되고, <kbd>Esc</kbd>나 <kbd>F11</kbd>을 다시 누르면 돌아와요.</dd>
+  </dl>
+
+  <h3>장소 원 위에 마우스 올리기</h3>
+  <p>지도의 흰 원은 머문 곳이에요. 오래 머문 곳일수록 원이 크고, 집은 주황색이에요. 원 위에 마우스를 올리면 장소 이름, 머문 때, 머문 시간이 떠요. 원은 재생이 그곳에 닿은 뒤에 나타나요.</p>
+  <figure class="shot">
+    <img src="img/tooltip.jpg" width="680" height="480" alt="지도 위 장소 원에 마우스를 올린 모습. '북촌 한옥마을, 2024년 9월 7일 (토) 오후 6:10 ~ 오후 7:30, 1시간 20분 머묾'이라는 설명이 떠 있다." style="max-width:min(560px, 100%)">
+    <figcaption>장소 원 위에 마우스를 올리면 나오는 설명이에요.</figcaption>
+  </figure>
+</section>
+
+<section id="view">
+  <div class="prose">
+    <h2>보기 설정</h2>
+    <p>보기 탭에서 지도 모양과 경로를 그리는 방법을 바꿔요. 여기서 바꾼 설정은 저장되어서 다음에 켤 때도 그대로예요.</p>
+  </div>
+
+  <div class="with-panel">
+    <div>
+      <h3>지도</h3>
+      <p>지도 바탕을 네 가지 중에서 골라요. 경로가 잘 보이는 어두운 지도가 처음 설정이에요.</p>
+      <ul class="styles">
+        <li><img src="img/style-dark.jpg" width="560" height="368" alt="어두운 지도 위에 이동 수단별 색으로 그린 하루 경로"><b>어두운 지도</b><span>검은 바탕. 경로 색이 가장 또렷해요.</span></li>
+        <li><img src="img/style-fiord.jpg" width="560" height="368" alt="푸른 회색 바탕의 밤바다 지도 위의 같은 경로"><b>밤바다 지도</b><span>푸른 회색 바탕. 길과 동네가 조금 더 보여요.</span></li>
+        <li><img src="img/style-positron.jpg" width="560" height="368" alt="밝은 회색 바탕의 밝은 지도 위의 같은 경로"><b>밝은 지도</b><span>밝은 회색 바탕. 인쇄하거나 밝은 곳에서 보기 좋아요.</span></li>
+        <li><img src="img/style-liberty.jpg" width="560" height="368" alt="색이 있는 기본 지도 위의 같은 경로. 강은 파랗고 큰길은 노랗다."><b>기본 지도</b><span>강, 공원, 큰길이 색으로 구분되는 보통 지도예요.</span></li>
+      </ul>
+
+      <h3>경로 색</h3>
+      <dl class="opts">
+        <dt>이동 수단별</dt>
+        <dd>걸은 길, 버스를 탄 길처럼 이동 수단마다 다른 색으로 그려요. 처음 설정이에요.</dd>
+        <dt>시간 흐름</dt>
+        <dd>기간의 처음은 짙은 파랑, 나중으로 갈수록 밝은 하늘색으로 그려요. 같은 길을 여러 번 다녔을 때 언제 다닌 길인지 알기 좋아요. 지도 아래 범례에 <span class="ui">처음</span>에서 <span class="ui">나중</span>까지의 색 띠가 나와요.</dd>
+        <dt>한 가지 색</dt>
+        <dd>모든 경로를 주황색 한 가지로 그려요.</dd>
+      </dl>
+      <p>시간 흐름이나 한 가지 색일 때 범례의 이동 수단 이름에는 색 점이 없어요. 경로 색이 이동 수단을 뜻하지 않기 때문이에요. 이름을 눌러 숨기고 보이는 것은 똑같이 돼요.</p>
+    </div>
+    <figure class="shot">
+      <img src="img/tab-view.webp" width="425" height="1369" alt="보기 탭 전체. 지도, 경로 색, 지나온 길 목록, 선 굵기 막대, 켜고 끄는 항목 일곱 개, 이동 수단 단추, 단축키 목록이 차례로 있다.">
+      <figcaption>보기 탭이에요.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="shot wide">
+    <img src="img/color-time.jpg" width="940" height="725" alt="경로 색을 시간 흐름으로 바꾼 지도. 아침에 다닌 길은 짙은 파랑, 저녁에 다닌 길은 밝은 하늘색이고, 아래 범례에 처음에서 나중까지의 색 띠가 있다." style="max-width:min(760px, 100%)">
+    <figcaption>경로 색을 시간 흐름으로 바꾼 하루예요. 밝은 길일수록 늦게 다닌 길이에요.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h3>지나온 길과 선 굵기</h3>
+    <dl class="opts">
+      <dt>지나온 길</dt>
+      <dd><span class="ui">처음부터 모두 남기기</span>는 지나온 길을 계속 남겨요. <span class="ui">최근 하루만 남기기</span>와 <span class="ui">최근 3시간만 남기기</span>는 그보다 오래된 길을 서서히 지워서 꼬리처럼 따라오게 해요. 긴 기간을 재생할 때 지도가 덜 복잡해요.</dd>
+      <dt>선 굵기</dt>
+      <dd>막대를 끌어 1부터 8까지 경로 선의 굵기를 바꿔요.</dd>
+    </dl>
+
+    <h3>켜고 끄는 항목</h3>
+    <dl class="opts">
+      <dt>카메라가 현재 위치 따라가기 <kbd>F</kbd></dt>
+      <dd>재생하는 동안 지도가 현재 위치를 따라가요. <a href="#map">지도 움직이기</a>를 보세요.</dd>
+      <dt>속도에 맞춰 자동 확대·축소</dt>
+      <dd>따라가는 동안 움직이는 빠르기에 맞춰 지도를 당기거나 넓혀요.</dd>
+      <dt>방문한 장소 표시</dt>
+      <dd>머문 곳을 흰 원으로 보여 줘요. 원은 재생이 그곳에 닿은 뒤에 나타나요.</dd>
+      <dt>앞으로 갈 길 흐리게 미리 보기</dt>
+      <dd>아직 재생하지 않은 길을 옅은 선으로 미리 그려 둬요.</dd>
+      <dt>히트맵 (자주 머문 곳) <kbd>H</kbd></dt>
+      <dd>고른 기간 동안 오래 머문 곳일수록 밝게 빛나요. 지나가기만 한 길은 빛나지 않아요.</dd>
+      <dt>머문 시간과 빈 시간은 빨리 감기</dt>
+      <dd>머물러 있거나 기록이 없는 시간을 빠르게 지나가요.</dd>
+      <dt>끝나면 처음부터 다시</dt>
+      <dd>기간 끝까지 재생하면 처음으로 돌아가 계속 재생해요.</dd>
+    </dl>
+  </div>
+
+  <figure class="shot wide">
+    <img src="img/heatmap.jpg" width="940" height="725" alt="서울 지도 위에 히트맵을 켠 모습. 자주 머문 곳 여러 군데가 파랗게 빛나고, 가장 오래 머문 한 곳은 하얗게 빛난다." style="max-width:min(760px, 100%)">
+    <figcaption>히트맵을 켠 서울이에요. 많이 머문 곳일수록 파랑에서 하양으로 밝아져요. 넓게 보면 흐릿하니 동네가 보일 만큼 확대해서 보세요.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h3>이동 수단 고르기</h3>
+    <p>보기 탭의 <span class="ui">이동 수단</span> 단추나 지도 아래 범례를 누르면 그 수단의 경로를 숨기거나 다시 보여요. 예를 들어 비행기만 숨기면 땅에서 다닌 길만 남아요. 숨긴 수단은 이름이 흐려지고 색 점이 빈 원으로 바뀌어요. 경로 색이 이동 수단별이 아닐 때는 이름에 가로줄이 그어져요.</p>
+    <p>이동 수단별 색은 다음과 같아요.</p>
+    <ul class="swatches" aria-label="이동 수단 색">
+      <li><i style="background:#e76624"></i>도보</li>
+      <li><i style="background:#e24d8b"></i>자전거</li>
+      <li><i style="background:#338ced"></i>자동차</li>
+      <li><i style="background:#d28e05"></i>버스</li>
+      <li><i style="background:#00a888"></i>지하철·기차</li>
+      <li><i style="background:#9887ef"></i>비행기</li>
+      <li><i style="background:#0aac23"></i>배</li>
+      <li><i style="background:#8a93a3"></i>알 수 없음</li>
+    </ul>
+    <p>이동 수단은 구글이 휴대폰 센서로 짐작한 값 그대로예요. 버스를 탔는데 자동차로 나오는 일처럼 가끔 틀릴 수 있어요. 이동 수단을 알 수 없는 구간은 <span class="ui">알 수 없음</span>(회색)으로 그려요. 예전 Takeout의 Records.json은 위치 점 위주라서 회색 구간이 많을 수 있어요.</p>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="with-panel">
+    <div>
+      <h2>통계</h2>
+      <p>통계 탭은 고른 기간의 기록을 숫자로 정리해 줘요. 기간을 바꾸면 다시 계산해요.</p>
+      <h3>맨 위 네 칸</h3>
+      <dl class="opts">
+        <dt>이동한 거리</dt><dd>기간 동안 움직인 거리의 합이에요.</dd>
+        <dt>기록된 날</dt><dd>위치 기록이 하나라도 있는 날 수예요.</dd>
+        <dt>들른 장소</dt><dd>머문 적이 있는 서로 다른 장소 수예요.</dd>
+        <dt>움직인 시간</dt><dd>이동 중이던 시간의 합이에요.</dd>
+      </dl>
+      <h3>이동 수단별 거리</h3>
+      <p>수단마다 얼마나 움직였는지 막대로 보여 줘요.</p>
+      <h3>거리 그래프</h3>
+      <p>기간이 62일 이하면 날짜별, 4년 이하면 월별, 그보다 길면 연도별로 움직인 거리를 막대로 보여 줘요.</p>
+      <h3>기억에 남는 순간</h3>
+      <ul>
+        <li><b>가장 많이 움직인 날</b>: 날짜를 누르면 그날을 재생해요.</li>
+        <li><b>가장 오래 머문 곳</b>: 머문 시간과 들른 횟수가 함께 나와요.</li>
+        <li><b>집에서 가장 멀리 간 곳</b>: 집으로 알려진 곳이 없으면 가장 오래 머문 곳을 기준으로 삼아요. <span class="ui">그때로 가기</span>를 누르면 그 시각으로 가요.</li>
+        <li><b>하루 평균 이동 거리</b>: 이동한 거리를 기록된 날 수로 나눈 값이에요.</li>
+      </ul>
+      <div class="note"><p>거리는 기록된 위치와 위치 사이를 곧게 이어 더한 값이에요. 휴대폰이 위치를 드문드문 남긴 날은 실제로 다닌 거리보다 짧게 나올 수 있어요.</p></div>
+    </div>
+    <figure class="shot">
+      <img src="img/tab-stats.webp" width="425" height="1304" alt="통계 탭. 이동한 거리, 기록된 날, 들른 장소, 움직인 시간 네 칸, 이동 수단별 거리 막대, 날짜별 거리 그래프, 기억에 남는 순간 목록이 있다.">
+      <figcaption>통계 탭이에요.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="calendar">
+  <div class="with-panel">
+    <div>
+      <h2>달력</h2>
+      <p>달력 탭은 불러온 기록 전체를 해마다 한 장씩 보여 줘요. 줄 하나가 한 달, 칸 하나가 하루예요.</p>
+      <ul>
+        <li>색이 밝을수록 많이 움직인 날이에요. 기록된 날들을 거리순으로 다섯 묶음으로 나눠 색을 정해서, 아주 많이 움직인 날 하루 때문에 나머지가 다 어두워지지 않아요.</li>
+        <li>어두운 회색 칸은 기록이 없는 날이에요.</li>
+        <li>칸 위에 마우스를 올리면 날짜와 거리, 들른 장소 수가 나와요.</li>
+        <li>칸을 누르면 그날 하루를 기간으로 정하고 바로 재생해요. 노란 테두리는 지금 고른 기간에 들어 있는 날이에요.</li>
+        <li>연도 옆에 그해 기록된 날 수와 움직인 거리가 나와요.</li>
+      </ul>
+      <p>여행을 다녀온 날, 이사한 달처럼 많이 움직인 때를 한눈에 찾을 때 좋아요.</p>
+    </div>
+    <figure class="shot">
+      <img src="img/tab-calendar.webp" width="425" height="1155" alt="달력 탭. 2025년, 2024년, 2023년 표가 위에서부터 있고, 기록이 있는 날만 파란 칸으로 칠해져 있다. 아래에 적게에서 많이까지 다섯 단계 색 띠가 있다.">
+      <figcaption>달력 탭이에요.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="places">
+  <div class="prose">
+    <h2>장소</h2>
+    <p>장소 탭에는 고른 기간에 머문 시간이 긴 곳부터 50곳까지 나와요. 줄마다 장소 이름과 주소, 머문 시간과 들른 횟수가 있어요. 이름이 없는 곳은 <span class="ui">머문 곳</span>과 좌표로 나와요.</p>
+    <p>줄을 누르면 지도가 그곳으로 가고 말풍선이 떠요. 말풍선의 <span class="ui">처음 들른 때로 가기</span>를 누르면 기간 안에서 그곳에 처음 간 시각으로 옮겨요.</p>
+  </div>
+  <figure class="shot wide">
+    <img src="img/places.webp" width="1600" height="1000" alt="장소 탭과 지도. 왼쪽에 머문 시간 순서로 장소 목록이 있고, 지도에는 남산서울타워 위에 말풍선이 떠 있다. 말풍선에는 머문 시간과 처음 들른 때로 가기 단추가 있다.">
+    <figcaption>장소 목록에서 남산서울타워를 누른 모습이에요.</figcaption>
+  </figure>
+</section>
+
+<section id="export">
+  <div class="prose">
+    <h2>영상과 그림으로 내보내기</h2>
+    <p>오른쪽 위 내려받기 모양 도구 단추를 누르면 내보내기 창이 열려요. 고른 기간을 지금 지도 설정 그대로 만들어요. 지도 모양, 경로 색, 창 크기를 먼저 맞춰 두고 여세요.</p>
+  </div>
+  <div class="with-panel">
+    <div>
+      <dl class="opts">
+        <dt>영상</dt>
+        <dd>재생하는 모습을 그대로 녹화해요. <span class="ui">길이</span>에서 10초, 20초, 30초, 1분 중에 고르면 고른 기간 전체를 그 길이에 담아요. 컴퓨터가 지원하면 MP4, 아니면 WebM 파일이 돼요.</dd>
+        <dt>GIF</dt>
+        <dd>장면을 한 장씩 그려서 움직이는 그림으로 만들어요. <span class="ui">크기</span>는 가로 480, 720, 960 중에 골라요. 영상보다 오래 걸리고, 카메라 따라가기가 켜져 있으면 지도 그림을 받느라 더 걸려요.</dd>
+        <dt>지금 화면 그림</dt>
+        <dd>지금 보이는 지도를 PNG 그림으로 저장해요.</dd>
+        <dt>GPX 경로</dt>
+        <dd>기간의 경로와 방문한 장소를 GPX 파일로 저장해요. 다른 지도 앱이나 운동 앱에서 열 수 있어요.</dd>
+        <dt>날짜와 범례 함께 넣기</dt>
+        <dd>켜 두면 영상과 그림의 왼쪽 위에 날짜 카드, 왼쪽 아래에 이동 수단 범례, 오른쪽 아래에 ‘발자취’ 글씨를 넣어요. 범례는 경로 색이 이동 수단별일 때만 들어가요.</dd>
+      </dl>
+    </div>
+    <figure class="shot">
+      <img src="img/export.jpg" width="480" height="428" alt="내보내기 창. 영상, GIF, 지금 화면 그림, GPX 경로 네 가지 중 영상이 골라져 있고, 길이 20초, 날짜와 범례 함께 넣기가 켜져 있다. 아래에 닫기와 만들기 단추가 있다." style="width:min(300px, 100%)">
+      <figcaption>내보내기 창이에요.</figcaption>
+    </figure>
+  </div>
+  <div class="prose">
+    <h3>만들고 저장하기</h3>
+    <ol class="steps">
+      <li>종류와 길이를 고르고 <span class="ui">만들기</span>를 눌러요.</li>
+      <li>영상은 실제로 재생하면서 녹화해요. 녹화하는 동안 내보내기 창은 지도를 덜 가리게 오른쪽 아래 구석으로 옮겨 가요. 멈추려면 <span class="ui">그만두기</span>를 눌러요. 다 될 때까지 <b>발자취 창을 다른 창으로 가리거나 최소화하지 마세요.</b> 가리면 그 부분이 멈추거나 검게 녹화될 수 있어요.</li>
+      <li>다 만들면 <span class="ui">저장할 위치 고르기</span> 창이 떠요. 영상은 동영상 폴더, 그림은 사진 폴더, GPX는 문서 폴더가 처음 위치이고, 파일 이름은 <span class="path">발자취-기간.mp4</span>처럼 정해져 있어요.</li>
+      <li>저장하면 아래에 <span class="ui">저장했어요</span>가 뜨고, <span class="ui">폴더 열기</span>를 누르면 저장한 파일이 있는 폴더가 열려요.</li>
+    </ol>
+    <div class="note caution"><p>내보낸 영상, 그림, GPX에는 다닌 곳이 그대로 보여요. 특히 집 근처가 나오는 장면은 남에게 보내기 전에 한 번 더 확인하세요.</p></div>
+    <p>창에 <span class="ui">만들지 못했어요: 이 컴퓨터에서는 영상을 만들 수 없습니다.</span>라고 나오면 GIF로 만들어 보세요.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── 참고 ───────────────────────── -->
+
+<section id="keys" class="prose">
+  <h2>단축키</h2>
+  <p>날짜 칸이나 목록에 글자를 넣는 중이 아닐 때 쓸 수 있어요.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>키</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Space</kbd></td><td>재생 / 일시정지</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>1시간 앞뒤로</td></tr>
+        <tr><td><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></td><td>하루 앞뒤로</td></tr>
+        <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>기간의 처음 / 끝으로</td></tr>
+        <tr><td><kbd>-</kbd> <kbd>+</kbd></td><td>재생 속도 한 단계 느리게 / 빠르게</td></tr>
+        <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>같은 길이만큼 이전 / 다음 기간</td></tr>
+        <tr><td><kbd>F</kbd></td><td>카메라가 현재 위치 따라가기 켜기 / 끄기</td></tr>
+        <tr><td><kbd>H</kbd></td><td>히트맵 켜기 / 끄기</td></tr>
+        <tr><td><kbd>F11</kbd></td><td>전체 화면 (<kbd>Esc</kbd>로 나오기)</td></tr>
+        <tr><td><kbd>F1</kbd></td><td>이 사용 설명서 열기</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="privacy" class="prose">
+  <h2>개인 정보와 저장되는 것</h2>
+  <h3>위치 기록은 이 컴퓨터 밖으로 나가지 않아요</h3>
+  <p>발자취는 타임라인 파일을 이 컴퓨터 안에서만 읽고 계산해요. 위치 기록을 인터넷 어디에도 올리지 않고, 계정에 로그인하지도 않아요. 원래 파일은 읽기만 하고 고치지 않아요.</p>
+  <h3>인터넷으로 받는 것은 지도 그림뿐이에요</h3>
+  <p>지도 바탕 그림은 OpenFreeMap에서 받아요. 지도를 볼 때 그 지역의 그림을 요청하기 때문에, 지도 서버는 지금 어느 지역의 지도를 보고 있는지는 알 수 있어요. 위치 기록 파일이나 경로는 보내지 않아요. 인터넷이 끊겨 있으면 지도 바탕 없이 경로만 그려지고, 재생과 통계는 그대로 돼요.</p>
+  <h3>앱이 저장하는 것</h3>
+  <ul>
+    <li><b>불러온 기록은 저장하지 않아요.</b> 앱을 닫으면 사라지고, 다음에 켜면 파일을 다시 열어야 해요.</li>
+    <li><b>보기 설정</b>(지도 모양, 경로 색, 선 굵기, 켜고 끄는 항목, 숨긴 이동 수단)은 저장해서 다음에도 그대로 써요.</li>
+    <li><b>문제 기록 파일</b> <span class="path">log.txt</span>에는 불러온 파일 수와 위치 개수 같은 요약, 그리고 오류가 적혀요. 좌표는 적지 않아요. 읽지 못한 파일은 이름이 남을 수 있어요.</li>
+  </ul>
+  <p>이것들은 모두 <span class="path">%LOCALAPPDATA%\Footprints</span> 폴더에 있어요. 파일 탐색기 주소 창에 이 글자를 그대로 넣으면 열려요.</p>
+</section>
+
+<section id="faq" class="prose faq">
+  <h2>문제가 생겼을 때</h2>
+
+  <h3>지도가 안 보이고 검은 바탕에 경로만 보여요</h3>
+  <p>지도 그림을 받지 못하고 있어요. 인터넷 연결을 확인해요. 회사나 학교 네트워크라면 <span class="path">tiles.openfreemap.org</span>가 막혀 있을 수 있어요. 지도가 없어도 재생, 통계, 내보내기는 돼요.</p>
+
+  <h3>파일을 넣었는데 아무것도 그려지지 않아요</h3>
+  <p>파일 탭 목록에서 그 파일 이름 아래에 적힌 이유를 확인해요. 뜻은 <a href="#open">파일을 읽지 못했을 때</a> 표에 있어요. 고른 기간이 기록이 없는 날로 되어 있을 수도 있으니 <span class="ui">전체</span>도 눌러 보세요.</p>
+
+  <h3>시각이 실제와 몇 시간씩 달라요</h3>
+  <p>시각은 이 컴퓨터의 시간대로 보여 줘요. 해외에서 쌓인 기록은 현지 시각과 다르게 보여요. Windows 설정의 시간대가 맞는지도 확인해요.</p>
+
+  <h3>경로가 건물을 가로질러 곧게 건너뛰어요</h3>
+  <p>휴대폰이 위치를 드문드문 남긴 사이는 두 점을 곧은 선으로 이어요. 오래 비어 있으면 상태 카드에 <span class="ui">기록이 비어 있는 시간</span>이라고 나와요.</p>
+
+  <h3>이동 수단이 틀리게 나와요</h3>
+  <p>이동 수단은 구글이 짐작해 기록한 값을 그대로 보여 줘요. 발자취가 바꾸지는 않아요.</p>
+
+  <h3>재생이 끊기거나 느려요</h3>
+  <p>몇 년 치 기록을 한꺼번에 재생하면 컴퓨터가 버거울 수 있어요. 기간을 줄이거나, 히트맵과 <span class="ui">앞으로 갈 길 흐리게 미리 보기</span>를 꺼 보세요. <span class="ui">지나온 길</span>을 최근 하루만 남기기로 바꿔도 가벼워져요.</p>
+
+  <h3>만든 영상 일부가 멈추거나 검게 나와요</h3>
+  <p>녹화하는 동안 발자취 창이 가려졌거나 최소화되었을 때 생겨요. 다른 창을 치우고 다시 만들어요. 계속 그러면 GIF로 만들어 보세요.</p>
+
+  <h3>사용 설명서가 열리지 않아요</h3>
+  <p>앱에서 <kbd>F1</kbd>을 눌렀는데 <span class="ui">사용 설명서 파일을 찾지 못했어요</span>라고 나오면 설치 파일을 다시 실행해 <span class="ui">다시 설치</span>를 골라요. 시작 메뉴의 <span class="ui">발자취 사용 설명서</span>로도 열 수 있어요.</p>
+
+  <h3>설치하다가 ‘끝내지 못했습니다’가 나와요</h3>
+  <p>문제가 생겨 원래대로 되돌린 거예요. 켜져 있는 발자취 창을 모두 닫고 설치 파일을 다시 실행해요.</p>
+
+  <h3>‘더 새로운 버전의 발자취가 이미 설치되어 있습니다’가 나와요</h3>
+  <p>지금 설치된 것보다 오래된 설치 파일을 실행했어요. 더 새 버전을 그대로 쓰거나, 꼭 이 버전이 필요하면 <a href="#remove">먼저 제거</a>한 뒤 설치해요.</p>
+
+  <h3>그래도 해결되지 않으면</h3>
+  <p><span class="path">%LOCALAPPDATA%\Footprints\log.txt</span> 파일에 오류가 적혀 있어요. 도움을 요청할 때 이 파일을 함께 보여 주면 원인을 찾기 쉬워요. 이 파일에는 좌표가 들어 있지 않아요.</p>
+</section>
+
+<section id="remove" class="prose">
+  <h2>제거와 초기화</h2>
+  <h3>제거하기</h3>
+  <ol class="steps">
+    <li>Windows <span class="ui">설정</span> → <span class="ui">앱</span> → <span class="ui">설치된 앱</span>을 열어요. Windows 10에서는 <span class="ui">설정</span> → <span class="ui">앱</span> → <span class="ui">앱 및 기능</span>이에요.</li>
+    <li>목록에서 <span class="ui">발자취</span>를 찾아 오른쪽 <span class="ui">…</span> 단추(Windows 10에서는 발자취를 한 번 누르고)에서 <span class="ui">제거</span>를 눌러요.</li>
+  </ol>
+  <p>설치 파일을 다시 실행해 <span class="ui">제거</span>를 골라도 돼요. 제거하면 앱 파일과 시작 메뉴, 바탕 화면 바로 가기가 지워져요.</p>
+
+  <h3>설정까지 모두 지우기</h3>
+  <p>제거해도 보기 설정과 문제 기록 파일은 남겨 둬요. 다시 설치하면 그대로 이어서 쓸 수 있게요. 모두 지우려면 제거한 뒤 파일 탐색기 주소 창에 <span class="path">%LOCALAPPDATA%\Footprints</span>를 넣어 그 폴더를 지워요.</p>
+
+  <h3>설정만 처음으로 되돌리기</h3>
+  <p>발자취를 닫은 뒤 같은 폴더를 지우고 다시 켜면 모든 설정이 처음 상태로 돌아가요. 앱 자체는 그대로예요.</p>
+</section>
+
+<footer class="end prose">
+  <p>이 설명서는 발자취 1.1을 기준으로 썼어요. 앱과 함께 설치되어 인터넷 없이도 열리고, <a href="https://zaloking.github.io/tool-box/footprints/guide/">인터넷에서도</a> 볼 수 있어요. 그림 속 기록은 모두 지어낸 예시 데이터예요.</p>
+  <p>지도 데이터 © OpenStreetMap 기여자, 지도 그림 OpenFreeMap · OpenMapTiles.</p>
+</footer>
+
+</main>
+</div>
+<script src="guide.js"></script>
+</body>
+</html>
