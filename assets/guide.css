@@ -67,3 +67,15 @@ figcaption { margin-top: .75em; font-size: clamp(.95rem, .92rem + .1vw, 1.05rem)
 @media (max-width: 560px) { .phones:not(.keep) figure { flex-basis: 100%; } .phones:not(.keep) figure img { max-width: 260px; margin-inline: auto; } .phones .wide img { max-width: 100% !important; } .panels figure { flex-basis: 100%; } .panels figure img { max-width: 300px; } td:first-child { min-width: 6.5em; } }
 @media (prefers-reduced-motion: no-preference) { html:has(.guide) { scroll-behavior: smooth; } }
 @media print { .toc, .lead .back, .sheet button { display: none !important; } .body { display: block; } .fix details > div { display: block; } }
+
+/* 사진으로 따라 하기: 사진마다 빨간 번호가 있고, 아래에 같은 번호의 한 줄 설명이 붙는다 */
+.g-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 30px clamp(18px, 2.4vw, 34px); margin-top: 1.4em; align-items: start; } .g-steps figure { margin: 0; } .g-steps figcaption, .g-side .g-cap { color: inherit; font-size: 1em; }
+.g-steps img, .g-side img, .g-big img { width: 100%; height: auto; } .g-steps figcaption { margin-top: .8em; }
+.g-cap { display: flex; gap: .6em; align-items: flex-start; line-height: 1.6; } .g-cap + .g-cap { margin-top: .5em; } .g-cap > span { min-width: 0; }
+.g-n { flex: none; display: grid; place-items: center; width: 1.75em; height: 1.75em; margin-top: -.05em; border-radius: 50%; background: #d3212b; color: #fff; font-size: .95em; line-height: 1; } .guide .g-n { font-weight: 700; }
+.g-side { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); margin-top: 1.4em; align-items: center; max-width: 52em; } .g-side figure { margin: 0; } .g-side .g-cap + .g-cap { margin-top: 1.1em; }
+.g-big { max-width: 60em; }
+.g-more { margin-top: 1.5em; max-width: 60em; border-radius: 18px; background: var(--pale); } .g-more > summary { padding: .75em 1.2em; font-weight: 600; cursor: pointer; color: #245a85; } .g-more > div { padding: 0 1.2em 1.2em; } .g-more > div > :first-child { margin-top: 0; } .g-more .g-steps { max-width: 24em; }
+.fix .g-steps { max-width: 46em; margin-top: .9em; } .fix details > div > .g-steps + p { margin-top: 1.2em; }
+.sheet.pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 26px 22px; max-width: none; } .sheet.pics label { display: block; padding: 0; } .sheet.pics img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); } .sheet.pics .row { display: grid; grid-template-columns: auto 1fr; gap: .8em; margin-top: .8em; } .sheet.pics label:has(:checked) img { opacity: .5; } .sheet.pics button { grid-column: 1 / -1; justify-self: start; margin: 0; }
+@media (max-width: 700px) { .g-side { grid-template-columns: minmax(0, 1fr); } .g-side figure { max-width: 300px; margin-inline: auto; } }

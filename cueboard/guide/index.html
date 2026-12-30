@@ -18,14 +18,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sunflower:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../assets/home.css?v=2">
 <link rel="stylesheet" href="../../assets/page.css?v=2">
-<link rel="stylesheet" href="../../assets/guide.css?v=1">
+<link rel="stylesheet" href="../../assets/guide.css?v=2">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page guide">
 <header class="lead">
   <a class="back" href="../">큐보드</a>
   <h1>큐보드 세팅 가이드</h1>
-  <p class="say">1번부터 7번까지 따라 하면 방송에 쓸 수 있어요. 나머지는 필요할 때 찾아보세요.</p>
+  <p class="say">사진의 빨간 번호 순서대로 누르면 돼요. 1번부터 7번까지 하면 방송에 쓸 수 있어요.</p>
   <img src="phone-land.webp" width="1500" height="692" alt="폰을 옆으로 눕힌 큐보드 버튼판. 긴급 가림, 장면, 마이크, 노래, 음량 막대, 방송 버튼이 있어요">
 </header>
 
@@ -85,622 +85,334 @@
 <main>
 <section class="group" style="padding-top:clamp(20px,3vw,40px)">
 <h2>처음 세팅</h2>
+<p>빨간 번호가 누를 곳이에요. 번호 순서대로 따라 하면 돼요.</p>
 
 <article class="job" id="need">
 <h3>1. 준비물</h3>
-<ul>
-  <li><b>방송하는 윈도우 PC.</b> 64비트 Windows 10(1809) 이상이면 돼요.</li>
-  <li><b>OBS 28 이상.</b> 버전은 OBS 창 맨 위에 적혀 있어요. 장면을 미리 만들어 두면 버튼도 저절로 만들어져요.</li>
-  <li><b>안드로이드 8 이상인 폰이나 태블릿.</b> 아이폰과 아이패드용 앱은 없어요. 안드로이드 기기가 없으면 <a href="#pc">PC 창에서 누르기</a>를 보세요.</li>
-  <li><b>같은 공유기.</b> PC는 랜선으로, 폰은 와이파이로 이어도 돼요. 같은 공유기이기만 하면 돼요.</li>
-</ul>
+<p>셋이 같은 공유기에 있으면 돼요.</p>
+<div class="g-steps"><figure><a href="s-need-1.webp"><img src="s-need-1.webp" width="960" height="720" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span>PC, 공유기, 폰이나 태블릿</span></span></figcaption></figure><figure><a href="s-need-2.webp"><img src="s-need-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: OBS 버전"></a><figcaption><span class="g-cap"><span>OBS 28 이상. 버전은 창 맨 위에 있어요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><ul><li>PC는 64비트 Windows 10(1809) 이상이면 돼요.</li><li>폰과 태블릿은 안드로이드 8 이상이면 돼요. 아이폰과 아이패드용 앱은 없어요. 안드로이드 기기가 없으면 <a href="#pc">PC에서 누르기</a>를 보세요.</li><li>PC는 랜선, 폰은 와이파이여도 같은 공유기이기만 하면 돼요.</li><li>OBS에 장면을 미리 만들어 두면 버튼도 저절로 만들어져요.</li></ul></div></details>
 </article>
 
 <article class="job" id="install">
 <h3>2. PC에 설치하기</h3>
+<p>먼저 아래 단추로 파일을 받아요.</p>
 <div class="gets">
   <a class="get" data-repo="Zaloking/cueboard" data-tag="v" data-file=".msi" href="https://github.com/Zaloking/cueboard/releases/download/v1.7.1/CueBoard-1.7.1-x64.msi">윈도우용 받기<span>1.7.1, 약 84MB</span></a>
 </div>
-<ol>
-  <li>받은 파일을 두 번 눌러 열어요.</li>
-  <li>"Windows의 PC 보호" 창이 나오면 <kbd>추가 정보</kbd>를 누른 다음 <kbd>실행</kbd>을 눌러요. 유료 서명이 없는 프로그램이라 처음 한 번 물어봐요.</li>
-  <li><kbd>설치</kbd>를 눌러요. 내 계정에만 설치해서 관리자 허용은 묻지 않아요.</li>
-  <li>끝나면 <kbd>지금 큐보드 켜기</kbd>가 체크된 채로 <kbd>마침</kbd>을 눌러요.</li>
-  <li>방화벽 창이 나오면 <kbd>허용</kbd>을 눌러요. 허용하지 않으면 폰이 PC를 찾지 못해요.</li>
-</ol>
-<div class="box">
-  <p><b>창을 닫아도 꺼지지 않아요.</b> 시계 옆 작은 그림으로 남아서 폰과 계속 이어져 있어요. 그림을 누르면 창이 다시 열려요. 아주 끄려면 그림을 오른쪽 단추로 누르고 <kbd>끝내기</kbd>를 눌러요. 그림이 안 보이면 시계 옆의 위쪽 화살표를 눌러 보세요.</p>
-</div>
-<p>방송할 때마다 켜기 귀찮으면 큐보드의 <kbd>설정</kbd>에서 <kbd>PC를 켤 때 큐보드도 함께 켜기</kbd>를 체크해 두세요.</p>
+<div class="g-steps"><figure><a href="s-install-1.webp"><img src="s-install-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 파일"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>받은 파일을 두 번 눌러요.</span></span></figcaption></figure><figure><a href="s-install-2.webp"><img src="s-install-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 추가 정보"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>파란 창이 나오면 <kbd>추가 정보</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-install-3.webp"><img src="s-install-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 실행"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span><kbd>실행</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-install-4.webp"><img src="s-install-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 설치"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span><kbd>설치</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-install-5.webp"><img src="s-install-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 마침"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span><kbd>마침</kbd>을 누르면 큐보드가 켜져요.</span></span></figcaption></figure><figure><a href="s-install-6.webp"><img src="s-install-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 6번 허용"></a><figcaption><span class="g-cap"><b class="g-n">6</b><span>이 창이 나오면 꼭 <kbd>허용</kbd>을 눌러요. 그래야 폰이 붙어요.</span></span></figcaption></figure></div>
+<h4>창을 닫아도 꺼지지 않아요</h4>
+<div class="g-steps"><figure><a href="s-install-7.webp"><img src="s-install-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 화살표"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>시계 옆 화살표를 눌러요.</span></span></figcaption></figure><figure><a href="s-install-8.webp"><img src="s-install-8.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 그림"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>큐보드 그림을 누르면 창이 다시 열려요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>설치 창과 윈도우 창은 알아보기 쉽게 다시 그린 그림이에요. 실제 창과 조금 달라요.</p><p>파란 창은 유료 서명이 없는 프로그램이라 처음 한 번 나와요. 내 계정에만 설치해서 관리자 허용은 묻지 않아요.</p><p>아주 끄려면 시계 옆 그림을 오른쪽 단추로 누르고 <kbd>끝내기</kbd>를 눌러요.</p><div class="g-steps"><figure><a href="s-install-9.webp"><img src="s-install-9.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: PC를 켤 때 큐보드도 함께 켜기"></a><figcaption><span class="g-cap"><span>PC를 켤 때마다 저절로 켜지게 하려면 <kbd>설정</kbd>에서 여기를 체크해요.</span></span></figcaption></figure></div></div></details>
 </article>
 
 <article class="job" id="obs">
 <h3>3. OBS와 잇기</h3>
-<p>OBS에서 한 번만 켜 주면 다음부터는 저절로 이어져요. 비밀번호는 큐보드가 알아서 읽으니 옮겨 적지 않아도 돼요.</p>
-<ol>
-  <li>OBS를 켜고 위쪽 메뉴에서 <kbd>도구</kbd>, <kbd>WebSocket 서버 설정</kbd>을 차례로 눌러요.</li>
-  <li><kbd>WebSocket 서버 사용</kbd>을 체크하고 <kbd>확인</kbd>을 눌러요.</li>
-  <li>큐보드 왼쪽 아래에 초록 점과 "OBS 연결됨"이 나오는지 봐요.</li>
-</ol>
-<figure class="mid"><a href="obs-websocket.webp"><img src="obs-websocket.webp" width="657" height="565" loading="lazy" alt="OBS의 WebSocket 서버 설정 창. 맨 위 WebSocket 서버 사용이 체크되어 있어요"></a><figcaption>맨 위 칸만 체크하면 돼요. 서버 포트와 비밀번호는 사진과 달라도 그대로 두세요.</figcaption></figure>
-<p>처음 이어지면 OBS에 있는 장면과 소리로 버튼판을 하나 만들어 줘요. 장면은 그림이 있는 버튼이 되고, 소리는 켜고 끄는 버튼과 음량 막대가 돼요.</p>
-<figure><a href="obs-main.webp"><img src="obs-main.webp" width="1184" height="690" loading="lazy" alt="OBS 창. 장면 목록에 대기 화면, 토크, 게임이 있고 소스 목록에 웹캠, 노래, 마이크가 있어요"></a><figcaption>OBS에 이렇게 있으면</figcaption></figure>
-<figure><a href="pc-edit.webp"><img src="pc-edit.webp" width="1800" height="1119" loading="lazy" alt="큐보드의 버튼판 화면. OBS의 장면과 소리가 버튼으로 만들어져 있어요"></a><figcaption>큐보드에는 이렇게 만들어져요.</figcaption></figure>
-<div class="box"><p>나중에 OBS의 장면이나 소스 <b>이름을 바꾸면</b> 버튼이 그것을 못 찾아요. 버튼에 "OBS에 없는 장면"이라고 나오면 <a href="#edit">버튼을 고쳐서</a> 다시 골라 주세요.</p></div>
+<p>OBS에서 한 번만 켜 주면 다음부터는 저절로 이어져요.</p>
+<div class="g-steps"><figure><a href="s-obs-1.webp"><img src="s-obs-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 도구, 2번 WebSocket 서버 설정"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>OBS 맨 위의 <kbd>도구</kbd>를 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span><kbd>WebSocket 서버 설정</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-obs-2.webp"><img src="s-obs-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 WebSocket 서버 사용"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span><kbd>WebSocket 서버 사용</kbd>을 체크해요.</span></span></figcaption></figure><figure><a href="s-obs-3.webp"><img src="s-obs-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 확인"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>아래쪽 <kbd>확인</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-obs-4.webp"><img src="s-obs-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 OBS 연결됨"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span>큐보드 왼쪽 아래에 초록 점과 "OBS 연결됨"이 나오면 끝이에요.</span></span></figcaption></figure></div>
+<h4>버튼이 저절로 생겨요</h4>
+<div class="g-steps"><figure><a href="s-obs-5.webp"><img src="s-obs-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 장면 목록, 노래와 마이크"></a><figcaption><span class="g-cap"><span>OBS에 있는 장면과 소리가</span></span></figcaption></figure><figure><a href="s-obs-6.webp"><img src="s-obs-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 저절로 만들어진 버튼"></a><figcaption><span class="g-cap"><span>큐보드에 버튼으로 만들어져요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>서버 포트와 비밀번호는 사진과 달라도 그대로 두세요. 비밀번호는 큐보드가 알아서 읽어요.</p><p>나중에 OBS의 장면이나 소스 이름을 바꾸면 버튼이 그것을 못 찾아요. "OBS에 없는 장면"이라고 나오면 <a href="#edit">버튼을 고쳐서</a> 다시 골라 주세요.</p></div></details>
 </article>
 
 <article class="job" id="app">
 <h3>4. 폰에 앱 설치하기</h3>
-<p>폰으로 이 페이지를 보고 있으면 아래 버튼으로 바로 받아요.</p>
+<p>폰으로 이 페이지를 열고 아래 단추를 눌러요.</p>
 <div class="gets">
   <a class="get" data-repo="Zaloking/cueboard" data-tag="v" data-file=".apk" href="https://github.com/Zaloking/cueboard/releases/download/v1.7.1/CueBoard-1.7.1.apk">안드로이드용 받기<span>1.7.1, 약 5MB</span></a>
 </div>
-<p>PC로 보고 있으면 큐보드의 <kbd>기기</kbd>에서 <kbd>QR 열기</kbd>, <kbd>앱 받기 QR 보기</kbd>를 누르고 폰 카메라로 찍으세요.</p>
-<ol>
-  <li>다 받으면 알림이나 '내 파일'에서 받은 파일을 눌러요.</li>
-  <li>"출처를 알 수 없는 앱"을 묻는 창이 나오면 <kbd>설정</kbd>을 눌러 지금 쓰는 브라우저를 허용하고 뒤로 돌아와요.</li>
-  <li><kbd>설치</kbd>를 누르고, 끝나면 큐보드를 열어요.</li>
-</ol>
-<div class="box">
-  <p><b>갤럭시에서 설치가 막히면</b> 폰의 설정에서 '보안 위험 자동 차단'을 찾아 잠깐 끄고 설치한 뒤, 꼭 다시 켜 주세요.</p>
-  <p>'Play 프로텍트' 창이 나오면 <kbd>세부정보 더보기</kbd>를 눌러야 설치 버튼이 보일 수 있어요. 글자는 폰마다 조금 달라요.</p>
-</div>
+<div class="g-steps"><figure><a href="s-app-1.webp"><img src="s-app-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 설정"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>받은 파일을 눌러요. 이 창이 나오면 <kbd>설정</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-app-2.webp"><img src="s-app-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 허용"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span><kbd>허용</kbd>을 켜고 뒤로 돌아와요.</span></span></figcaption></figure><figure><a href="s-app-3.webp"><img src="s-app-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 설치"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span><kbd>설치</kbd>를 누르고, 끝나면 열어요.</span></span></figcaption></figure></div>
+<h4>PC로 이 페이지를 보고 있으면</h4>
+<div class="g-steps"><figure><a href="s-app-4.webp"><img src="s-app-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 기기, 2번 QR 열기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>큐보드에서 <kbd>기기</kbd>를 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span><kbd>QR 열기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-app-5.webp"><img src="s-app-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 앱 받기 QR 보기"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span><kbd>앱 받기 QR 보기</kbd>를 누르고, 나온 QR을 폰 카메라로 찍어요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>폰 화면은 알아보기 쉽게 다시 그린 그림이에요. 글자는 폰마다 조금 달라요.</p><p>갤럭시에서 설치가 막히면 폰의 설정에서 '보안 위험 자동 차단'을 찾아 잠깐 끄고 설치한 뒤, 꼭 다시 켜 주세요.</p><p>'Play 프로텍트' 창이 나오면 <kbd>세부정보 더보기</kbd>를 눌러야 설치 버튼이 보일 수 있어요.</p></div></details>
 </article>
 
 <article class="job" id="pair">
 <h3>5. 폰 등록하기</h3>
-<p>등록한 기기만 버튼을 누를 수 있어요. 기기마다 한 번만 하면 돼요.</p>
-<h4>QR로 등록하기</h4>
-<ol>
-  <li>PC 큐보드에서 <kbd>기기</kbd>, <kbd>QR 열기</kbd>를 눌러요.</li>
-  <li>폰의 큐보드 앱에서 <kbd>QR 찍기</kbd>를 누르고 PC 화면의 QR을 비춰요. 폰의 기본 카메라가 아니라 큐보드 앱으로 찍어야 해요.</li>
-  <li>폰에 버튼판이 나오면 끝이에요.</li>
-</ol>
-<div class="phones">
-<figure><a href="phone-first.webp"><img src="phone-first.webp" width="720" height="1560" loading="lazy" alt="폰 앱의 첫 화면. QR 찍기와 숫자로 등록하기 버튼이 있어요"></a><figcaption>폰 앱을 처음 열면 나오는 화면</figcaption></figure>
-<figure class="wide"><a href="pc-qr.webp"><img src="pc-qr.webp" width="1140" height="1200" loading="lazy" alt="큐보드의 기기 화면. 기기 추가 칸에 QR이 열려 있어요"></a><figcaption>PC 화면이에요. 이 사진의 QR은 견본이라 찍어도 등록되지 않아요. 왼쪽 메뉴는 버전마다 조금 달라요.</figcaption></figure>
-</div>
-<div class="box hot"><p><b>방송 중에는 QR을 열지 마세요.</b> 화면에 비친 QR을 다른 사람이 볼 수 있어요. QR은 한 번 쓰거나 2분이 지나면 못 쓰게 되고, 등록이 끝나면 저절로 닫혀요.</p></div>
-<h4>숫자로 등록하기</h4>
-<p>카메라가 없거나 QR이 잘 안 찍히면 이 방법을 쓰세요.</p>
-<ol>
-  <li>PC에서 <kbd>기기</kbd>, <kbd>QR 열기</kbd>를 눌러 둬요.</li>
-  <li>폰에서 <kbd>숫자로 등록하기</kbd>를 누르고, 아래에 나온 내 PC 이름을 눌러요.</li>
-  <li>폰과 PC에 여섯 자리 숫자가 나와요. 두 숫자가 같으면 PC에서 <kbd>같아요, 등록하기</kbd>를 눌러요.</li>
-</ol>
-<div class="phones">
-<figure><a href="phone-near.webp"><img src="phone-near.webp" width="720" height="1560" loading="lazy" alt="폰 앱의 첫 화면. 숫자로 등록하기 아래에 내 방송 PC 버튼이 있어요"></a><figcaption>폰에서 내 PC를 골라요.</figcaption></figure>
-<figure><a href="phone-num.webp"><img src="phone-num.webp" width="720" height="1560" loading="lazy" alt="폰 화면에 404 294라는 숫자가 나와 있어요"></a><figcaption>폰에 나온 숫자</figcaption></figure>
-<figure class="wide"><a href="pc-number.webp"><img src="pc-number.webp" width="1140" height="760" loading="lazy" alt="PC 화면에 같은 숫자 404 294와 같아요, 등록하기 버튼이 나와 있어요"></a><figcaption>PC에 나온 숫자. 둘이 같아야 해요.</figcaption></figure>
-</div>
-<div class="box hot"><p>숫자가 다르면 <kbd>달라요</kbd>를 누르세요. 같은 와이파이의 누군가가 끼어들었을 수 있어요. 카페 같은 공용 와이파이라면 등록하지 마세요.</p></div>
+<p>기기마다 한 번만 하면 돼요.</p>
+<div class="g-steps"><figure><a href="s-app-4.webp"><img src="s-app-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 기기, 2번 QR 열기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>PC 큐보드에서 <kbd>기기</kbd>를 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span><kbd>QR 열기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-pair-1.webp"><img src="s-pair-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 QR 찍기"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>폰의 큐보드 앱에서 <kbd>QR 찍기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-pair-2.webp"><img src="s-pair-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 PC의 QR"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>PC 화면의 QR을 비춰요.</span></span></figcaption></figure><figure><a href="s-pair-3.webp"><img src="s-pair-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 버튼판"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span>폰에 버튼판이 나오면 끝이에요.</span></span></figcaption></figure></div>
+<div class="box hot"><p><b>방송 중에는 QR을 열지 마세요.</b> 다른 사람이 화면에서 찍을 수 있어요.</p></div>
+<h4>카메라가 없으면 숫자로 등록해요</h4>
+<p>PC에서 <kbd>QR 열기</kbd>를 눌러 둔 채로 해요.</p>
+<div class="g-steps"><figure><a href="s-pair-4.webp"><img src="s-pair-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 숫자로 등록하기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>폰에서 <kbd>숫자로 등록하기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-pair-5.webp"><img src="s-pair-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 내 방송 PC"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>내 PC 이름을 눌러요.</span></span></figcaption></figure><figure><a href="s-pair-6.webp"><img src="s-pair-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 폰에 나온 숫자"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>폰에 숫자가 나와요.</span></span></figcaption></figure><figure><a href="s-pair-7.webp"><img src="s-pair-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 PC에 나온 숫자, 5번 같아요, 등록하기"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>PC의 숫자가 폰과 같은지 봐요.</span></span><span class="g-cap"><b class="g-n">5</b><span>같으면 <kbd>같아요, 등록하기</kbd>를 눌러요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>폰의 기본 카메라가 아니라 큐보드 앱의 <kbd>QR 찍기</kbd>로 찍어야 해요.</p><p>QR은 한 번 쓰거나 2분이 지나면 못 쓰게 되고, 등록이 끝나면 저절로 닫혀요.</p><p>숫자가 다르면 <kbd>달라요</kbd>를 누르세요. 같은 와이파이의 누군가가 끼어들었을 수 있어요. 카페 같은 공용 와이파이라면 등록하지 마세요.</p></div></details>
 </article>
 
 <article class="job" id="press">
 <h3>6. 버튼 눌러 보기</h3>
-<div class="phones">
-<figure><a href="phone-board.webp"><img src="phone-board.webp" width="720" height="1560" loading="lazy" alt="폰을 세로로 든 버튼판"></a><figcaption>처음 만들어진 버튼판이에요.</figcaption></figure>
-<div class="wide" style="flex:1 1 380px">
-<dl style="margin-top:0">
-  <div><dt>장면</dt><dd>누르면 OBS 장면이 바로 바뀌어요. 지금 나가는 장면에는 "지금 장면"이라고 나와요.</dd></div>
-  <div><dt>마이크, 노래, 웹캠</dt><dd>누를 때마다 켜지고 꺼져요. 버튼 아래에 "켜짐", "꺼짐", "숨김"이 나와요. OBS에서 직접 바꿔도 따라와요.</dd></div>
-  <div><dt>음량 막대</dt><dd>버튼 위에서 손가락을 <b>위로 밀면 커지고 아래로 밀면 작아져요</b>. 옆으로는 움직이지 않아요.</dd></div>
-  <div><dt>방송</dt><dd>1.5초 동안 꾹 누르면 <b>진짜 방송이 시작돼요</b>. 연습할 때는 누르지 마세요.</dd></div>
-  <div><dt>흐린 버튼</dt><dd>지금은 쓸 수 없는 버튼이에요. 까닭이 버튼 아래에 나와요.</dd></div>
-  <div><dt>장 넘기기</dt><dd>방송, 노래와 PC 같은 탭을 눌러요.</dd></div>
-  <div><dt>밤 밝기</dt><dd>방이 어두우면 화면 왼쪽이나 오른쪽 끝을 위아래로 밀어요. 버튼판이 밝아지거나 어두워져요.</dd></div>
-</dl>
-</div>
-</div>
+<p>번호가 붙은 버튼을 하나씩 눌러 보세요.</p>
+<div class="g-side"><figure><a href="s-press-1.webp"><img src="s-press-1.webp" width="720" height="1560" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 게임 장면, 2번 마이크, 3번 마이크 음량, 4번 녹화 멈춤, 5번 방송, 6번 장 이름"></a></figure><div><span class="g-cap"><b class="g-n">1</b><span><b>장면.</b> 누르면 OBS 화면이 바로 바뀌어요.</span></span><span class="g-cap"><b class="g-n">2</b><span><b>켜고 끄기.</b> 누를 때마다 "켜짐", "꺼짐"이 바뀌어요.</span></span><span class="g-cap"><b class="g-n">3</b><span><b>음량.</b> 버튼 위에서 위로 밀면 커지고, 아래로 밀면 작아져요.</span></span><span class="g-cap"><b class="g-n">4</b><span><b>흐린 버튼.</b> 지금은 쓸 수 없는 버튼이에요. 까닭이 아래에 나와요.</span></span><span class="g-cap"><b class="g-n">5</b><span><b>방송.</b> 1.5초 꾹 누르면 <b>진짜 방송이 시작돼요.</b> 연습할 때는 누르지 마세요.</span></span><span class="g-cap"><b class="g-n">6</b><span><b>장 넘기기.</b> 이름을 누르면 다른 버튼판이 나와요.</span></span></div></div>
 <h4>폰 설정</h4>
-<p>폰 화면 오른쪽 위의 설정에서 떨림, 누름 소리, 왼손용 배치, 화면 방향을 바꿀 수 있어요. 누름 소리는 처음에는 꺼져 있어요. 켜면 방송 마이크에 들어갈 수 있어요.</p>
-<div class="phones keep">
-<figure><a href="phone-set2.webp"><img src="phone-set2.webp" width="720" height="1560" loading="lazy" alt="폰 앱의 설정 화면"></a><figcaption>폰의 설정 화면을 아래로 내린 모습</figcaption></figure>
-</div>
+<div class="g-steps"><figure><a href="s-press-2.webp"><img src="s-press-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 설정"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>폰 오른쪽 위의 그림을 눌러요.</span></span></figcaption></figure><figure><a href="s-press-3.webp"><img src="s-press-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 설정 칸"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>떨림, 누름 소리, 화면 방향을 골라요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>OBS에서 직접 바꿔도 버튼이 따라와요.</p><p>누름 소리는 처음에 꺼져 있어요. 켜면 방송 마이크에 들어갈 수 있어요.</p><p>방이 어두우면 화면 왼쪽이나 오른쪽 끝을 위아래로 밀어요. 버튼판이 밝아지거나 어두워져요.</p></div></details>
 </article>
 
 <article class="job" id="cover">
 <h3>7. 긴급 가림 정하기</h3>
-<p>보이면 안 되는 것이 떴을 때 한 번 누르는 버튼이에요. 정해 둔 장면으로 바꾸고, OBS에서 나는 소리와 카메라를 모두 꺼요. 다시 누르면 가리기 전으로 돌아가요.</p>
-<div class="phones">
-<figure><a href="panel-cover.webp"><img src="panel-cover.webp" width="608" height="785" loading="lazy" alt="긴급 가림 버튼 설정. 대신 보여 줄 장면에 대기 화면이 골라져 있어요"></a><figcaption>PC에서 고르는 칸</figcaption></figure>
-<div class="wide" style="flex:1 1 380px">
-<ol style="margin-top:0">
-  <li>PC 큐보드의 <kbd>버튼판</kbd>에서 <kbd>긴급 가림</kbd> 버튼을 눌러 골라요.</li>
-  <li>오른쪽 '대신 보여 줄 장면'에서 장면을 골라요. 마땅한 장면이 없으면 <kbd>OBS에 대기 화면 만들기</kbd>를 눌러요. 글과 색은 나중에 OBS에서 바꿀 수 있어요.</li>
-  <li>방송을 켜지 않은 채로 폰에서 <kbd>긴급 가림</kbd>을 눌러 봐요. 화면이 바뀌고, 마이크와 웹캠이 꺼지는지 OBS에서 봐요.</li>
-  <li>한 번 더 눌러서 원래대로 돌아오는지 봐요.</li>
-</ol>
-</div>
-</div>
-<figure><a href="phone-cover.webp"><img src="phone-cover.webp" width="1500" height="692" loading="lazy" alt="긴급 가림을 누른 뒤의 폰 화면. 가려짐이라고 나오고 마이크, 노래, 웹캠이 모두 꺼져 있어요"></a><figcaption>"가려짐"이라고 나오고 마이크, 노래, 웹캠이 모두 꺼졌어요.</figcaption></figure>
-<div class="box hot">
-  <p><b>방송 전에 내 마이크와 웹캠으로 꼭 한 번 연습하세요.</b></p>
-  <p>대신 보여 줄 장면 안에 넣어 둔 음악과 영상은 꺼지지 않아요. "가리지 못한 것이 있어요"나 "가려졌는지 몰라요"가 나오면 OBS에서 직접 가려 주세요.</p>
-</div>
+<p>보이면 안 되는 것이 떴을 때 한 번 눌러 화면, 소리, 카메라를 모두 막는 버튼이에요.</p>
+<div class="g-steps"><figure><a href="s-cover-1.webp"><img src="s-cover-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 긴급 가림"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>버튼판</kbd>에서 <kbd>긴급 가림</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-cover-2.webp"><img src="s-cover-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 대기 화면"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>가렸을 때 대신 보여 줄 장면을 골라요.</span></span></figcaption></figure><figure><a href="s-cover-3.webp"><img src="s-cover-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 긴급 가림"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>방송을 켜지 않은 채로 폰에서 눌러 봐요.</span></span></figcaption></figure><figure><a href="s-cover-4.webp"><img src="s-cover-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 가려진 버튼들"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>"가려짐"이 나오고 소리와 웹캠이 꺼지면 잘된 거예요.</span></span></figcaption></figure><figure><a href="s-cover-5.webp"><img src="s-cover-5.webp" width="960" height="443" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 원래대로 돌아온 버튼들"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span>한 번 더 누르면 원래대로 돌아와요.</span></span></figcaption></figure></div>
+<div class="box hot"><p><b>방송 전에 꼭 한 번 연습하세요.</b> 대신 보여 줄 장면 안에 넣어 둔 음악과 영상은 꺼지지 않아요.</p></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>마땅한 장면이 없으면 <kbd>OBS에 대기 화면 만들기</kbd>를 눌러요. 글과 색은 나중에 OBS에서 바꿀 수 있어요.</p><p>"가리지 못한 것이 있어요"나 "가려졌는지 몰라요"가 나오면 OBS에서 직접 가려 주세요.</p></div></details>
 </article>
 </section>
 
 <section class="group">
 <h2>버튼판 꾸미기</h2>
-<p>PC 큐보드의 버튼판 화면에서 해요. 고치면 폰에도 바로 나와요.</p>
+<p>PC 큐보드의 <kbd>버튼판</kbd>에서 해요. 고치면 폰에도 바로 나와요.</p>
 
 <article class="job" id="edit">
 <h3>버튼 만들고 고치기</h3>
-<figure><a href="pc-edit-empty.webp" class="marks"><img src="pc-edit-empty.webp" width="1800" height="1119" loading="lazy" alt="버튼판을 꾸미는 PC 화면. 왼쪽에 동작 목록, 가운데에 버튼판, 오른쪽에 고른 버튼의 설정이 있어요"><i style="left:24.6%;top:15.2%">1</i><i style="left:54%;top:29%">2</i><i style="left:81%;top:15.8%">3</i><i style="left:61.5%;top:6.4%">4</i></a>
-<figcaption>1 동작 목록, 2 버튼판, 3 고른 버튼의 설정, 4 디자인</figcaption></figure>
-<ol>
-  <li>버튼판(2)에서 빈칸을 눌러요.</li>
-  <li>동작 목록(1)에서 할 일을 골라요. 버튼이 바로 생겨요. 목록에서 버튼판으로 끌어다 놓아도 돼요.</li>
-  <li>오른쪽 설정(3)에서 이름, 그림, 색을 바꿔요.</li>
-</ol>
-<dl>
-  <div><dt>자리 바꾸기</dt><dd>버튼을 끌어서 다른 칸에 놓아요.</dd></div>
-  <div><dt>복사와 지우기</dt><dd>버튼을 고르고 설정 맨 아래의 <kbd>복사</kbd>나 <kbd>지우기</kbd>를 눌러요. 복사한 것은 빈칸을 누르면 나오는 <kbd>붙여 넣기</kbd>로 넣어요.</dd></div>
-  <div><dt>되돌리기</dt><dd>잘못 고쳤으면 <kbd>Ctrl</kbd>+<kbd>Z</kbd>를 눌러요. 오른쪽 위 화살표를 눌러도 돼요.</dd></div>
-  <div><dt>내 그림 넣기</dt><dd>그림 옆의 <kbd>고르기</kbd>를 누르면 준비된 그림이나 내 그림 파일을 고를 수 있어요. 꺼졌을 때 그림을 따로 정할 수도 있어요.</dd></div>
-</dl>
-<h4>버튼 하나에 여러 동작 묶기</h4>
-<div class="panels">
-<figure><a href="panel-multi.webp"><img src="panel-multi.webp" width="608" height="1645" loading="lazy" alt="게임 시작 버튼 설정. 장면 바꾸기, 소리 켜기, 방송 제목 바꾸기 세 동작이 차례로 들어 있어요"></a><figcaption>버튼 하나로 장면, 마이크, 방송 제목을 한 번에 바꿔요.</figcaption></figure>
-<div style="flex:1 1 320px">
-<p style="margin-top:0">설정에서 <kbd>동작 더하기</kbd>를 누르거나, 이미 있는 버튼 위에 동작을 끌어다 놓아요. 위에서부터 차례대로 해요.</p>
-<p>위쪽 화살표를 누르면 그 동작을 먼저 하고, X를 누르면 빠져요. 사이에 쉬는 시간이 필요하면 <kbd>잠깐 기다리기</kbd>를 넣어요.</p>
-</div>
-</div>
-<h4>누르는 방법 고르기</h4>
-<div class="scroll"><table>
-  <tr><th>고르는 것</th><th>이럴 때 써요</th></tr>
-  <tr><td>누르면 바로 해요</td><td>대부분의 버튼</td></tr>
-  <tr><td>꾹 눌러야 해요</td><td>실수로 누르면 안 되는 버튼. 누르는 시간도 정해요.</td></tr>
-  <tr><td>누르는 동안만 켜요</td><td>말할 때만 마이크를 켜고 싶을 때</td></tr>
-  <tr><td>짧게와 길게를 다르게</td><td>버튼 하나에 두 가지 일을 넣고 싶을 때</td></tr>
-</table></div>
+<div class="g-steps"><figure><a href="s-edit-1.webp"><img src="s-edit-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 빈칸 1번째 줄 1번째, 2번 장면 바꾸기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>빈칸을 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span>할 일을 골라요. 버튼이 바로 생겨요.</span></span></figcaption></figure><figure><a href="s-edit-2.webp"><img src="s-edit-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 이름과 할 일"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>오른쪽에서 이름과 할 일을 정해요.</span></span></figcaption></figure><figure><a href="s-edit-3.webp"><img src="s-edit-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 고르기, 5번 색"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>그림을 바꿔요. 내 사진도 돼요.</span></span><span class="g-cap"><b class="g-n">5</b><span>색을 골라요.</span></span></figcaption></figure></div>
+<h4>자리 바꾸기, 되돌리기, 지우기</h4>
+<div class="g-steps"><figure><a href="s-edit-4.webp"><img src="s-edit-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 옮길 버튼"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>버튼을 끌어서 다른 칸에 놓으면 자리가 바뀌어요.</span></span></figcaption></figure><figure><a href="s-edit-5.webp"><img src="s-edit-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 되돌리기"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>잘못 고쳤으면 왼쪽으로 굽은 화살표를 눌러요.</span></span></figcaption></figure><figure><a href="s-edit-6.webp"><img src="s-edit-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 복사와 지우기"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>버튼을 고르고 맨 아래에서 <kbd>복사</kbd>나 <kbd>지우기</kbd>를 눌러요.</span></span></figcaption></figure></div>
+<h4>버튼 하나에 여러 일 넣기</h4>
+<div class="g-steps"><figure><a href="s-edit-7.webp"><img src="s-edit-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 동작 더하기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>동작 더하기</kbd>를 누르고 더할 일을 골라요.</span></span></figcaption></figure><figure><a href="s-edit-8.webp"><img src="s-edit-8.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 위로 올리기, 3번 빼기"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>위에서부터 차례대로 해요. 화살표로 순서를 바꿔요.</span></span><span class="g-cap"><b class="g-n">3</b><span>X를 누르면 빠져요.</span></span></figcaption></figure></div>
+<h4>누르는 방법 바꾸기</h4>
+<div class="g-steps"><figure><a href="s-edit-9.webp"><img src="s-edit-9.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 누르는 동안만 켜요"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>누르는 방법</kbd>을 눌러 하나를 골라요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><ul><li><b>누르면 바로 해요.</b> 대부분의 버튼은 이대로 두면 돼요.</li><li><b>꾹 눌러야 해요.</b> 실수로 누르면 안 되는 버튼에 좋아요. 누르는 시간도 정해요.</li><li><b>누르는 동안만 켜요.</b> 말할 때만 마이크를 켜고 싶을 때 써요.</li><li><b>짧게와 길게를 다르게.</b> 버튼 하나에 두 가지 일을 넣어요.</li><li>목록에서 버튼판으로 끌어다 놓아도 버튼이 생겨요. 여러 일 사이에 쉬는 시간이 필요하면 <kbd>잠깐 기다리기</kbd>를 넣어요.</li><li>되돌리기는 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로도 돼요. 복사한 버튼은 빈칸을 누르고 <kbd>붙여 넣기</kbd>로 넣어요.</li></ul></div></details>
 </article>
 
 <article class="job" id="pages">
 <h3>장과 폴더</h3>
-<p><b>장</b>은 버튼판의 쪽이에요. <kbd>장 더하기</kbd>를 누르면 늘어나고, 폰에서는 탭으로 나와요. 아무 버튼도 고르지 않으면 오른쪽에 장 설정이 나와서 이름과 순서, 칸 수를 바꿀 수 있어요. 칸 수는 모든 장에 같이 바뀌어요.</p>
-<div class="panels">
-<figure><a href="panel-folder.webp"><img src="panel-folder.webp" width="608" height="530" loading="lazy" alt="효과음 모음 폴더 설정. 폴더 안 꾸미기 버튼이 있어요"></a><figcaption>폴더 버튼을 고르면 나오는 설정</figcaption></figure>
-<div style="flex:1 1 320px"><p style="margin-top:0"><b>폴더</b>는 버튼 하나에 버튼 여러 개를 묶어 두는 것이에요. 동작 목록 맨 아래의 <kbd>폴더 열기</kbd>로 만들고, <kbd>폴더 안 꾸미기</kbd>를 눌러 안에 버튼을 넣어요. 효과음처럼 수가 많은 버튼에 좋아요. 다 꾸몄으면 <kbd>폴더에서 나가기</kbd>를 눌러요.</p></div>
-</div>
+<p>장은 버튼판의 쪽이고, 폴더는 버튼 여러 개를 묶어 두는 버튼이에요.</p>
+<div class="g-steps"><figure><a href="s-pages-1.webp"><img src="s-pages-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 장 더하기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>장 더하기</kbd>를 누르면 쪽이 늘어나요.</span></span></figcaption></figure><figure><a href="s-pages-2.webp"><img src="s-pages-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 방송, 3번 칸 수"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>장의 이름을 바꿔요.</span></span><span class="g-cap"><b class="g-n">3</b><span>칸 수를 바꿔요. 모든 장에 같이 바뀌어요.</span></span></figcaption></figure></div>
+<h4>폴더 만들기</h4>
+<div class="g-steps"><figure><a href="s-pages-3.webp"><img src="s-pages-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 폴더 열기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>동작 목록 맨 아래의 <kbd>폴더 열기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-pages-4.webp"><img src="s-pages-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 폴더 안 꾸미기"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span><kbd>폴더 안 꾸미기</kbd>를 누르고 안에 버튼을 넣어요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>다 꾸몄으면 <kbd>폴더에서 나가기</kbd>를 눌러요. 효과음처럼 수가 많은 버튼에 좋아요.</p><p>장 이름이 안 보이면 아무 버튼도 고르지 않은 채로 오른쪽을 보세요.</p></div></details>
 </article>
 
 <article class="job" id="look">
 <h3>디자인 고르기</h3>
-<p>PC에서는 버튼판 화면 위쪽에서, 폰에서는 오른쪽 위의 디자인 버튼에서 골라요. 폰과 태블릿을 서로 다른 디자인으로 쓰려면 PC의 <kbd>모든 기기에 같이 쓰기</kbd>를 끄고 기기에서 각각 골라요.</p>
+<div class="g-steps"><figure><a href="s-look-1.webp"><img src="s-look-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 디자인"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>PC에서는 버튼판 위쪽에서 골라요.</span></span></figcaption></figure><figure><a href="s-look-2.webp"><img src="s-look-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 디자인"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>폰에서는 오른쪽 위의 팔레트를 눌러요.</span></span></figcaption></figure><figure><a href="s-look-3.webp"><img src="s-look-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 디자인 다섯 가지"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>마음에 드는 것을 눌러요.</span></span></figcaption></figure></div>
+<h4>다섯 가지 디자인</h4>
 <div class="looks">
-  <figure><img src="../../images/cueboard-water.jpg" width="1600" height="1000" loading="lazy" alt="물유리 디자인"><figcaption><b>물유리.</b> 장면 그림이 버튼 안에 보여요.</figcaption></figure>
-  <figure><img src="../../images/cueboard-switcher.jpg" width="1600" height="1000" loading="lazy" alt="방송국 스위처 디자인"><figcaption><b>방송국 스위처.</b> 불 들어오는 네모 버튼이에요.</figcaption></figure>
-  <figure><img src="../../images/cueboard-view.jpg" width="1600" height="1000" loading="lazy" alt="멀티뷰 디자인"><figcaption><b>멀티뷰.</b> 장면을 크게 보며 골라요.</figcaption></figure>
-  <figure><img src="../../images/cueboard-sticker.jpg" width="1600" height="1000" loading="lazy" alt="스티커 디자인"><figcaption><b>스티커.</b> 켜지면 웃고 꺼지면 잠들어요.</figcaption></figure>
-  <figure><img src="../../images/cueboard-type.jpg" width="1600" height="1000" loading="lazy" alt="글자 디자인"><figcaption><b>글자.</b> 가장 크고 가장 빨라요. 오래된 폰에 좋아요.</figcaption></figure>
+<figure><a href="../../images/cueboard-water.jpg"><img src="../../images/cueboard-water.jpg" width="1600" height="1000" loading="lazy" alt="물유리. 장면 그림이 버튼 안에 보여요."></a><figcaption>물유리. 장면 그림이 버튼 안에 보여요.</figcaption></figure>
+<figure><a href="../../images/cueboard-switcher.jpg"><img src="../../images/cueboard-switcher.jpg" width="1600" height="1000" loading="lazy" alt="방송국 스위처. 불 들어오는 네모 버튼이에요."></a><figcaption>방송국 스위처. 불 들어오는 네모 버튼이에요.</figcaption></figure>
+<figure><a href="../../images/cueboard-view.jpg"><img src="../../images/cueboard-view.jpg" width="1600" height="1000" loading="lazy" alt="멀티뷰. 장면을 크게 보며 골라요."></a><figcaption>멀티뷰. 장면을 크게 보며 골라요.</figcaption></figure>
+<figure><a href="../../images/cueboard-sticker.jpg"><img src="../../images/cueboard-sticker.jpg" width="1600" height="1000" loading="lazy" alt="스티커. 켜지면 웃고 꺼지면 잠들어요."></a><figcaption>스티커. 켜지면 웃고 꺼지면 잠들어요.</figcaption></figure>
+<figure><a href="../../images/cueboard-type.jpg"><img src="../../images/cueboard-type.jpg" width="1600" height="1000" loading="lazy" alt="글자. 가장 크고 가장 빨라요. 오래된 폰에 좋아요."></a><figcaption>글자. 가장 크고 가장 빨라요. 오래된 폰에 좋아요.</figcaption></figure>
 </div>
-<div class="phones keep">
-<figure><a href="phone-design.webp"><img src="phone-design.webp" width="720" height="1560" loading="lazy" alt="폰에서 디자인을 고르는 화면"></a><figcaption>폰에서 고르는 화면. 방이 어두우면 '밤 밝기'를 낮춰요.</figcaption></figure>
-</div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>폰과 태블릿을 서로 다른 디자인으로 쓰려면 PC의 <kbd>모든 기기에 같이 쓰기</kbd>를 끄고 기기에서 각각 골라요.</p><p>방이 어두우면 폰에서 '밤 밝기'를 낮춰요.</p></div></details>
 </article>
 </section>
 
 <section class="group">
 <h2>기능별 세팅</h2>
+<p>필요한 것만 골라서 보면 돼요.</p>
 
 <article class="job" id="show">
 <h3>방송 화면</h3>
-<p>방송 전 대기 화면, 쉬는 시간 화면, 종료 화면을 버튼 하나로 바꿔요. 남은 시간과 후원 목표, 지금 나오는 노래 제목도 보여 줄 수 있어요. 디자인은 스무 가지예요. PC와 폰이 모두 1.4.0 이상이어야 해요.</p>
-<figure><a href="show-20.webp"><img src="show-20.webp" width="1600" height="734" loading="lazy" alt="물유리, 스티커, 필름, 글자, 포장마차, 픽셀 게임, 지하철, 칠판, 보름달, 네온 간판, 카세트, 공항 안내판, 벚꽃, 고양이, 로켓, 민화, 색종이, 눈사람, 만화, 옛날 컴퓨터 디자인의 대기 화면 스무 장"></a><figcaption>고를 수 있는 디자인. 시간이 갈수록 물이 차고, 고양이가 올라오고, 로켓이 떠날 준비를 해요.</figcaption></figure>
-<h4>처음 한 번 넣기</h4>
-<ol>
-  <li>OBS를 켠 채로 PC 큐보드의 <kbd>방송 화면</kbd>, <kbd>대기, 종료 화면</kbd>을 차례로 열고 <kbd>OBS에 넣기</kbd>를 눌러요. OBS에 '큐보드 방송 화면' 장면이 하나 생겨요. 지금 쓰는 장면은 바뀌지 않아요.</li>
-  <li><kbd>버튼판에 버튼 넣기</kbd>를 눌러요. 버튼판에 '방송 화면' 장이 생기고 버튼 13개가 들어가요. 필요 없는 것은 지워도 돼요.</li>
-  <li>디자인을 고르고 글과 시간을 적어요. <kbd>움직이는 모습 보기</kbd>를 누르면 인터넷 창에서 미리 볼 수 있어요. 방송에는 나가지 않아요.</li>
-</ol>
-<div class="panels">
-<figure><a href="phone-show.webp"><img src="phone-show.webp" width="720" height="1560" loading="lazy" alt="폰의 방송 화면 장. 대기 화면, 쉬는 시간, 방송 끝, 방송으로, 5분 더, 금액 더하기, 되돌리기, 목표 막대, 노래 제목, 시간 처음부터 버튼이 있어요"></a><figcaption>폰의 '방송 화면' 장</figcaption></figure>
-<div style="flex:1 1 320px">
-<h4 style="margin-top:0">버튼</h4>
-<dl>
-  <div><dt>대기 화면, 쉬는 시간, 방송 끝</dt><dd>그 화면으로 바꿔요. 떠 있는 동안 버튼에 남은 시간이 나와요. 실수로 두 번 눌러도 풀리지 않아요.</dd></div>
-  <div><dt>방송으로</dt><dd>이 화면을 누르기 전의 장면으로 돌아가요. 버튼에 돌아갈 장면 이름이 나와요.</dd></div>
-  <div><dt>5분 더, 시간 처음부터</dt><dd>남은 시간을 늘리거나 처음부터 다시 세요. 시간이 다 돼도 장면은 저절로 바뀌지 않아요.</dd></div>
-  <div><dt>+1천, +5천, +1만, +5만</dt><dd>후원 목표에 더해요. 잘못 눌렀으면 <kbd>되돌리기</kbd>를 눌러요.</dd></div>
-  <div><dt>목표 막대, 노래 제목</dt><dd>방송에 보이거나 숨겨요.</dd></div>
-</dl>
-</div>
-</div>
+<p>방송 전, 쉬는 시간, 방송 끝에 나오는 화면을 버튼 하나로 바꿔요.</p>
+<figure class="g-big"><a href="s-show-1.webp"><img src="s-show-1.webp" width="1400" height="642" loading="lazy" alt="화면 사진"></a><figcaption>스무 가지 가운데 골라요.</figcaption></figure>
+<div class="g-steps"><figure><a href="s-show-2.webp"><img src="s-show-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 방송 화면, 2번 OBS에 넣기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>PC 큐보드에서 <kbd>방송 화면</kbd>을 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span><kbd>OBS에 넣기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-show-3.webp"><img src="s-show-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 버튼판에 버튼 넣기"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span><kbd>버튼판에 버튼 넣기</kbd>를 눌러요. 폰에 버튼이 생겨요.</span></span></figcaption></figure><figure><a href="s-show-4.webp"><img src="s-show-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 디자인"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>마음에 드는 디자인을 눌러요.</span></span></figcaption></figure><figure><a href="s-show-5.webp"><img src="s-show-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 대기 화면의 글과 시간"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span>화면에 나올 글과 시간을 적어요.</span></span></figcaption></figure></div>
+<h4>폰에서 이렇게 눌러요</h4>
+<div class="g-side"><figure><a href="s-show-6.webp"><img src="s-show-6.webp" width="720" height="1560" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 대기 화면, 2번 방송으로, 3번 5분 더, 4번 +1천, 5번 되돌리기, 6번 목표 막대"></a></figure><div><span class="g-cap"><b class="g-n">1</b><span><b>화면 바꾸기.</b> 대기 화면, 쉬는 시간, 방송 끝이에요. 남은 시간이 버튼에 나와요.</span></span><span class="g-cap"><b class="g-n">2</b><span><b>방송으로.</b> 방금 전 장면으로 돌아가요.</span></span><span class="g-cap"><b class="g-n">3</b><span><b>5분 더.</b> 남은 시간을 늘려요.</span></span><span class="g-cap"><b class="g-n">4</b><span><b>후원 더하기.</b> 후원이 들어오면 눌러서 목표에 더해요.</span></span><span class="g-cap"><b class="g-n">5</b><span><b>되돌리기.</b> 잘못 더한 금액을 빼요.</span></span><span class="g-cap"><b class="g-n">6</b><span><b>목표 막대, 노래 제목.</b> 방송에 보이거나 숨겨요.</span></span></div></div>
+<div class="g-steps"><figure><a href="s-show-7.webp"><img src="s-show-7.webp" width="960" height="535" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span>방송에는 이렇게 나와요.</span></span></figcaption></figure></div>
 <h4>게임 화면에도 목표 막대 얹기</h4>
-<figure class="mid"><a href="show-bar.webp"><img src="show-bar.webp" width="960" height="540" loading="lazy" alt="게임 화면 왼쪽 아래에 이번 달 목표 막대가 얹혀 있어요"></a><figcaption>막대만 얹히고 나머지는 비쳐요.</figcaption></figure>
-<ol>
-  <li><kbd>목표 막대 보이기</kbd>를 체크하고 목표 이름과 금액을 적어요.</li>
-  <li>'게임하는 동안에도 보이게 얹을 장면'에서 장면을 체크해요. 체크를 풀면 막대도 빠져요.</li>
-  <li>'막대 자리'에서 위아래와 왼쪽, 가운데, 오른쪽을 골라요.</li>
-</ol>
-<p><b>후원 금액은 처음에는 저절로 더해지지 않아요.</b> 후원이 들어오면 버튼을 눌러 주세요. 치지직이면 <a href="#chat">채팅 매니저</a>에서 저절로 더해지게 켤 수 있어요.</p>
-<h4>노래 제목</h4>
-<p><kbd>지금 나오는 노래 제목 보이기</kbd>를 체크하면 대기, 쉬는 시간, 종료 화면에 제목이 나와요. 멜론, 지니, 벅스, 유튜브 뮤직 앱 같은 노래 프로그램만 보여 줘요. 다른 프로그램은 직접 골라야 해요. 인터넷 창을 고르면 보고 있는 영상 제목까지 방송에 나가니 조심하세요.</p>
-<h4>화면이 까맣게 나올 때</h4>
-<p>이 화면은 큐보드가 만들어서 보내요. 큐보드가 꺼져 있으면 까맣게 나오고, 켜면 저절로 다시 나와요. OBS와 큐보드는 같은 PC에 있어야 해요.</p>
+<div class="g-steps"><figure><a href="s-show-8.webp"><img src="s-show-8.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 목표 막대 보이기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>목표 막대 보이기</kbd>를 체크해요.</span></span></figcaption></figure><figure><a href="s-show-9.webp"><img src="s-show-9.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 목표 이름과 금액"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>목표 이름과 금액을 적어요.</span></span></figcaption></figure><figure><a href="s-show-10.webp"><img src="s-show-10.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 게임, 4번 왼쪽 아래"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>막대를 얹을 장면을 체크해요.</span></span><span class="g-cap"><b class="g-n">4</b><span>막대가 나올 자리를 골라요.</span></span></figcaption></figure><figure><a href="s-show-11.webp"><img src="s-show-11.webp" width="960" height="540" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 목표 막대"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span>게임 화면 위에 막대만 얹혀요.</span></span></figcaption></figure></div>
+<h4>지금 나오는 노래 제목 보이기</h4>
+<div class="g-steps"><figure><a href="s-show-12.webp"><img src="s-show-12.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 지금 나오는 노래 제목 보이기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>여기를 체크하면 대기, 쉬는 시간, 종료 화면에 나와요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>OBS에 '큐보드 방송 화면' 장면이 하나 생겨요. 지금 쓰는 장면은 바뀌지 않아요. PC와 폰이 모두 1.4.0 이상이어야 해요.</p><p><kbd>움직이는 모습 보기</kbd>를 누르면 인터넷 창에서 미리 볼 수 있어요. 방송에는 나가지 않아요.</p><p>시간이 다 돼도 장면은 저절로 바뀌지 않아요. 후원 금액은 처음에는 저절로 더해지지 않아요. 치지직이면 <a href="#chat">채팅 매니저</a>에서 저절로 더해지게 켤 수 있어요.</p><p>노래 제목은 멜론, 지니, 벅스, 유튜브 뮤직 앱 같은 노래 프로그램만 보여 줘요. 인터넷 창을 고르면 보고 있는 영상 제목까지 나가니 조심하세요.</p><p><b>화면이 까맣게 나오면</b> 큐보드가 꺼진 거예요. 켜면 저절로 다시 나와요. OBS와 큐보드는 같은 PC에 있어야 해요.</p></div></details>
 </article>
 
 <article class="job" id="wheel">
 <h3>룰렛과 핀볼</h3>
-<p>벌칙이나 노래를 룰렛이나 핀볼로 뽑아요. 버튼을 누르면 게임 화면 위에 나와서 움직이고, 결과를 보여 준 뒤 사라져요. 디자인은 스무 가지예요. 룰렛은 1.5.0부터, 핀볼은 1.7.0부터 돼요.</p>
-<figure><a href="wheel-20.webp"><img src="wheel-20.webp" width="1600" height="734" loading="lazy" alt="물유리, 스티커, 필름, 글자, 포장마차, 픽셀 게임, 지하철, 칠판, 보름달, 네온 간판, 카세트, 공항 안내판, 벚꽃, 고양이, 로켓, 민화, 색종이, 눈사람, 만화, 옛날 컴퓨터 디자인의 룰렛 스무 가지"></a><figcaption>고를 수 있는 디자인. 처음에는 '대기, 종료 화면'과 같은 디자인으로 나와요.</figcaption></figure>
-<h4>처음 한 번 넣기</h4>
-<ol>
-  <li>OBS를 켠 채로 PC 큐보드의 <kbd>방송 화면</kbd>, <kbd>룰렛과 핀볼</kbd>을 차례로 열고, '룰렛과 핀볼을 얹을 장면'에서 나올 장면을 모두 체크해요. 투명한 화면이 맨 위에 얹혀요. 체크를 풀면 빠져요.</li>
-  <li><kbd>버튼판에 버튼 넣기</kbd>를 눌러요. 버튼판에 '룰렛' 장이 생겨요.</li>
-  <li>항목을 적고 칸 수를 정해요. 칸 수가 많을수록 잘 나와요. 옆에 진짜 확률이 보여요.</li>
-</ol>
-<figure class="mid"><a href="wheel-on.webp"><img src="wheel-on.webp" width="960" height="540" loading="lazy" alt="게임 화면 가운데에 고양이 룰렛이 나와서 '애교 한 번'에 멈췄어요"></a><figcaption>룰렛만 얹히고 나머지는 비쳐요.</figcaption></figure>
-<div class="panels">
-<figure><a href="phone-wheel.webp"><img src="phone-wheel.webp" width="720" height="1560" loading="lazy" alt="폰의 룰렛 장. 벌칙, 노래, 질문 룰렛 돌리기와 벌칙 룰렛 3번, 보이기, 채우기 버튼이 있어요"></a><figcaption>폰의 '룰렛' 장. 버튼에 마지막 당첨이 나와요.</figcaption></figure>
-<div style="flex:1 1 320px">
-<h4 style="margin-top:0">버튼</h4>
-<dl>
-  <div><dt>룰렛 돌리기</dt><dd>고른 룰렛을 한 번, 또는 10번까지 연속으로 돌려요. 도는 동안 또 눌러도 결과는 바뀌지 않아요.</dd></div>
-  <div><dt>룰렛 보이기, 숨기기</dt><dd>돌리지 않고 판만 보여 줘요. 도는 중에 숨기면 그만두고 기록하지 않아요.</dd></div>
-  <div><dt>룰렛 다시 채우기</dt><dd><kbd>나온 항목은 빼기</kbd>로 빠진 항목을 모두 다시 넣어요.</dd></div>
-</dl>
-</div>
-</div>
+<p>벌칙이나 노래를 뽑아요. 버튼을 누르면 게임 화면 위에 나와서 돌아가요.</p>
+<div class="g-steps"><figure><a href="s-wheel-1.webp"><img src="s-wheel-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 룰렛과 핀볼, 2번 게임"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>방송 화면</kbd>의 <kbd>룰렛과 핀볼</kbd>을 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span>룰렛이 나올 장면을 체크해요.</span></span></figcaption></figure><figure><a href="s-wheel-2.webp"><img src="s-wheel-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 버튼판에 버튼 넣기"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span><kbd>버튼판에 버튼 넣기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-wheel-3.webp"><img src="s-wheel-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 스쿼트 10개"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>뽑을 것을 적어요.</span></span></figcaption></figure><figure><a href="s-wheel-4.webp"><img src="s-wheel-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 2"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span>칸 수를 적어요. 많을수록 잘 나와요.</span></span></figcaption></figure><figure><a href="s-wheel-5.webp"><img src="s-wheel-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 6번 벌칙 룰렛 돌리기"></a><figcaption><span class="g-cap"><b class="g-n">6</b><span>폰에서 <kbd>벌칙 룰렛 돌리기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-wheel-6.webp"><img src="s-wheel-6.webp" width="960" height="540" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span>방송에 이렇게 나왔다가 사라져요.</span></span></figcaption></figure></div>
 <h4>핀볼로 바꾸기</h4>
-<figure class="mid"><a href="pinball-on.webp"><img src="pinball-on.webp" width="960" height="540" loading="lazy" alt="검은 바탕에 빛나는 선으로 그린 핀볼 코스. 이름이 붙은 구슬들이 비눗방울을 터뜨리며 내려오고, 왼쪽에 작은 지도, 오른쪽에 순위가 있어요"></a><figcaption>왼쪽은 코스 전체의 작은 지도, 오른쪽은 지금 순위예요.</figcaption></figure>
-<figure class="mid"><a href="pinball-win.webp"><img src="pinball-win.webp" width="960" height="540" loading="lazy" alt="당첨 5명의 이름이 1등부터 5등까지 화면 가운데에 나와요"></a><figcaption>한 번에 여러 명을 뽑으면 등수대로 나와요.</figcaption></figure>
-<p>룰렛을 하나 고르고 <kbd>룰렛</kbd> 옆의 <kbd>핀볼</kbd>을 눌러요. 룰렛마다 따로 정하고, 버튼은 새로 만들지 않아도 돼요. 칸 수만큼 구슬이 나와서 긴 코스를 내려와요. 카메라가 앞선 구슬을 따라가다가, 문 앞에서 다투면 가까이 보면서 느려져요.</p>
-<figure class="mid"><a href="pc-pinball.webp"><img src="pc-pinball.webp" width="822" height="404" loading="lazy" alt="PC 큐보드의 핀볼 설정. 내려오는 시간, 코스, 보이는 크기, 바탕, 당첨을 고르고, 구슬이 주변을 밀어낼지와 디자인을 입힐지 정해요"></a><figcaption>핀볼을 고르면 '핀볼' 칸이 나와요.</figcaption></figure>
-<dl>
-  <div><dt>당첨</dt><dd>첫 번째, 마지막, 몇 번째, 여러 명 가운데 골라요. 여러 명은 20등까지 돼요.</dd></div>
-  <div><dt>코스</dt><dd>물레방아, 비눗방울, 항아리, 풍차가 있어요. 처음에는 매번 다르게 나와요.</dd></div>
-  <div><dt>보이는 크기</dt><dd>화면 가득, 또는 창으로 띄워요. 창은 자리와 크기를 정할 수 있어요.</dd></div>
-  <div><dt>바탕</dt><dd>비치게 하거나 없애면 뒤로 게임 화면이 보여요.</dd></div>
-  <div><dt>구슬이 가끔 주변을 밀어내기</dt><dd>구슬마다 가끔 둘레의 구슬을 밀어내요. 모두 똑같이 해서 확률은 그대로예요.</dd></div>
-</dl>
-<p>구슬은 100개까지 나와요. 칸이 모두 100개를 넘으면 비율대로 줄여서 보여 줘요. 확률은 그대로예요.</p>
-<figure><a href="pinball-20.webp"><img src="pinball-20.webp" width="1500" height="860" loading="lazy" alt="물유리, 스티커, 필름, 글자, 포장마차, 픽셀 게임, 지하철, 칠판, 보름달, 네온 간판, 카세트, 공항 안내판, 벚꽃, 고양이, 로켓, 민화, 색종이, 눈사람, 만화, 옛날 컴퓨터 디자인을 입힌 핀볼 스무 가지"></a><figcaption><kbd>핀볼에도 아래 디자인 입히기</kbd>를 켜면 스무 가지 디자인으로 나와요.</figcaption></figure>
-<h4>항목을 한꺼번에 적기</h4>
-<p><kbd>한꺼번에 적기</kbd>를 누르고 한 줄에 하나씩 적어요. 칸 수는 쉼표나 별표 뒤에 적어요. '꽝, 3'이나 '꽝*3'이라고 적으면 꽝이 세 칸이에요. 핀볼 사이트에서 쓰던 '수박*2,키위*2' 같은 명단도 그대로 붙여 넣을 수 있어요. 항목은 룰렛이 24개, 핀볼이 100개까지예요. 룰렛은 12개까지 만들 수 있어요.</p>
-<h4>방송에 소리가 나가지 않을 때</h4>
-<p>돌아가는 소리와 당첨 소리는 내 스피커로 나와요. OBS가 데스크톱 오디오를 방송에 내보내고 있으면 방송에도 들어가요. 들어가지 않으면 <kbd>소리를 OBS 오디오 믹서로만 보내기</kbd>를 켜세요. 그러면 방송에는 나가고, 내 귀에는 들리지 않아요.</p>
-<h4>당첨은 어떻게 정해요?</h4>
-<p>버튼을 누르는 순간 큐보드가 확률대로 먼저 뽑고, 화면은 그 칸에 멈춰요. 핀볼도 먼저 뽑고, 이긴 구슬에 그 이름을 붙여요. 디자인을 바꿔도 확률은 같아요. <kbd>방송에 확률 보이기</kbd>를 켜면 시청자도 확률을 볼 수 있어요. 나온 것은 '당첨 기록'에 200개까지 남아요.</p>
+<div class="g-steps"><figure><a href="s-wheel-7.webp"><img src="s-wheel-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 핀볼"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>핀볼</kbd>을 눌러요. 버튼은 그대로 써요.</span></span></figcaption></figure><figure><a href="s-wheel-8.webp"><img src="s-wheel-8.webp" width="960" height="540" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span>칸 수만큼 구슬이 나와서 굴러 내려가요.</span></span></figcaption></figure><figure><a href="s-wheel-9.webp"><img src="s-wheel-9.webp" width="960" height="540" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span>여러 명을 뽑으면 등수대로 나와요.</span></span></figcaption></figure></div>
+<h4>한꺼번에 적기</h4>
+<div class="g-steps"><figure><a href="s-wheel-10.webp"><img src="s-wheel-10.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 한꺼번에 적기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>한꺼번에 적기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-wheel-11.webp"><img src="s-wheel-11.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 적는 칸, 3번 이대로 바꾸기"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>한 줄에 하나씩 적어요. 쉼표 뒤가 칸 수예요.</span></span><span class="g-cap"><b class="g-n">3</b><span><kbd>이대로 바꾸기</kbd>를 눌러요.</span></span></figcaption></figure></div>
 <h4>칸에 그림 넣기</h4>
-<p>항목 옆의 그림 단추를 누르고 사진을 골라요. 다시 누르면 바꾸거나 뺄 수 있어요. 1.6.0부터 돼요.</p>
-<p><b>후원이 들어와도 처음에는 저절로 돌지 않아요.</b> 버튼을 눌러 돌려 주세요. 치지직이면 <a href="#chat">채팅 매니저</a>에서 정한 금액부터 저절로 돌게 켤 수 있어요.</p>
+<div class="g-steps"><figure><a href="s-wheel-12.webp"><img src="s-wheel-12.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 그림"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>항목 옆의 그림 단추를 누르고 사진을 골라요.</span></span></figcaption></figure></div>
+<h4>디자인 스무 가지</h4>
+<div class="g-steps"><figure><a href="s-wheel-13.webp"><img src="s-wheel-13.webp" width="1100" height="505" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span>룰렛</span></span></figcaption></figure><figure><a href="s-wheel-14.webp"><img src="s-wheel-14.webp" width="1100" height="631" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span>핀볼. <kbd>핀볼에도 아래 디자인 입히기</kbd>를 켜면 나와요.</span></span></figcaption></figure></div>
+<h4>방송에 소리가 안 나가면</h4>
+<div class="g-steps"><figure><a href="s-wheel-15.webp"><img src="s-wheel-15.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 소리를 OBS 오디오 믹서로만 보내기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>여기를 체크해요. 대신 내 귀에는 들리지 않아요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><ul><li><b>당첨은 어떻게 정해요?</b> 버튼을 누르는 순간 큐보드가 확률대로 먼저 뽑고, 화면은 그 결과에 맞게 움직여요. 디자인이나 핀볼로 바꿔도 확률은 같아요. <kbd>방송에 확률 보이기</kbd>를 켜면 시청자도 볼 수 있어요.</li><li>룰렛은 10번까지 연속으로 돌려요. 도는 동안 또 눌러도 결과는 바뀌지 않아요. 나온 것은 '당첨 기록'에 200개까지 남아요.</li><li><b>룰렛 다시 채우기.</b> <kbd>나온 항목은 빼기</kbd>로 빠진 항목을 모두 다시 넣어요.</li><li>핀볼은 첫 번째, 마지막, 몇 번째, 여러 명(20등까지) 가운데 골라요. 코스는 물레방아, 비눗방울, 항아리, 풍차예요. 구슬은 100개까지 나와요.</li><li>'꽝, 3'이나 '꽝*3'이라고 적으면 꽝이 세 칸이에요. 핀볼 사이트에서 쓰던 '수박*2,키위*2' 같은 명단도 붙여 넣을 수 있어요. 룰렛은 24개, 핀볼은 100개까지 적어요.</li><li>룰렛은 1.5.0부터, 핀볼은 1.7.0부터 돼요. 치지직이면 <a href="#chat">채팅 매니저</a>에서 후원 금액에 맞춰 저절로 돌게 켤 수 있어요.</li></ul></div></details>
 </article>
 
 <article class="job" id="props">
 <h3>점수판, 리액션, 네임택</h3>
-<p>게임 화면 위에 얹는 작은 판이에요. 버튼 하나로 보이거나 숨겨요. 모두 스무 가지 디자인으로 나와요. PC와 폰이 모두 1.6.0 이상이어야 해요.</p>
-<figure><a href="props-20.webp"><img src="props-20.webp" width="1599" height="1350" loading="lazy" alt="물유리, 스티커, 필름, 글자, 포장마차, 픽셀 게임, 지하철, 칠판, 보름달, 네온 간판, 카세트, 공항 안내판, 벚꽃, 고양이, 로켓, 민화, 색종이, 눈사람, 만화, 옛날 컴퓨터 디자인의 점수판 스무 가지"></a><figcaption>고를 수 있는 디자인. 처음에는 '대기, 종료 화면'과 같은 디자인으로 나와요.</figcaption></figure>
-<h4>처음 한 번 넣기</h4>
-<ol>
-  <li>OBS를 켠 채로 PC 큐보드의 <kbd>방송 화면</kbd>, <kbd>점수판</kbd>을 차례로 열어요.</li>
-  <li>'방송 소품을 얹을 장면'에서 장면을 체크해요. 한 번만 고르면 리액션, 네임택, 시간표, 채팅창, 투표도 모두 여기에 나와요.</li>
-  <li><kbd>버튼판에 버튼 넣기</kbd>를 눌러요. 폰에 새 장이 생겨요.</li>
-  <li><kbd>방송에 보이기</kbd>를 누르고 OBS를 봐요. 자리와 크기는 '자리와 디자인'에서 바꿔요.</li>
-</ol>
-<figure class="mid"><a href="props-on.webp"><img src="props-on.webp" width="1280" height="720" loading="lazy" alt="게임 화면 위에 점수판, 밀린 리액션, 채팅창이 얹혀 있고 카메라에는 테두리가 둘러져 있어요"></a><figcaption>판만 얹히고 나머지는 비쳐요.</figcaption></figure>
-<div class="panels">
-<figure><a href="phone-props.webp"><img src="phone-props.webp" width="720" height="1560" loading="lazy" alt="폰의 리액션 장. 리액션 끝, 시간 재기, 되돌리기, 밀린 리액션 보이기와 리액션 여섯 가지 버튼이 있어요"></a><figcaption>폰의 '리액션' 장</figcaption></figure>
-<div style="flex:1 1 320px">
-<h4 style="margin-top:0">무엇을 할 수 있나요?</h4>
-<dl>
-  <div><dt>점수판</dt><dd>두 팀에서 네 팀까지 대결하거나 열두 명까지 순위를 매겨요. 목표 점수를 적으면 막대가 차올라요. 잘못 눌렀으면 <kbd>점수 되돌리기</kbd>를 눌러요.</dd></div>
-  <div><dt>밀린 리액션</dt><dd>해 줄 리액션을 차례로 쌓아요. <kbd>리액션 끝</kbd>을 누르면 다음 것이 올라와요. <kbd>시간 재기</kbd>는 맨 위 리액션의 남은 시간을 세요.</dd></div>
-  <div><dt>리액션표</dt><dd>금액마다 무엇을 해 주는지 보여 줘요. 글자 판, 사진 카드, 흘러가는 띠 가운데 골라요.</dd></div>
-  <div><dt>네임택</dt><dd>큰손 시청자의 이름과 칭호를 띄워요. 30명까지 넣고, 한 명씩 나왔다가 저절로 사라져요.</dd></div>
-</dl>
-</div>
-</div>
-<h4>그림으로 저장하기</h4>
-<p><kbd>모습 보기, 그림으로 저장</kbd>을 누르면 인터넷 창이 열려요. PNG, 움직이는 GIF, MP4로 저장해서 방송국 게시판에 올릴 수 있어요. 이 PC 안에서만 만들고 어디에도 보내지 않아요.</p>
+<p>게임 화면 위에 얹는 작은 판이에요. 버튼 하나로 보이거나 숨겨요.</p>
+<div class="g-steps"><figure><a href="s-props-1.webp"><img src="s-props-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 점수판, 2번 게임"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>방송 화면</kbd>의 <kbd>점수판</kbd>을 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span>판이 나올 장면을 체크해요. 한 번만 하면 돼요.</span></span></figcaption></figure><figure><a href="s-props-2.webp"><img src="s-props-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 방송에 보이기, 4번 버튼판에 버튼 넣기"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span><kbd>방송에 보이기</kbd>를 눌러요.</span></span><span class="g-cap"><b class="g-n">4</b><span><kbd>버튼판에 버튼 넣기</kbd>를 누르면 폰에도 생겨요.</span></span></figcaption></figure><figure><a href="s-props-3.webp"><img src="s-props-3.webp" width="960" height="540" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span>게임 화면 위에 판만 얹혀요.</span></span></figcaption></figure></div>
+<h4>네 가지 판</h4>
+<div class="g-steps"><figure><a href="s-props-4.webp"><img src="s-props-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 더하기와 빼기"></a><figcaption><span class="g-cap"><span><b>점수판.</b> 팀이나 사람의 점수를 더하고 빼요.</span></span></figcaption></figure><figure><a href="s-props-5.webp"><img src="s-props-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 쌓기"></a><figcaption><span class="g-cap"><span><b>밀린 리액션.</b> 해 줄 것을 적고 <kbd>쌓기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-props-6.webp"><img src="s-props-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 금액"></a><figcaption><span class="g-cap"><span><b>리액션표.</b> 금액마다 무엇을 해 주는지 적어요.</span></span></figcaption></figure><figure><a href="s-props-7.webp"><img src="s-props-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 이름과 칭호"></a><figcaption><span class="g-cap"><span><b>네임택.</b> 큰손 시청자의 이름과 칭호를 띄워요.</span></span></figcaption></figure></div>
+<h4>폰에서 이렇게 눌러요</h4>
+<div class="g-side"><figure><a href="s-props-8.webp"><img src="s-props-8.webp" width="720" height="1560" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 리액션 끝, 2번 시간 재기, 3번 밀린 리액션, 4번 이름 크게 불러 주기"></a></figure><div><span class="g-cap"><b class="g-n">1</b><span><b>리액션 끝.</b> 누르면 다음 것이 올라와요.</span></span><span class="g-cap"><b class="g-n">2</b><span><b>시간 재기.</b> 맨 위 리액션의 남은 시간을 세요.</span></span><span class="g-cap"><b class="g-n">3</b><span><b>밀린 리액션.</b> 방송에 보이거나 숨겨요.</span></span><span class="g-cap"><b class="g-n">4</b><span><b>쌓기.</b> 누르면 그 리액션이 하나 쌓여요.</span></span></div></div>
+<h4>자리와 디자인</h4>
+<div class="g-steps"><figure><a href="s-props-9.webp"><img src="s-props-9.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 자리와 크기, 2번 '대기, 종료 화면'과 같은 디자인으로"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>나올 자리와 크기를 골라요.</span></span><span class="g-cap"><b class="g-n">2</b><span>디자인을 고르려면 이 체크를 풀어요.</span></span></figcaption></figure></div>
+<figure class="g-big"><a href="s-props-10.webp"><img src="s-props-10.webp" width="1400" height="1182" loading="lazy" alt="화면 사진"></a><figcaption>스무 가지 디자인으로 나와요.</figcaption></figure>
+<details class="g-more"><summary>더 알아보기</summary><div><p>점수판은 네 팀까지 대결하거나 열두 명까지 순위를 매겨요. 목표 점수를 적으면 막대가 차올라요. 네임택은 30명까지 넣어요.</p><p><kbd>모습 보기, 그림으로 저장</kbd>을 누르면 PNG, 움직이는 GIF, MP4로 저장해서 방송국 게시판에 올릴 수 있어요. 이 PC 안에서만 만들어요.</p><p>PC와 폰이 모두 1.6.0 이상이어야 해요.</p></div></details>
 </article>
 
 <article class="job" id="rim">
 <h3>카메라 테두리</h3>
-<p>OBS에 있는 카메라나 채팅창에 테두리와 이름표를 둘러요. 가운데는 뚫려 있어요. 1.6.0부터 돼요.</p>
-<ol>
-  <li>OBS에서 카메라의 자리와 크기를 먼저 정해요.</li>
-  <li>PC 큐보드의 <kbd>방송 화면</kbd>, <kbd>테두리</kbd>에서 장면과 두를 것을 고르고 <kbd>테두리 두르기</kbd>를 눌러요.</li>
-  <li>색, 두께, 모서리와 이름표에 적을 글을 정해요.</li>
-</ol>
-<p>카메라를 옮기거나 키운 뒤에는 <kbd>다시 맞추기</kbd>를 눌러요. 큐보드를 켤 때도 저절로 맞춰요. 아래의 큐보드 캠에도 두를 수 있어요.</p>
+<p>OBS에 있는 카메라나 채팅창에 테두리를 둘러요.</p>
+<div class="g-steps"><figure><a href="s-rim-1.webp"><img src="s-rim-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 테두리"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>방송 화면</kbd>의 <kbd>테두리</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-rim-2.webp"><img src="s-rim-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 장면과 두를 것, 3번 테두리 두르기"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>장면과 두를 것을 골라요.</span></span><span class="g-cap"><b class="g-n">3</b><span><kbd>테두리 두르기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-rim-3.webp"><img src="s-rim-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 색, 두께, 모서리"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>색과 두께, 모서리를 골라요.</span></span><span class="g-cap"><b class="g-n">5</b><span>이름표에 적을 글을 적어요.</span></span></figcaption></figure><figure><a href="s-rim-4.webp"><img src="s-rim-4.webp" width="960" height="540" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span>카메라 둘레에 테두리가 생겨요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>OBS에서 카메라의 자리와 크기를 먼저 정해 두세요. 카메라를 옮기거나 키운 뒤에는 <kbd>다시 맞추기</kbd>를 눌러요. 큐보드를 켤 때도 저절로 맞춰요.</p><p>1.6.0부터 돼요. 아래의 큐보드 캠에도 두를 수 있어요.</p></div></details>
 </article>
 
 <article class="job" id="face">
 <h3>얼굴 보정(큐보드 캠)<span class="new">확인하는 중</span></h3>
-<p>큐보드가 웹캠을 열어 얼굴을 보정한 뒤 OBS로 보내요. 따로 깔 프로그램이 없고, 폰에서 켜고 끄고 세기를 바꿔요. 폰 앱은 1.7.0 이상이면 되고, PC는 1.7.1로 올려 주세요. 아직 여러 웹캠에서 확인하고 있는 기능이에요.</p>
+<p>웹캠의 얼굴을 보정해서 OBS로 보내요. 폰에서 켜고 끄고 세기를 바꿔요.</p>
+<figure class="g-big"><a href="s-face-1.webp"><img src="s-face-1.webp" width="1400" height="398" loading="lazy" alt="화면 사진"></a><figcaption>왼쪽부터 보정 전, 자연스럽게, 화사하게, 또렷하게예요. AI로 만든 사람이에요.</figcaption></figure>
 <div class="gets"><a class="get" href="cam/">자세한 사용법 보기<span>사진을 보며 따라 해요</span></a></div>
-<figure><a href="cam/looks.webp"><img src="cam/looks.webp" width="1760" height="500" loading="lazy" alt="같은 얼굴을 보정 전, 자연스럽게, 화사하게, 또렷하게로 나란히 놓은 사진"></a><figcaption>왼쪽부터 보정 전, 자연스럽게, 화사하게, 또렷하게예요. 전체 세기는 100%이고, AI로 만든 사람이에요. 실제 얼굴에서는 조명과 카메라에 따라 달라요.</figcaption></figure>
-<h4>처음 한 번 넣기</h4>
-<figure class="mid"><a href="pc-face.webp"><img src="pc-face.webp" width="1250" height="577" loading="lazy" alt="큐보드 캠 화면. 카메라와 크기를 고르는 칸, 큐보드 캠 켜기, OBS의 카메라를 큐보드 캠으로 바꾸기 버튼이 있어요"></a><figcaption>'방송 화면'의 '큐보드 캠'</figcaption></figure>
-<ol>
-  <li>방송을 켜지 않은 채로 OBS를 열어요. YY캠이나 화상 회의처럼 웹캠을 쓰는 프로그램은 꺼요.</li>
-  <li>PC 큐보드의 <kbd>방송 화면</kbd>, <kbd>큐보드 캠</kbd>을 열고, 'OBS의 카메라'에서 얼굴이 나오는 카메라를 골라 <kbd>이 카메라를 큐보드 캠으로 바꾸기</kbd>를 눌러요. 자리와 크기, 필터를 그대로 옮겨요. 캡처보드는 고르지 마세요.</li>
-  <li><kbd>모습 보기</kbd>를 누르면 인터넷 창에서 보정된 모습을 크게 볼 수 있어요. 이 창은 방송에 나가지 않아요.</li>
-  <li><kbd>버튼판에 버튼 넣기</kbd>를 눌러요. 폰에 켜기, 보정 고르기, 세기 막대가 들어가요.</li>
-</ol>
-<p>원래 카메라는 지우지 않고 숨겨 둬요. <kbd>원래 카메라로 돌려놓기</kbd>를 누르면 바꾸기 전으로 돌아가요.</p>
-<div class="panels">
-<figure><a href="phone-face.webp"><img src="phone-face.webp" width="720" height="1560" loading="lazy" alt="폰의 큐보드 캠 장. 큐보드 캠, 얼굴 보정, 자연스럽게, 화사하게, 또렷하게 버튼과 보정 세기, 피부, 밝기, 얼굴, 눈 막대가 있어요"></a><figcaption>폰의 '큐보드 캠' 장</figcaption></figure>
-<div style="flex:1 1 320px">
-<h4 style="margin-top:0">보정 고르기</h4>
-<dl>
-  <div><dt>자연스럽게, 화사하게, 또렷하게</dt><dd>세 가지 가운데 하나를 고르면 네 가지 세기가 한 번에 맞춰져요.</dd></div>
-  <div><dt>전체 세기</dt><dd>보정을 한꺼번에 줄이거나 늘려요. 폰에서는 위아래로 미는 막대예요.</dd></div>
-  <div><dt>피부 매끈하게, 밝고 화사하게, 얼굴 갸름하게, 눈 크게</dt><dd>하나씩 따로 맞춰요. 버튼을 위아래로 밀면 돼요.</dd></div>
-</dl>
-</div>
-</div>
-<div class="box">
-  <p>얼굴 영상은 이 PC 밖으로 나가지 않고, 저장하지도 않아요. 큐보드 캠은 처음에 꺼져 있고, 켠 뒤에도 OBS나 미리 보기 창이 열려 있을 때만 카메라를 써요.</p>
-</div>
-<h4>알아 두세요</h4>
-<ul>
-  <li>방송 중에 <kbd>큐보드 캠 끄기</kbd>를 누르면 방송에서 얼굴이 사라져요. 보정만 끄려면 '얼굴 보정' 버튼을 눌러요.</li>
-  <li>고개를 돌릴수록 '갸름하게'가 약해져요. 얼굴을 완전히 돌리거나 손으로 가리면 '눈 크게'도 함께 잠깐 풀려요.</li>
-  <li>얼굴이 여러 명이면 한 명만 보정해요.</li>
-  <li>큐보드를 끄면 얼굴도 사라져요. OBS와 큐보드는 같은 PC에 있어야 해요.</li>
-</ul>
+<h4>처음 한 번</h4>
+<div class="g-steps"><figure><a href="s-face-2.webp"><img src="s-face-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 방송 화면"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>방송 화면</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-face-3.webp"><img src="s-face-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 큐보드 캠"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>맨 오른쪽 <kbd>큐보드 캠</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-face-4.webp"><img src="s-face-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 웹캠"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>내 얼굴이 나오는 카메라를 골라요.</span></span></figcaption></figure><figure><a href="s-face-5.webp"><img src="s-face-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 이 카메라를 큐보드 캠으로 바꾸기"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span><kbd>이 카메라를 큐보드 캠으로 바꾸기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-face-6.webp"><img src="s-face-6.webp" width="960" height="540" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 큐보드 캠"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span>OBS의 원래 캠 자리에 보정된 얼굴이 나와요.</span></span></figcaption></figure><figure><a href="s-face-7.webp"><img src="s-face-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 6번 버튼판에 버튼 넣기"></a><figcaption><span class="g-cap"><b class="g-n">6</b><span><kbd>버튼판에 버튼 넣기</kbd>를 누르면 폰에서도 돼요.</span></span></figcaption></figure></div>
+<h4>폰에서 이렇게 눌러요</h4>
+<div class="g-side"><figure><a href="s-face-8.webp"><img src="s-face-8.webp" width="720" height="1560" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 큐보드 캠, 2번 얼굴 보정, 3번 자연스럽게, 4번 보정 세기, 5번 피부 매끈하게"></a></figure><div><span class="g-cap"><b class="g-n">1</b><span><b>큐보드 캠.</b> 켜고 꺼요. 방송 중에 끄면 얼굴이 사라져요.</span></span><span class="g-cap"><b class="g-n">2</b><span><b>얼굴 보정.</b> 얼굴은 그대로 두고 보정만 켜고 꺼요.</span></span><span class="g-cap"><b class="g-n">3</b><span><b>모습 고르기.</b> 자연스럽게, 화사하게, 또렷하게예요.</span></span><span class="g-cap"><b class="g-n">4</b><span><b>보정 세기.</b> 위아래로 밀어 한꺼번에 바꿔요.</span></span><span class="g-cap"><b class="g-n">5</b><span><b>하나씩 맞추기.</b> 피부, 밝기, 얼굴, 눈을 따로 밀어요.</span></span></div></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>YY캠이나 화상 회의처럼 웹캠을 쓰는 프로그램은 먼저 꺼요. 캡처보드는 고르지 마세요.</p><p>원래 카메라는 지우지 않고 숨겨 둬요. <kbd>원래 카메라로 돌려놓기</kbd>를 누르면 바꾸기 전으로 돌아가요.</p><p>얼굴 영상은 이 PC 밖으로 나가지 않고, 저장하지도 않아요. 큐보드를 끄면 얼굴도 사라져요.</p><p>폰 앱은 1.7.0 이상이면 되고, PC는 1.7.1로 올려 주세요. 아직 여러 웹캠에서 확인하고 있는 기능이에요.</p></div></details>
 </article>
 
 <article class="job" id="yycam">
 <h3>YY캠 버튼<span class="new">확인하는 중</span></h3>
-<p>YY캠(YYCam Pro)으로 보정하고 있으면 계속 그대로 쓰고, 폰에 YY캠 버튼만 넣을 수 있어요. 이때 큐보드 캠은 꺼 두세요. 1.7.0부터 돼요.</p>
-<ol>
-  <li>PC 큐보드의 <kbd>방송 화면</kbd>, <kbd>큐보드 캠</kbd>을 열고 아래로 내려가 <kbd>YY캠 버튼 넣기</kbd>를 눌러요. 켜기, 보이기와 숨기기, 다시 켜기, 효과 여덟 칸이 들어가요.</li>
-  <li>YY캠의 단축키 설정에서 단축키를 켜고, 폰으로 바꿀 효과 여덟 개에 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>부터 <kbd>8</kbd>까지 차례로 넣어요.</li>
-  <li><kbd>버튼판</kbd>에서 'YY캠 효과 1' 같은 이름을 내가 넣은 효과의 이름으로 바꿔요.</li>
-</ol>
-<p>효과를 고르는 것까지만 돼요. 보정의 세기 같은 자세한 값은 YY캠에서 직접 바꿔 주세요. 효과 버튼이 안 먹히면 OBS, YY캠, 큐보드를 모두 관리자 권한 없이 켜거나 모두 관리자 권한으로 켜 보세요.</p>
+<p>YY캠(YYCam Pro)의 효과를 폰 버튼으로 켜요.</p>
+<h4>큐보드에 버튼 넣기</h4>
+<div class="g-steps"><figure><a href="s-yycam-1.webp"><img src="s-yycam-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 YY캠 버튼 넣기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>방송 화면</kbd>의 <kbd>큐보드 캠</kbd>을 열고 아래로 내려 <kbd>YY캠 버튼 넣기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-yycam-2.webp"><img src="s-yycam-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 YY캠 버튼 열한 개"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>버튼판에 YY캠 버튼 열한 개가 생겨요.</span></span></figcaption></figure></div>
+<h4>YY캠에 단축키 넣기</h4>
+<div class="g-steps"><figure><a href="s-yycam-3.webp"><img src="s-yycam-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 세 번째 그림"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>YY캠 왼쪽 아래 '기본 상호작용'의 세 번째 그림을 눌러요.</span></span></figcaption></figure><figure><a href="s-yycam-4.webp"><img src="s-yycam-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 스위치, 3번 추가"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span><kbd>단축키 활성화</kbd>를 켜요.</span></span><span class="g-cap"><b class="g-n">3</b><span><kbd>단축키 추가</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-yycam-5.webp"><img src="s-yycam-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 박수"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>켜고 싶은 효과를 골라요. 여기서는 <kbd>박수</kbd>예요.</span></span></figcaption></figure><figure><a href="s-yycam-6.webp"><img src="s-yycam-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 박수"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span>새로 생긴 <kbd>박수</kbd>를 두 번 눌러요.</span></span></figcaption></figure><figure><a href="s-yycam-7.webp"><img src="s-yycam-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 6번 키"></a><figcaption><span class="g-cap"><b class="g-n">6</b><span>키보드에서 셋을 함께 눌러요. 박수 밑에 글자가 나오면 돼요.</span></span></figcaption></figure><figure><a href="s-yycam-8.webp"><img src="s-yycam-8.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 7번 YY캠 효과 1"></a><figcaption><span class="g-cap"><b class="g-n">7</b><span>큐보드에서 <kbd>YY캠 효과 1</kbd>을 눌러요. 박수가 나오면 끝이에요.</span></span></figcaption></figure></div>
+<h4>나머지 효과도 같은 방법으로</h4>
+<div class="scroll"><table>
+  <tr><th>큐보드 버튼</th><th>YY캠에 넣을 키</th></tr>
+  <tr><td>YY캠 효과 1</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd></td></tr>
+  <tr><td>YY캠 효과 2</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd></td></tr>
+  <tr><td>… YY캠 효과 8</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>8</kbd></td></tr>
+</table></div>
+<div class="g-steps"><figure><a href="s-yycam-9.webp"><img src="s-yycam-9.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 YY캠 효과 1"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>버튼 이름은 여기에서 바꿔요. 예: 박수</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>YY캠 창은 알아보기 쉽게 다시 그린 그림이라 실제와 조금 달라요. 1.7.0부터 돼요.</p><p>큐보드 캠은 꺼 두세요. 두 프로그램이 같은 웹캠을 함께 쓸 수는 없어요. 효과를 고르는 것까지만 되고, 보정의 세기는 YY캠에서 직접 바꿔요.</p><p><b>눌러도 아무것도 안 되면</b> OBS, YY캠, 큐보드를 모두 관리자 권한 없이 켜거나, 모두 관리자 권한으로 켜 보세요.</p></div></details>
 </article>
 
 <article class="job" id="prep">
 <h3>방송 준비</h3>
-<p>방송 전에 쓰는 도구 네 가지예요. 인터넷에 묻지 않고 큐보드에 담긴 글로 만들어요. 1.6.0부터 돼요.</p>
-<dl>
-  <div><dt>시간표</dt><dd>요일마다 시작 시간과 할 것을 적어요. 그림으로 저장하거나 글로 복사하고, 방송에도 띄워요. <kbd>종료 화면의 아랫줄에 다음 방송 적기</kbd>를 켜면 "다음 방송: 내일 밤 9시"처럼 저절로 나와요.</dd></div>
-  <div><dt>오늘 방송</dt><dd>오늘 할 것, 방송 제목, 준비물, 첫 멘트, 채팅이 끊겼을 때 할 말을 뽑아 줘요. 마음에 들 때까지 <kbd>다시 뽑기</kbd>를 눌러요. 제목은 버튼으로 만들 수 있어요.</dd></div>
-  <div><dt>방송 컨셉</dt><dd>질문 네 개에 답하면 소개 글, 닉네임, 방송 제목, 고정 코너, 첫 방송 60분 진행표를 만들어 줘요.</dd></div>
-  <div><dt>시그니처 풍선</dt><dd>사진의 배경을 지우고 문구 두 줄과 개수를 넣어요. 휴대폰용 293×248과 PC용 195×145 크기로, 하나가 50KB를 넘지 않게 저장해요.</dd></div>
-</dl>
-<div class="box">
-  <p>풍선 크기는 풍선을 만드는 곳들이 쓰는 크기예요. 숲(SOOP)의 공식 안내에서는 찾지 못했어요. 올리기 전에 숲의 등록 화면에 적힌 크기를 확인해 주세요.</p>
-</div>
+<p>방송 전에 쓰는 도구 네 가지예요.</p>
+<div class="g-steps"><figure><a href="s-prep-1.webp"><img src="s-prep-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 방송 준비, 2번 네 가지 도구"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>방송 준비</kbd>를 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span>위에서 네 가지 가운데 하나를 골라요.</span></span></figcaption></figure></div>
+<div class="g-steps"><figure><a href="s-prep-2.webp"><img src="s-prep-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 요일마다 시작 시간"></a><figcaption><span class="g-cap"><span><b>시간표.</b> 요일마다 시작 시간과 할 것을 적어요.</span></span></figcaption></figure><figure><a href="s-prep-3.webp"><img src="s-prep-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 모두 다시 뽑기"></a><figcaption><span class="g-cap"><span><b>오늘 방송.</b> 오늘 할 것과 제목을 뽑아 줘요.</span></span></figcaption></figure><figure><a href="s-prep-4.webp"><img src="s-prep-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 모두 다시 뽑기"></a><figcaption><span class="g-cap"><span><b>방송 컨셉.</b> 네 가지에 답하면 소개 글과 진행표를 만들어요.</span></span></figcaption></figure><figure><a href="s-prep-5.webp"><img src="s-prep-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 풍선 만들기 열기"></a><figcaption><span class="g-cap"><span><b>시그니처 풍선.</b> 사진의 배경을 지우고 글을 넣어요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>인터넷에 묻지 않고 큐보드에 담긴 글로 만들어요. 1.6.0부터 돼요.</p><p>시간표는 그림으로 저장하거나 글로 복사하고, 방송에도 띄워요. <kbd>종료 화면의 아랫줄에 다음 방송 적기</kbd>를 켜면 "다음 방송: 내일 밤 9시"처럼 저절로 나와요.</p><p>풍선은 휴대폰용 293×248과 PC용 195×145 크기로, 하나가 50KB를 넘지 않게 저장해요. 풍선을 만드는 곳들이 쓰는 크기이고, 숲(SOOP)의 공식 안내에서는 찾지 못했어요. 올리기 전에 숲의 등록 화면에 적힌 크기를 확인해 주세요.</p></div></details>
 </article>
 
 <article class="job" id="mic">
 <h3>마이크와 음량</h3>
-<ul>
-  <li><kbd>소리 켜기, 끄기</kbd>는 OBS에 있는 마이크나 PC 소리를 켜고 꺼요.</li>
-  <li><kbd>음량 막대</kbd>는 위아래로 밀어서 음량을 바꿔요. 폰과 PC 버튼판 모두 같아요.</li>
-  <li><kbd>음량 올리기, 내리기</kbd>는 한 번 누를 때마다 조금씩 바꿔요.</li>
-</ul>
-<div class="panels">
-<figure><a href="panel-hold.webp"><img src="panel-hold.webp" width="608" height="1010" loading="lazy" alt="말할 때만 마이크 버튼 설정. 누르는 방법이 누르는 동안만 켜요로 되어 있어요"></a><figcaption>누르는 동안만 마이크가 켜지는 버튼이에요.</figcaption></figure>
-<div style="flex:1 1 320px">
-<h4 style="margin-top:0">말할 때만 마이크 켜기</h4>
-<ol>
-  <li>빈칸을 누르고 <kbd>소리 켜기, 끄기</kbd>를 골라요.</li>
-  <li>'소리'에서 마이크를 골라요.</li>
-  <li>'누르는 방법'에서 <kbd>누르는 동안만 켜요</kbd>를 골라요.</li>
-</ol>
-</div>
-</div>
+<div class="g-steps"><figure><a href="s-mic-1.webp"><img src="s-mic-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 소리 켜기와 끄기, 음량 막대, 음량 올리기와 내리기"></a><figcaption><span class="g-cap"><span>세 가지 가운데 골라서 버튼을 만들어요.</span></span></figcaption></figure><figure><a href="s-mic-2.webp"><img src="s-mic-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 마이크 음량"></a><figcaption><span class="g-cap"><span>음량 막대는 위아래로 밀어요.</span></span></figcaption></figure></div>
+<h4>말할 때만 마이크 켜기</h4>
+<div class="g-steps"><figure><a href="s-mic-3.webp"><img src="s-mic-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 소리 켜기, 끄기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>빈칸을 누르고 <kbd>소리 켜기, 끄기</kbd>를 골라요.</span></span></figcaption></figure><figure><a href="s-mic-4.webp"><img src="s-mic-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 마이크, 3번 누르는 동안만 켜요"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>마이크를 골라요.</span></span><span class="g-cap"><b class="g-n">3</b><span><kbd>누르는 동안만 켜요</kbd>를 골라요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p><kbd>음량 올리기, 내리기</kbd>는 한 번 누를 때마다 조금씩 바꿔요.</p></div></details>
 </article>
 
 <article class="job" id="warn">
 <h3>방송 중 알림</h3>
-<p>방송이나 녹화에 문제가 생기면 폰과 PC 버튼판의 맨 윗줄에 노란 알림이 떠요. 버튼을 가리거나 밀지 않아요. PC와 폰이 모두 1.2.0 이상이어야 해요.</p>
-<figure class="mid"><a href="phone-warn.webp"><img src="phone-warn.webp" width="1000" height="926" loading="lazy" alt="폰 버튼판 맨 윗줄에 노란색으로 인터넷이 느려서 방송이 끊겨요라고 떠 있어요"></a><figcaption>알림을 누르면 어떻게 하면 되는지 알려 주고 사라져요.</figcaption></figure>
-<dl>
-  <div><dt>마이크가 꺼져 있어요</dt><dd>마이크를 꺼 둔 채 말하고 있어요. 1~3초쯤 말하면 떠요. 일부러 껐다면 알림을 한 번 누르세요. 마이크를 다시 켤 때까지 알리지 않아요.</dd></div>
-  <div><dt>마이크 소리가 안 들어와요</dt><dd>조용할 때도 나던 잔잔한 소리가 뚝 끊기고 20초가 지났거나, 5분 동안 말소리가 없었어요. 마이크와 오디오 인터페이스의 전원, 선, 음소거 단추를 봐 주세요. 일부러 조용히 있었다면 그대로 두세요. 1.3.0부터 떠요.</dd></div>
-  <div><dt>목소리가 너무 커서 깨져요</dt><dd>마이크 입력이 너무 커요. 오디오 인터페이스의 게인을 조금 줄여 주세요. 1.3.0부터 떠요.</dd></div>
-  <div><dt>목소리가 한쪽에서만 나와요</dt><dd>시청자의 한쪽 귀에만 들려요. 고치는 법은 <a href="#dual">투컴, 캡처보드, 오인페</a>에 있어요. 1.3.0부터 떠요.</dd></div>
-  <div><dt>인터넷이 느려서 방송이 끊겨요</dt><dd>방송 화면이 제대로 올라가지 못하고 있어요. 다른 다운로드를 멈추거나 OBS의 비트레이트를 낮춰 보세요.</dd></div>
-  <div><dt>PC가 버거워서 화면이 끊겨요</dt><dd>OBS가 화면을 다 그리지 못하고 있어요. 게임의 그래픽 설정을 낮추거나 안 쓰는 프로그램을 닫아 보세요.</dd></div>
-  <div><dt>방송을 다시 잇는 중이에요</dt><dd>인터넷이 끊겨서 OBS가 다시 잇고 있어요. 이어지면 저절로 사라져요.</dd></div>
-  <div><dt>방송이 끊어졌어요, 녹화가 멈췄어요</dt><dd>끄지 않았는데 끝났어요. OBS를 확인하고 다시 시작해 주세요.</dd></div>
-  <div><dt>녹화 공간이 30분도(10분도) 안 남았어요</dt><dd>지금 녹화하는 크기로 계산한 시간이에요. 저장하는 드라이브를 비워 주세요.</dd></div>
-</dl>
-<p>PC 큐보드의 <kbd>설정</kbd>에 있는 '방송 중에 알려 줄 것'에서 끌 수 있어요. 큰 키보드 소리나 스피커 소리가 마이크로 들어가면 마이크 알림이 잘못 뜰 수 있어요. 그럴 때는 <kbd>마이크를 꺼 둔 채 말할 때</kbd>의 체크를 풀어 주세요.</p>
+<p>방송에 문제가 생기면 폰과 PC 버튼판의 맨 윗줄에 노란 알림이 떠요.</p>
+<div class="g-steps"><figure><a href="s-warn-1.webp"><img src="s-warn-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 노란 알림"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>알림을 누르면 어떻게 하면 되는지 알려 주고 사라져요.</span></span></figcaption></figure><figure><a href="s-warn-2.webp"><img src="s-warn-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 방송 중에 알려 줄 것"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>알림을 끄려면 <kbd>설정</kbd>의 이 칸에서 체크를 풀어요.</span></span></figcaption></figure></div>
+<h4>알림이 뜨면 이렇게 하세요</h4>
+<div class="fix"><details><summary>마이크가 꺼져 있어요</summary><div><p>마이크를 꺼 둔 채 말하고 있어요. 일부러 껐다면 알림을 한 번 누르세요. 마이크를 다시 켤 때까지 알리지 않아요.</p></div></details>
+<details><summary>마이크 소리가 안 들어와요</summary><div><p>늘 나던 잔잔한 소리가 뚝 끊기고 20초가 지났거나, 5분 동안 말소리가 없었어요. 마이크와 오디오 인터페이스의 전원, 선, 음소거 단추를 봐 주세요.</p></div></details>
+<details><summary>목소리가 너무 커서 깨져요</summary><div><p>마이크 입력이 너무 커요. 오디오 인터페이스의 게인을 조금 줄여 주세요.</p></div></details>
+<details><summary>목소리가 한쪽에서만 나와요</summary><div><p>시청자의 한쪽 귀에만 들려요. 고치는 법은 <a href="#dual">투컴, 캡처보드, 오인페</a>에 있어요.</p></div></details>
+<details><summary>인터넷이 느려서 방송이 끊겨요</summary><div><p>다른 다운로드를 멈추거나 OBS의 비트레이트를 낮춰 보세요.</p></div></details>
+<details><summary>PC가 버거워서 화면이 끊겨요</summary><div><p>게임의 그래픽 설정을 낮추거나 안 쓰는 프로그램을 닫아 보세요.</p></div></details>
+<details><summary>방송을 다시 잇는 중이에요</summary><div><p>인터넷이 끊겨서 OBS가 다시 잇고 있어요. 이어지면 저절로 사라져요.</p></div></details>
+<details><summary>방송이 끊어졌어요, 녹화가 멈췄어요</summary><div><p>끄지 않았는데 끝났어요. OBS를 확인하고 다시 시작해 주세요.</p></div></details>
+<details><summary>녹화 공간이 30분도(10분도) 안 남았어요</summary><div><p>지금 녹화하는 크기로 계산한 시간이에요. 저장하는 드라이브를 비워 주세요.</p></div></details></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>PC와 폰이 모두 1.2.0 이상이어야 해요. 마이크 소리와 목소리 알림은 1.3.0부터 떠요.</p><p>큰 키보드 소리나 스피커 소리가 마이크로 들어가면 마이크 알림이 잘못 뜰 수 있어요. 그럴 때는 <kbd>마이크를 꺼 둔 채 말할 때</kbd>의 체크를 풀어 주세요.</p></div></details>
 </article>
 
 <article class="job" id="dual">
 <h3>투컴, 캡처보드, 오인페<span class="new">확인하는 중</span></h3>
-<p>PC 두 대로 방송하거나 캡처보드, 오디오 인터페이스(오인페)를 쓸 때 보면 돼요. PC 큐보드가 1.3.0 이상이어야 해요. 큐보드는 OBS가 켜진 방송용 PC에 설치해요.</p>
+<p>필요한 것만 보세요. 큐보드는 OBS가 켜진 방송용 PC에 설치해요.</p>
 <h4>내 목소리 고르기</h4>
-<p>마이크 알림이 어떤 소리를 들을지 정해요. 고르지 않으면 큐보드가 알아서 골라요. 게임 PC의 소리를 선으로 받거나 목소리가 캡처보드로 들어오면 직접 골라 주세요.</p>
-<ol>
-  <li>OBS를 켠 채로 PC 큐보드의 <kbd>설정</kbd>을 열고 '내 목소리'를 찾아요.</li>
-  <li>내 목소리가 들어오는 것만 체크해요. 게임 소리나 다른 PC의 소리는 체크를 빼요.</li>
-  <li>처음으로 돌아가려면 <kbd>알아서 고르게 하기</kbd>를 눌러요.</li>
-</ol>
+<div class="g-steps"><figure><a href="s-dual-1.webp"><img src="s-dual-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 마이크"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>설정</kbd>의 '내 목소리'에서 내 목소리가 들어오는 것만 체크해요.</span></span></figcaption></figure></div>
 <h4>목소리가 한쪽에서만 나올 때</h4>
-<p>오디오 인터페이스의 1번 구멍에 마이크를 꽂으면 왼쪽에서만 나오는 일이 많아요.</p>
-<ol>
-  <li>OBS의 <kbd>편집</kbd> 메뉴에서 <kbd>오디오 고급 설정</kbd>을 열어요.</li>
-  <li>마이크 줄의 <kbd>모노</kbd>를 체크해요. 양쪽에서 나오면 알림도 사라져요.</li>
-</ol>
-<h4>캡처보드 화면이 멈추거나 소리가 밀릴 때</h4>
-<p><kbd>캡처보드 다시 켜기</kbd> 버튼을 만들고 '장치'에서 캡처보드를 골라요. 누르면 껐다가 1초 뒤에 다시 켜요. 그동안은 화면이 잠깐 비어요. OBS의 '비디오 캡처 장치'로 넣은 것만 돼요.</p>
+<div class="g-steps"><figure><a href="s-dual-2.webp"><img src="s-dual-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 편집, 2번 오디오 고급 설정"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>OBS의 <kbd>편집</kbd>을 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span><kbd>오디오 고급 설정</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-dual-3.webp"><img src="s-dual-3.webp" width="960" height="719" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 마이크의 모노"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>마이크 줄의 <kbd>모노</kbd>를 체크해요.</span></span></figcaption></figure></div>
+<h4>캡처보드가 멈추거나 소리가 밀릴 때</h4>
+<div class="g-steps"><figure><a href="s-dual-4.webp"><img src="s-dual-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 캡처보드 다시 켜기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>캡처보드 다시 켜기</kbd> 버튼을 만들어요.</span></span></figcaption></figure><figure><a href="s-dual-5.webp"><img src="s-dual-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 웹캠"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>'장치'에서 캡처보드를 골라요. 누르면 껐다가 1초 뒤에 켜요.</span></span></figcaption></figure></div>
 <h4>화면과 소리가 안 맞을 때</h4>
-<ol>
-  <li><kbd>소리 싱크 맞추기</kbd> 버튼을 만들고 '소리'에서 맞출 소리를 골라요.</li>
-  <li>'얼마나'에서 <b>50ms 늦게</b>를 골라요. 같은 방법으로 <b>10ms 빠르게</b>와 <b>처음으로 되돌리기</b>도 하나씩 만들어 두면 편해요.</li>
-  <li>짧게 녹화해서 보고, 소리가 입보다 먼저 나오면 늦게, 나중에 나오면 빠르게를 눌러요. 버튼에 지금 값이 나와요.</li>
-</ol>
-<p>캡처보드 화면은 조금 늦게 나와서 보통은 마이크를 늦춰요. OBS의 '싱크 오프셋'과 같은 값이라 방송을 켤 때마다 다시 맞추지 않아도 돼요.</p>
+<div class="g-steps"><figure><a href="s-dual-6.webp"><img src="s-dual-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 소리 싱크 맞추기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>소리 싱크 맞추기</kbd> 버튼을 만들어요.</span></span></figcaption></figure><figure><a href="s-dual-7.webp"><img src="s-dual-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 마이크, 3번 10ms 늦게"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>맞출 소리를 골라요.</span></span><span class="g-cap"><b class="g-n">3</b><span>소리가 먼저 나오면 늦게, 나중에 나오면 빠르게를 골라요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>마이크 알림이 어떤 소리를 들을지 정하는 거예요. 처음으로 돌아가려면 <kbd>알아서 고르게 하기</kbd>를 눌러요.</p><p>오디오 인터페이스의 1번 구멍에 마이크를 꽂으면 왼쪽에서만 나오는 일이 많아요.</p><p>캡처보드는 OBS의 '비디오 캡처 장치'로 넣은 것만 돼요. 캡처보드 화면은 조금 늦게 나와서 보통은 마이크를 늦춰요. 싱크 값은 OBS의 '싱크 오프셋'과 같아서 방송마다 다시 맞추지 않아도 돼요.</p><p>PC 큐보드가 1.3.0 이상이어야 해요.</p></div></details>
 </article>
 
 <article class="job" id="song">
 <h3>노래만 켜고 끄기</h3>
-<p>게임과 마이크 소리는 그대로 두고 노래만 다뤄요. <kbd>노래 켜기, 끄기</kbd> 버튼을 만들고 '끄는 방법'을 골라요.</p>
+<p>게임과 마이크 소리는 그대로 두고 노래만 다뤄요.</p>
+<div class="g-steps"><figure><a href="s-song-1.webp"><img src="s-song-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 노래 켜기, 끄기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>빈칸을 누르고 <kbd>노래 켜기, 끄기</kbd>를 골라요.</span></span></figcaption></figure><figure><a href="s-song-2.webp"><img src="s-song-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 노래 멈추기"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>끄는 방법을 골라요.</span></span></figcaption></figure></div>
 <div class="scroll"><table>
-  <tr><th>끄는 방법</th><th>어떻게 되나요</th><th>세팅</th></tr>
-  <tr><td>노래 멈추기</td><td>노래가 멈추고, 다시 누르면 멈춘 곳부터 이어져요.</td><td>없어요. 노래를 한 번 튼 뒤 누르면 돼요.</td></tr>
-  <tr><td>소리만 끄기</td><td>노래는 계속 흘러가고 소리만 안 나와요. 내 귀에도 안 들려요.</td><td>노래 프로그램을 골라요. 목록에 없으면 노래를 한 번 틀어 보세요.</td></tr>
-  <tr><td>방송에서만 끄기</td><td>내 귀에는 들리고 방송에서만 꺼져요.</td><td>OBS에 노래를 따로 잡아 두어야 해요. 아래를 보세요.</td></tr>
+  <tr><th>끄는 방법</th><th>어떻게 되나요</th></tr>
+  <tr><td>노래 멈추기</td><td>멈춘 곳부터 이어져요. 가장 쉬워요.</td></tr>
+  <tr><td>소리만 끄기</td><td>노래는 흘러가고 소리만 안 나와요. 내 귀에도 안 들려요.</td></tr>
+  <tr><td>방송에서만 끄기</td><td>내 귀에는 들리고 방송에서만 꺼져요. 아래처럼 준비해야 해요.</td></tr>
 </table></div>
-<h4>'방송에서만 끄기'를 쓰려면</h4>
-<ol>
-  <li>OBS '소스 목록'의 +를 누르고 <kbd>응용 프로그램 오디오 캡처</kbd>를 골라요. 이름을 '노래'라고 짓고, 창에서 노래 프로그램을 골라요.</li>
-  <li>같은 방법으로 하나 더 넣고 이번에는 게임을 골라요.</li>
-  <li>OBS '오디오 믹서'에서 <kbd>데스크탑 오디오</kbd>를 꺼요. 켜 두면 노래가 그쪽으로도 나가요.</li>
-  <li>큐보드의 노래 버튼에서 <kbd>방송에서만 끄기</kbd>를 고르고, 'OBS의 노래 소리'에서 '노래'를 골라요.</li>
-</ol>
-<div class="panels">
-<figure><a href="panel-song.webp"><img src="panel-song.webp" width="608" height="1170" loading="lazy" alt="노래 끄기 버튼 설정. 끄는 방법이 방송에서만 끄기, OBS의 노래 소리가 노래로 되어 있어요"></a><figcaption>4번까지 마친 모습</figcaption></figure>
-<div style="flex:1 1 320px">
-<div class="box hot" style="margin-top:0"><p><b>데스크탑 오디오를 끄면 따로 잡지 않은 소리는 방송에 안 나가요.</b> 큐보드 효과음, 디스코드, 알림 소리도 마찬가지예요. 효과음을 많이 쓰면 '소리만 끄기'가 더 쉬워요.</p></div>
-<p>세팅을 바꾼 날에는 짧게 녹화해서 게임, 마이크, 노래가 다 들어갔는지 들어 보세요.</p>
-</div>
-</div>
+<h4>'방송에서만 끄기' 준비하기</h4>
+<div class="g-steps"><figure><a href="s-song-3.webp"><img src="s-song-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 소스 목록의 더하기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>OBS '소스 목록'의 더하기를 눌러요.</span></span></figcaption></figure><figure><a href="s-song-4.webp"><img src="s-song-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 응용 프로그램 오디오 캡처"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span><kbd>응용 프로그램 오디오 캡처</kbd>를 골라 노래 프로그램을 넣어요. 이름은 '노래'로 해요. 게임도 하나 더 넣어요.</span></span></figcaption></figure><figure><a href="s-song-5.webp"><img src="s-song-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 방송에서만 끄기"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span><kbd>방송에서만 끄기</kbd>를 골라요.</span></span><span class="g-cap"><b class="g-n">4</b><span>'OBS의 노래 소리'에서 '노래'를 골라요.</span></span></figcaption></figure></div>
+<div class="box hot"><p><b>OBS '오디오 믹서'의 '데스크탑 오디오'는 꺼 주세요.</b> 켜 두면 노래가 그쪽으로도 나가요.</p></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>데스크탑 오디오를 끄면 따로 잡지 않은 소리는 방송에 안 나가요. 큐보드 효과음, 디스코드, 알림 소리도 마찬가지예요. 효과음을 많이 쓰면 '소리만 끄기'가 더 쉬워요.</p><p>세팅을 바꾼 날에는 짧게 녹화해서 게임, 마이크, 노래가 다 들어갔는지 들어 보세요. 노래 프로그램이 목록에 없으면 노래를 한 번 틀어 보세요.</p></div></details>
 </article>
 
 <article class="job" id="sound">
 <h3>효과음</h3>
-<div class="panels">
-<figure><a href="panel-sound.webp"><img src="panel-sound.webp" width="608" height="1135" loading="lazy" alt="박수 효과음 버튼 설정. 소리 파일 고르기, 들어 보기, 크기, 나오는 중에 또 누르면 칸이 있어요"></a><figcaption>효과음 버튼 설정</figcaption></figure>
-<div style="flex:1 1 320px">
-<ol style="margin-top:0">
-  <li>빈칸을 누르고 <kbd>효과음 틀기</kbd>를 골라요.</li>
-  <li><kbd>소리 파일 고르기</kbd>로 mp3나 wav 파일을 골라요. 큐보드가 사본을 만들어 두니 원래 파일을 옮겨도 괜찮아요.</li>
-  <li><kbd>들어 보기</kbd>로 들으면서 크기를 정해요.</li>
-  <li>'나오는 중에 또 누르면'에서 멈추기, 처음부터 다시, 겹쳐서 또 틀기 가운데 하나를 골라요.</li>
-</ol>
-<p>효과음은 윈도우 기본 스피커로 나가서 OBS의 '데스크탑 오디오'에 함께 잡혀요. 방송에 안 나가면 OBS에서 데스크탑 오디오가 꺼져 있는지 보세요. 소리가 나갈 곳은 큐보드의 <kbd>설정</kbd>에서 바꿀 수 있어요.</p>
-</div>
-</div>
+<div class="g-steps"><figure><a href="s-sound-1.webp"><img src="s-sound-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 효과음 틀기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>빈칸을 누르고 <kbd>효과음 틀기</kbd>를 골라요.</span></span></figcaption></figure><figure><a href="s-sound-2.webp"><img src="s-sound-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 소리 파일 고르기, 3번 100%, 4번 멈추기"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span><kbd>소리 파일 고르기</kbd>로 mp3나 wav를 골라요.</span></span><span class="g-cap"><b class="g-n">3</b><span>크기를 정해요.</span></span><span class="g-cap"><b class="g-n">4</b><span>나오는 중에 또 누르면 어떻게 할지 골라요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>큐보드가 사본을 만들어 두니 원래 파일을 옮겨도 괜찮아요. <kbd>들어 보기</kbd>로 들으면서 크기를 정해요.</p><p>효과음은 윈도우 기본 스피커로 나가서 OBS의 '데스크탑 오디오'에 함께 잡혀요. 방송에 안 나가면 OBS에서 데스크탑 오디오가 꺼져 있는지 보세요. 소리가 나갈 곳은 큐보드의 <kbd>설정</kbd>에서 바꿀 수 있어요.</p></div></details>
 </article>
 
 <article class="job" id="timer">
 <h3>타이머</h3>
-<div class="panels">
-<figure><a href="panel-timer.webp"><img src="panel-timer.webp" width="608" height="1235" loading="lazy" alt="5분 타이머 버튼 설정. 시간, 직접 적기, 세는 중에 또 누르면, 끝나는 소리 고르기 칸이 있어요"></a><figcaption>타이머 버튼 설정</figcaption></figure>
-<div style="flex:1 1 320px">
-<p style="margin-top:0"><kbd>타이머</kbd>를 넣고 시간을 골라요. '직접 적기'에 <code>07:30</code>처럼 분과 초로 적어도 돼요. 24시간까지 돼요.</p>
-<p>남은 시간은 버튼에 나와요. 끝나면 "끝났어요"라고 나오고, <kbd>끝나는 소리 고르기</kbd>로 소리를 넣어 두면 소리로도 알려요. 이 소리는 효과음과 같은 곳으로 나가서 방송에도 들려요.</p>
-<p>흐른 시간을 재려면 <kbd>스톱워치</kbd>를 넣어요.</p>
-</div>
-</div>
+<div class="g-steps"><figure><a href="s-timer-1.webp"><img src="s-timer-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 타이머"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>빈칸을 누르고 <kbd>타이머</kbd>를 골라요.</span></span></figcaption></figure><figure><a href="s-timer-2.webp"><img src="s-timer-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 5분, 3번 05:00, 4번 끝나는 소리 고르기"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>시간을 골라요.</span></span><span class="g-cap"><b class="g-n">3</b><span>직접 적어도 돼요. 07:30은 7분 30초예요.</span></span><span class="g-cap"><b class="g-n">4</b><span>끝날 때 나올 소리를 골라요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>남은 시간은 버튼에 나와요. 24시간까지 돼요. 끝나는 소리는 효과음과 같은 곳으로 나가서 방송에도 들려요.</p><p>흐른 시간을 재려면 <kbd>스톱워치</kbd>를 넣어요.</p></div></details>
 </article>
 
 <article class="job" id="keys">
 <h3>단축키와 프로그램</h3>
-<h4>다른 프로그램의 단축키 누르기</h4>
-<div class="panels">
-<figure><a href="panel-keys.webp"><img src="panel-keys.webp" width="608" height="1150" loading="lazy" alt="디스코드 음소거 버튼 설정. Ctrl과 Shift가 체크되어 있고 키는 F13이에요"></a><figcaption>디스코드 음소거를 넣은 버튼</figcaption></figure>
-<div style="flex:1 1 320px">
-<p style="margin-top:0">디스코드 음소거를 예로 들게요.</p>
-<ol>
-  <li>큐보드에서 <kbd>단축키 누르기</kbd> 버튼을 만들어요. 키는 <kbd>F13</kbd>처럼 키보드에 없는 것을 고르면 다른 프로그램과 겹치지 않아요.</li>
-  <li>디스코드 설정의 단축키에서 음소거 단축키를 하나 추가하고, 키를 누르라고 하는 칸을 눌러 둬요.</li>
-  <li>그대로 폰에서 방금 만든 버튼을 눌러요. 디스코드가 그 키를 기억해요.</li>
-</ol>
-<p>이미 정해진 단축키라면 <kbd>키보드로 눌러서 정하기</kbd>를 누르고 키보드로 그 키를 눌러요.</p>
-</div>
-</div>
-<div class="box"><p><b>게임에서 단축키가 안 먹히면</b> 게임이 관리자 권한으로 켜진 거예요. 큐보드의 <kbd>설정</kbd>에서 <kbd>관리자 권한으로 다시 켜기</kbd>를 누르고 다시 해 보세요.</p></div>
-<h4>글 넣기와 프로그램 열기</h4>
-<ul>
-  <li><kbd>글 넣기</kbd>는 정해 둔 글을 지금 쓰던 칸에 넣어요. 자주 쓰는 안내 글에 좋아요. 비밀번호는 넣지 마세요.</li>
-  <li><kbd>프로그램, 파일, 사이트 열기</kbd>는 고른 것을 PC에서 열어요.</li>
-</ul>
+<p>디스코드 음소거를 예로 들게요.</p>
+<div class="g-steps"><figure><a href="s-keys-1.webp"><img src="s-keys-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 단축키 누르기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>빈칸을 누르고 <kbd>단축키 누르기</kbd>를 골라요.</span></span></figcaption></figure><figure><a href="s-keys-2.webp"><img src="s-keys-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 F13"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>키에서 <kbd>F13</kbd>을 골라요. 키보드에 없는 키라 겹치지 않아요.</span></span></figcaption></figure><figure><a href="s-keys-3.webp"><img src="s-keys-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 칸"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>디스코드의 단축키 설정에서 키 넣는 칸을 눌러 둬요.</span></span></figcaption></figure><figure><a href="s-keys-4.webp"><img src="s-keys-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 F13"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>그대로 폰에서 방금 만든 버튼을 눌러요. 디스코드가 기억해요.</span></span></figcaption></figure></div>
+<h4>프로그램이나 사이트 열기</h4>
+<div class="g-steps"><figure><a href="s-keys-5.webp"><img src="s-keys-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 프로그램, 파일, 사이트 열기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>프로그램, 파일, 사이트 열기</kbd>를 골라요.</span></span></figcaption></figure><figure><a href="s-keys-6.webp"><img src="s-keys-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 주소 칸과 고르는 단추"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>주소를 적거나, 열 것을 골라요.</span></span></figcaption></figure></div>
+<h4>게임에서 안 먹히면</h4>
+<div class="g-steps"><figure><a href="s-keys-7.webp"><img src="s-keys-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 관리자 권한으로 다시 켜기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>설정</kbd>에서 <kbd>관리자 권한으로 다시 켜기</kbd>를 눌러요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>이미 정해진 단축키라면 <kbd>키보드로 눌러서 정하기</kbd>를 누르고 키보드로 그 키를 눌러요.</p><p><kbd>글 넣기</kbd>는 정해 둔 글을 지금 쓰던 칸에 넣어요. 자주 쓰는 안내 글에 좋아요. 비밀번호는 넣지 마세요.</p></div></details>
 </article>
 
 <article class="job" id="replay">
 <h3>명장면 저장</h3>
-<p>방금 지나간 장면을 파일로 남겨요. OBS의 '리플레이 버퍼'를 한 번 켜 두어야 해요.</p>
-<ol>
-  <li>OBS에서 <kbd>설정</kbd>, <kbd>출력</kbd>으로 가요.</li>
-  <li>'출력 방식'이 <b>단순</b>이면 맨 아래의 <kbd>리플레이 버퍼</kbd>를 체크해요. <b>고급</b>이면 위쪽 '리플레이 버퍼' 탭에서 <kbd>리플레이 버퍼 활성화</kbd>를 체크해요.</li>
-  <li>'최대 리플레이 시간'에 남기고 싶은 길이를 초로 적고 <kbd>확인</kbd>을 눌러요. 30초로 적으면 누르기 전 30초가 저장돼요.</li>
-  <li>큐보드에서 <kbd>리플레이</kbd> 버튼을 눌러 켜 둬요. 그다음부터 <kbd>명장면 저장</kbd>을 누르면 저장돼요.</li>
-</ol>
-<figure class="mid"><a href="obs-replay.webp"><img src="obs-replay.webp" width="774" height="148" loading="lazy" alt="OBS 출력 설정의 리플레이 버퍼 칸. 체크되어 있고 최대 리플레이 시간을 적는 칸이 있어요"></a><figcaption>출력 방식이 '단순'일 때의 모습이에요.</figcaption></figure>
-<p>매번 켜기 귀찮으면 OBS <kbd>설정</kbd>, <kbd>일반</kbd>에서 <kbd>방송 시 리플레이 버퍼를 자동으로 시작</kbd>을 체크해 두세요. 파일은 OBS의 녹화 폴더에 저장돼요.</p>
+<p>방금 지나간 장면을 파일로 남겨요. OBS에서 한 번 켜 두어야 해요.</p>
+<div class="g-steps"><figure><a href="s-replay-1.webp"><img src="s-replay-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 설정"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>OBS 오른쪽 아래의 <kbd>설정</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-replay-2.webp"><img src="s-replay-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 출력"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span><kbd>출력</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-replay-3.webp"><img src="s-replay-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 리플레이 버퍼, 4번 최대 리플레이 시간"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>맨 아래로 내려 <kbd>리플레이 버퍼</kbd>를 체크해요.</span></span><span class="g-cap"><b class="g-n">4</b><span>남길 길이를 적어요. 30이면 누르기 전 30초예요.</span></span></figcaption></figure><figure><a href="s-replay-4.webp"><img src="s-replay-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 확인"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span><kbd>확인</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-replay-5.webp"><img src="s-replay-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 6번 리플레이, 7번 명장면 저장"></a><figcaption><span class="g-cap"><b class="g-n">6</b><span><kbd>리플레이</kbd>를 눌러 켜 둬요.</span></span><span class="g-cap"><b class="g-n">7</b><span>남기고 싶을 때 <kbd>명장면 저장</kbd>을 눌러요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>'출력 방식'이 고급이면 위쪽 '리플레이 버퍼' 탭에서 <kbd>리플레이 버퍼 활성화</kbd>를 체크해요.</p><p>매번 켜기 귀찮으면 OBS <kbd>설정</kbd>, <kbd>일반</kbd>에서 <kbd>방송 시 리플레이 버퍼를 자동으로 시작</kbd>을 체크해 두세요. 파일은 OBS의 녹화 폴더에 저장돼요.</p></div></details>
 </article>
 
 <article class="job" id="chzzk">
 <h3>치지직<span class="new">확인하는 중</span></h3>
-<p>채팅과 공지 올리기, 느린 채팅, 방송 제목과 카테고리 바꾸기를 버튼으로 해요. 아직 실제 방송에서 확인하고 있는 기능이에요. 치지직과 네이버가 만든 프로그램은 아니에요.</p>
-<p>치지직은 방송하는 사람이 직접 만든 열쇠가 있어야 해요. 한 번만 하면 돼요.</p>
-<ol>
-  <li>큐보드의 <kbd>연동</kbd>에서 <kbd>개발자 센터 열기</kbd>를 눌러요. 치지직에 로그인하고 애플리케이션을 하나 등록해요. 이름에 '치지직'이나 '네이버'는 넣을 수 없어요.</li>
-  <li>'로그인 리디렉션 URL' 칸에 큐보드에 나온 주소를 넣어요. <kbd>주소 복사</kbd>를 누르면 그대로 복사돼요.</li>
-  <li>권한은 이 열한 가지를 골라요. 유저 정보 조회, 채팅 메시지 조회, 채팅 메시지 쓰기, 채팅 공지 쓰기, 채팅 설정 조회, 채팅 설정 변경, 후원 조회, 구독 조회, 활동제한 쓰기, 방송 설정 조회, 방송 설정 변경.</li>
-  <li>받은 Client ID와 Client Secret을 큐보드의 칸에 넣고 <kbd>저장하고 로그인</kbd>을 눌러요.</li>
-  <li>브라우저가 열리면 내 채널이 맞는지 보고 동의해요.</li>
-</ol>
-<figure><a href="pc-chzzk.webp"><img src="pc-chzzk.webp" width="812" height="590" loading="lazy" alt="큐보드 연동 화면의 치지직 칸. 순서와 주소, Client ID와 Client Secret을 넣는 칸이 있어요"></a><figcaption>큐보드의 연동 화면</figcaption></figure>
-<div class="box hot">
-  <p><b>Client Secret은 비밀번호와 같아요.</b> 방송 화면에 비치지 않게 하고, 아무에게도 보내지 마세요. 큐보드는 이 PC에만 잠가서 저장하고 폰으로는 보내지 않아요.</p>
-  <p>치지직 버튼은 누르면 바로 내 채널에 올라가요. 방송을 켜지 않은 채로 먼저 눌러 보세요.</p>
-</div>
-<div class="box">
-  <p><b>1.5.0까지 쓰던 분은 다시 로그인해 주세요.</b> 개발자 센터에서 빠진 권한을 더 고른 뒤, 큐보드의 <kbd>연동</kbd>에서 로그아웃하고 다시 로그인해요. 그래야 채팅 매니저가 채팅을 읽을 수 있어요.</p>
-</div>
+<p>채팅과 공지, 방송 제목을 버튼으로 바꿔요. 열쇠를 한 번만 만들면 돼요.</p>
+<div class="g-steps"><figure><a href="s-chzzk-1.webp"><img src="s-chzzk-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 연동, 2번 개발자 센터 열기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>큐보드의 <kbd>연동</kbd>을 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span><kbd>개발자 센터 열기</kbd>를 눌러 치지직에 로그인해요.</span></span></figcaption></figure><figure><a href="s-chzzk-2.webp"><img src="s-chzzk-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 주소 복사"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>큐보드로 돌아와 <kbd>주소 복사</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-chzzk-3.webp"><img src="s-chzzk-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 4번 이름, 5번 주소"></a><figcaption><span class="g-cap"><b class="g-n">4</b><span>애플리케이션을 등록해요. 이름에 '치지직'이나 '네이버'는 못 넣어요.</span></span><span class="g-cap"><b class="g-n">5</b><span>복사한 주소를 붙여 넣어요.</span></span></figcaption></figure><figure><a href="s-chzzk-4.webp"><img src="s-chzzk-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 6번 고를 권한"></a><figcaption><span class="g-cap"><b class="g-n">6</b><span>권한 열한 가지를 골라요. 큐보드 화면의 3번에 적혀 있어요.</span></span></figcaption></figure><figure><a href="s-chzzk-5.webp"><img src="s-chzzk-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 7번 Client ID와 Client Secret 칸, 8번 저장하고 로그인"></a><figcaption><span class="g-cap"><b class="g-n">7</b><span>받은 Client ID와 Client Secret을 붙여 넣어요.</span></span><span class="g-cap"><b class="g-n">8</b><span><kbd>저장하고 로그인</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-chzzk-6.webp"><img src="s-chzzk-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 9번 동의"></a><figcaption><span class="g-cap"><b class="g-n">9</b><span>내 채널이 맞는지 보고 동의해요.</span></span></figcaption></figure></div>
+<div class="box hot"><p><b>Client Secret은 비밀번호와 같아요.</b> 방송 화면에 비치지 않게 하고, 아무에게도 보내지 마세요.</p></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>골라야 하는 권한: 유저 정보 조회, 채팅 메시지 조회, 채팅 메시지 쓰기, 채팅 공지 쓰기, 채팅 설정 조회, 채팅 설정 변경, 후원 조회, 구독 조회, 활동제한 쓰기, 방송 설정 조회, 방송 설정 변경.</p><p>개발자 센터와 동의 창은 알아보기 쉽게 다시 그린 그림이라 실제와 조금 달라요.</p><p>열쇠는 이 PC에만 잠가서 저장하고 폰으로는 보내지 않아요. 치지직 버튼은 누르면 바로 내 채널에 올라가니, 방송을 켜지 않은 채로 먼저 눌러 보세요.</p><p><b>1.5.0까지 쓰던 분은</b> 개발자 센터에서 빠진 권한을 더 고른 뒤, <kbd>연동</kbd>에서 로그아웃하고 다시 로그인해 주세요.</p><p>아직 실제 방송에서 확인하고 있는 기능이에요. 치지직과 네이버가 만든 프로그램은 아니에요.</p></div></details>
 </article>
 
 <article class="job" id="chat">
 <h3>채팅 매니저<span class="new">확인하는 중</span></h3>
-<p>치지직 채팅을 읽고, 정해 둔 규칙대로 숨기고 답해요. 아직 실제 방송에서 확인하고 있는 기능이에요. 먼저 <a href="#chzzk">치지직</a>에 로그인하고, PC 큐보드의 <kbd>채팅</kbd>에서 <kbd>채팅 읽기 켜기</kbd>를 눌러요.</p>
-<figure><a href="pc-chat.webp"><img src="pc-chat.webp" width="1250" height="815" loading="lazy" alt="큐보드의 채팅 화면. 채팅 매니저와 숨길 채팅을 정하는 칸이 있어요"></a><figcaption>큐보드의 채팅 화면</figcaption></figure>
-<dl>
-  <div><dt>숨길 채팅</dt><dd>욕설과 도배를 숨기고, 여러 번 걸린 사람은 채팅을 잠깐 막아요. 잘못 막았으면 아래 '최근 채팅'에서 바로 풀어요. 방장과 매니저의 채팅은 숨기지 않아요.</dd></div>
-  <div><dt>연습해 보기</dt><dd>채팅을 적으면 숨겨질지, 어떤 답이 나갈지 알려 줘요. 실제 채팅에는 올라가지 않아요.</dd></div>
-  <div><dt>자동 답</dt><dd>'!시간표' 같은 명령어나 자주 묻는 말에 답해요. 답은 내 이름으로 올라가요.</dd></div>
-  <div><dt>되풀이 공지</dt><dd>방송하는 동안 정한 시간마다 하나씩 올려요. 그사이 채팅이 없으면 쉬어요.</dd></div>
-  <div><dt>채팅창</dt><dd>방송에 채팅창을 띄워요. 숨긴 채팅은 채팅창에도 나오지 않아요.</dd></div>
-  <div><dt>투표</dt><dd>시청자가 채팅에 <code>!투표 1</code>처럼 적어서 골라요. <a href="#vote">시청자 투표</a>에 자세히 적었어요.</dd></div>
-  <div><dt>후원</dt><dd>오늘 후원을 모아 보여 줘요. 후원이 들어오면 목표 막대에 더하기, 밀린 리액션에 쌓기, 이름표 띄우기, 룰렛 돌리기를 저절로 하게 켤 수 있어요. 처음에는 모두 꺼져 있어요.</dd></div>
-</dl>
-<p>규칙으로만 움직이기 때문에 말의 뜻까지 알지는 못해요. 채팅은 이 PC 밖으로 나가지 않아요.</p>
+<p>치지직 채팅을 읽고, 정해 둔 규칙대로 숨기고 답해요. 먼저 <a href="#chzzk">치지직</a>에 로그인해요.</p>
+<div class="g-steps"><figure><a href="s-chat-1.webp"><img src="s-chat-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 채팅, 2번 채팅 읽기 켜기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>채팅</kbd>을 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span><kbd>채팅 읽기 켜기</kbd>를 눌러요.</span></span></figcaption></figure></div>
+<h4>할 수 있는 일</h4>
+<div class="g-steps"><figure><a href="s-chat-2.webp"><img src="s-chat-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 숨길 채팅"></a><figcaption><span class="g-cap"><span><b>숨기기.</b> 욕설과 도배를 숨기고, 자꾸 걸리면 잠깐 막아요.</span></span></figcaption></figure><figure><a href="s-chat-3.webp"><img src="s-chat-3.webp" width="960" height="720" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span><b>연습하기.</b> 채팅을 적으면 어떻게 될지 알려 줘요.</span></span></figcaption></figure><figure><a href="s-chat-4.webp"><img src="s-chat-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 명령어"></a><figcaption><span class="g-cap"><span><b>자동 답.</b> '!시간표' 같은 말에 저절로 답해요.</span></span></figcaption></figure><figure><a href="s-chat-5.webp"><img src="s-chat-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 공지 올리기와 시간"></a><figcaption><span class="g-cap"><span><b>되풀이 공지.</b> 정한 시간마다 하나씩 올려요.</span></span></figcaption></figure><figure><a href="s-chat-6.webp"><img src="s-chat-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 채팅창, 방송에 보이기"></a><figcaption><span class="g-cap"><span><b>채팅창.</b> 방송에 채팅창을 띄워요.</span></span></figcaption></figure><figure><a href="s-chat-7.webp"><img src="s-chat-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 후원이 들어오면 저절로"></a><figcaption><span class="g-cap"><span><b>후원.</b> 들어오면 저절로 할 일을 골라요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>방장과 매니저의 채팅은 숨기지 않아요. 잘못 막았으면 아래 '최근 채팅'에서 바로 풀어요. 숨긴 채팅은 채팅창에도 나오지 않아요.</p><p>자동 답은 내 이름으로 올라가요. 공지는 그사이 채팅이 없으면 쉬어요. 후원으로 하는 일은 처음에는 모두 꺼져 있어요.</p><p>규칙으로만 움직이기 때문에 말의 뜻까지 알지는 못해요. 채팅은 이 PC 밖으로 나가지 않아요. 아직 실제 방송에서 확인하고 있는 기능이에요.</p></div></details>
 </article>
 
 <article class="job" id="vote">
 <h3>시청자 투표<span class="new">확인하는 중</span></h3>
-<p>시청자가 치지직 채팅에 <code>!투표 1</code>, <code>!투표 2</code>처럼 적으면 저절로 세고, 방송에 막대로 보여 줘요. 1.7.0부터 이렇게 바뀌었어요. 먼저 <a href="#chzzk">치지직</a>에 로그인해 주세요.</p>
-<figure class="mid"><a href="poll-on.webp"><img src="poll-on.webp" width="960" height="540" loading="lazy" alt="게임 화면 왼쪽 위에 '다음 게임은?' 투표판이 얹혀 있어요. !투표 1 공포 게임 52%, !투표 2 퍼즐 게임 30%, !투표 3 수다 17%"></a><figcaption>고를 것 앞에 채팅에 적을 말이 나와요.</figcaption></figure>
-<ol>
-  <li>PC 큐보드의 <kbd>채팅</kbd>, <kbd>투표</kbd>를 열고 '방송 소품을 얹을 장면'을 체크해요. 점수판에서 이미 골랐으면 그대로 두면 돼요.</li>
-  <li>물어볼 것을 적고, 고를 것을 쉼표로 나눠 두 개에서 여섯 개까지 적어요.</li>
-  <li><kbd>시작</kbd>을 누르면 투표판이 방송에 나와요. <kbd>버튼판에 버튼 넣기</kbd>를 누르면 폰에서도 시작하고 끝낼 수 있어요.</li>
-</ol>
-<figure class="mid"><a href="pc-vote.webp"><img src="pc-vote.webp" width="822" height="368" loading="lazy" alt="투표 화면. 물어볼 것과 고를 것을 적는 칸, 시작 버튼, '!투표' 없이 번호만 적어도 세기 체크가 있어요"></a><figcaption>투표는 여러 개를 미리 적어 둘 수 있어요.</figcaption></figure>
-<ul>
-  <li>한 사람이 한 표예요. 다시 적으면 바뀌어요.</li>
-  <li><code>!투표1</code>처럼 붙여 적거나 <code>!투표 게임</code>처럼 이름을 적어도 돼요.</li>
-  <li>번호만 적은 채팅은 세지 않아요. 세고 싶으면 <kbd>'!투표' 없이 번호만 적어도 세기</kbd>를 켜요.</li>
-</ul>
+<p>시청자가 채팅에 <code>!투표 1</code>처럼 적으면 저절로 세어서 보여 줘요. 먼저 <a href="#chzzk">치지직</a>에 로그인해요.</p>
+<div class="g-steps"><figure><a href="s-vote-1.webp"><img src="s-vote-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 투표, 2번 게임"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>채팅</kbd>의 <kbd>투표</kbd>를 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span>투표판이 나올 장면을 체크해요.</span></span></figcaption></figure><figure><a href="s-vote-2.webp"><img src="s-vote-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 다음에 뭐 할까요?, 4번 게임, 수다, 노래"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>물어볼 것을 적어요.</span></span><span class="g-cap"><b class="g-n">4</b><span>고를 것을 쉼표로 나눠 적어요. 여섯 개까지예요.</span></span></figcaption></figure><figure><a href="s-vote-3.webp"><img src="s-vote-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 시작"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span><kbd>시작</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-vote-4.webp"><img src="s-vote-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 말"></a><figcaption><span class="g-cap"><span>시청자가 채팅에 이렇게 적으면</span></span></figcaption></figure><figure><a href="s-vote-5.webp"><img src="s-vote-5.webp" width="960" height="540" loading="lazy" alt="화면 사진"></a><figcaption><span class="g-cap"><span>투표판의 막대가 저절로 움직여요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p><kbd>버튼판에 버튼 넣기</kbd>를 누르면 폰에서도 시작하고 끝낼 수 있어요.</p><p>한 사람이 한 표이고, 다시 적으면 바뀌어요. <code>!투표1</code>처럼 붙여 적거나 <code>!투표 게임</code>처럼 이름을 적어도 돼요.</p><p>번호만 적은 채팅은 세지 않아요. 세고 싶으면 <kbd>'!투표' 없이 번호만 적어도 세기</kbd>를 켜요. 1.7.0부터 이렇게 돼요.</p></div></details>
 </article>
 
 <article class="job" id="pc">
 <h3>PC에서 누르기</h3>
-<p>안드로이드 기기가 없어도 같은 버튼판을 PC 창으로 띄워 마우스로 눌러요. 큐보드 왼쪽 아래의 <kbd>PC 버튼판 열기</kbd>를 누르면 돼요.</p>
-<figure class="mid"><a href="pc-board.webp"><img src="pc-board.webp" width="1280" height="860" loading="lazy" alt="PC에 띄운 버튼판 창"></a><figcaption>PC 버튼판 창. 오른쪽 아래 모서리를 끌면 크기가 바뀌어요.</figcaption></figure>
-<ul>
-  <li>다른 창보다 앞에 떠 있어요. 눌러도 쓰던 창이 뒤로 가지 않아요.</li>
-  <li>OBS로 화면 전체를 방송해도 이 창은 비치지 않아요. Windows 10 2004 이상에서 돼요.</li>
-  <li>음량 막대는 마우스로 누른 채 위아래로 끌어요.</li>
-  <li>잠깐 치우려면 닫기 왼쪽의 최소화 단추를 눌러요. 작업 표시줄에서 누르거나 <kbd>PC 버튼판 열기</kbd>를 누르면 같은 자리에 다시 떠요. 1.1.1부터 돼요.</li>
-  <li>큐보드를 켤 때 함께 열리게 하려면 <kbd>설정</kbd>에서 <kbd>큐보드를 켤 때 함께 열기</kbd>를 체크해요.</li>
-</ul>
+<p>안드로이드 기기가 없으면 같은 버튼판을 PC 창으로 띄워요.</p>
+<div class="g-steps"><figure><a href="s-pc-1.webp"><img src="s-pc-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 PC 버튼판 열기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>큐보드 왼쪽 아래의 <kbd>PC 버튼판 열기</kbd>를 눌러요.</span></span></figcaption></figure><figure><a href="s-pc-2.webp"><img src="s-pc-2.webp" width="960" height="645" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 음량 막대, 3번 최소화, 4번 크기 바꾸는 모서리"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>마우스로 눌러요. 음량은 누른 채 위아래로 끌어요.</span></span><span class="g-cap"><b class="g-n">3</b><span>잠깐 치울 때는 이 단추를 눌러요.</span></span><span class="g-cap"><b class="g-n">4</b><span>모서리를 끌면 크기가 바뀌어요.</span></span></figcaption></figure><figure><a href="s-pc-3.webp"><img src="s-pc-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 5번 큐보드를 켤 때 함께 열기"></a><figcaption><span class="g-cap"><b class="g-n">5</b><span>저절로 열리게 하려면 <kbd>설정</kbd>에서 여기를 체크해요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>다른 창보다 앞에 떠 있고, 눌러도 쓰던 창이 뒤로 가지 않아요.</p><p>OBS로 화면 전체를 방송해도 이 창은 비치지 않아요. Windows 10 2004 이상에서 돼요.</p></div></details>
 </article>
 
 <article class="job" id="usb">
 <h3>USB 케이블로 잇기<span class="new">확인하는 중</span></h3>
-<p>와이파이가 자주 끊기거나 쓸 수 없을 때 쓰는 방법이에요. 먼저 와이파이로 <a href="#pair">폰을 등록</a>해 두세요.</p>
-<ol>
-  <li>폰과 PC를 USB 케이블로 이어요. 충전만 되는 케이블은 안 돼요.</li>
-  <li>폰 설정에서 'USB 테더링'을 찾아 켜요. 와이파이만 되는 태블릿에는 이 메뉴가 없을 수 있어요.</li>
-  <li>폰의 와이파이를 꺼요. 잠시 뒤 저절로 이어져요.</li>
-</ol>
-<div class="box hot"><p>PC에 <b>"이 PC의 인터넷이 폰을 거쳐 나가고 있어요"</b>라고 나오면 <kbd>원래 인터넷 쓰기</kbd>를 누르고, 윈도우가 묻는 창에서 <kbd>예</kbd>를 눌러 주세요. 그대로 방송하면 폰 데이터를 아주 많이 써요.</p></div>
+<p>와이파이가 자주 끊길 때 써요. 먼저 <a href="#pair">폰을 등록</a>해 두세요.</p>
+<div class="g-steps"><figure><a href="s-usb-1.webp"><img src="s-usb-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 케이블"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>폰과 PC를 USB 케이블로 이어요.</span></span></figcaption></figure><figure><a href="s-usb-2.webp"><img src="s-usb-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 테더링"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>폰 설정에서 <kbd>USB 테더링</kbd>을 켜요.</span></span></figcaption></figure><figure><a href="s-usb-3.webp"><img src="s-usb-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 와이파이"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>폰의 와이파이를 꺼요. 잠시 뒤 저절로 이어져요.</span></span></figcaption></figure></div>
+<div class="box hot"><p>PC에 <b>"이 PC의 인터넷이 폰을 거쳐 나가고 있어요"</b>가 나오면 <kbd>원래 인터넷 쓰기</kbd>를 누르세요. 그대로 방송하면 폰 데이터를 아주 많이 써요.</p></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>충전만 되는 케이블은 안 돼요. 와이파이만 되는 태블릿에는 USB 테더링이 없을 수 있어요.</p></div></details>
 </article>
 </section>
 
@@ -709,107 +421,70 @@
 
 <article class="job" id="check">
 <h3>방송 전 점검표</h3>
-<p>체크한 것은 이 브라우저에만 저장돼요.</p>
-<div class="sheet">
-  <label><input type="checkbox"><span>큐보드 왼쪽 아래에 "OBS 연결됨"과 "기기 1대 연결됨"이 나와요.</span></label>
-  <label><input type="checkbox"><span>장면 버튼을 누르면 OBS 장면이 바뀌어요.</span></label>
-  <label><input type="checkbox"><span>긴급 가림을 누르면 화면과 마이크와 웹캠이 막히고, 다시 누르면 돌아와요.</span></label>
-  <label><input type="checkbox"><span>마이크 버튼이 "켜짐"이에요.</span></label>
-  <label><input type="checkbox"><span>짧게 녹화해서 들어 보니 마이크, 게임, 노래, 효과음이 다 들어 있어요.</span></label>
-  <label><input type="checkbox"><span>명장면을 저장할 거면 리플레이가 켜져 있어요.</span></label>
-  <label><input type="checkbox"><span>폰의 누름 소리가 꺼져 있고, 충전기를 꽂았어요.</span></label>
-  <label><input type="checkbox"><span>큐보드의 '기기' 화면에 QR이 열려 있지 않아요.</span></label>
+<p>사진과 같은지 보고 하나씩 체크하세요. 체크한 것은 이 브라우저에만 저장돼요.</p>
+<div class="sheet pics">
+  <label><img src="s-check-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: OBS 연결됨"><span class="row"><input type="checkbox"><span>PC 큐보드 왼쪽 아래의 "OBS 연결됨"에 초록 점이 있어요.</span></span></label>
+  <label><img src="s-check-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 초록 점과 PC 이름"><span class="row"><input type="checkbox"><span>폰 맨 위의 PC 이름에도 초록 점이 있어요.</span></span></label>
+  <label><img src="s-check-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 게임 장면"><span class="row"><input type="checkbox"><span>장면 버튼을 누르면 OBS 장면이 바뀌어요.</span></span></label>
+  <label><img src="s-check-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 긴급 가림"><span class="row"><input type="checkbox"><span>긴급 가림을 누르면 화면, 마이크, 웹캠이 막히고 다시 누르면 돌아와요.</span></span></label>
+  <label><img src="s-check-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 마이크"><span class="row"><input type="checkbox"><span>마이크 버튼이 "켜짐"이에요.</span></span></label>
+  <label><img src="s-check-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 녹화 시작"><span class="row"><input type="checkbox"><span>짧게 녹화해서 들어 보니 마이크, 게임, 노래, 효과음이 다 들어 있어요.</span></span></label>
+  <label><img src="s-check-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 리플레이"><span class="row"><input type="checkbox"><span>명장면을 저장할 거면 리플레이를 켜요. 사진처럼 "꺼짐"이면 한 번 눌러요.</span></span></label>
+  <label><img src="s-check-8.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 누름 소리"><span class="row"><input type="checkbox"><span>폰의 누름 소리가 꺼져 있고, 충전기를 꽂았어요.</span></span></label>
+  <label><img src="s-check-9.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: QR 열기"><span class="row"><input type="checkbox"><span>QR이 닫혀 있어요. <kbd>QR 열기</kbd>라고 나오면 닫힌 거예요.</span></span></label>
   <button type="button">체크 모두 지우기</button>
 </div>
 </article>
 
 <article class="job" id="fix">
 <h3>잘 안될 때</h3>
-<p>화면에 나온 글과 같은 것을 눌러 보세요. PC 큐보드의 <kbd>최근 기록</kbd>에도 무슨 일이 있었는지 적혀 있어요.</p>
-
+<p>화면에 나온 글과 같은 것을 눌러 보세요.</p>
+<div class="g-steps"><figure><a href="s-fix-1.webp"><img src="s-fix-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 최근 기록, 기록"></a><figcaption><span class="g-cap"><span>PC 큐보드의 <kbd>최근 기록</kbd>에도 무슨 일이 있었는지 적혀 있어요.</span></span></figcaption></figure></div>
 <h4>설치</h4>
-<div class="fix">
-<details><summary>설치 파일이 아예 열리지 않아요</summary><div><p>윈도우의 '스마트 앱 컨트롤'이 켜진 PC에는 설치할 수 없어요. '추가 정보'가 없이 막히기만 하면 이것 때문이에요. 스마트 앱 컨트롤은 한 번 끄면 다시 켜기 어려울 수 있으니, 끄기 전에 잘 생각해 주세요.</p></div></details>
-<details><summary>설치는 됐는데 큐보드 창이 안 보여요</summary><div><p>시계 옆 작은 그림을 한 번 눌러 보세요. 안 보이면 시계 옆의 위쪽 화살표를 눌러 숨은 그림을 펼쳐요.</p></div></details>
-</div>
-
+<div class="fix"><details><summary>설치 파일이 아예 열리지 않아요</summary><div><p>윈도우의 '스마트 앱 컨트롤'이 켜진 PC에는 설치할 수 없어요. '추가 정보'가 없이 막히기만 하면 이것 때문이에요. 한 번 끄면 다시 켜기 어려울 수 있으니, 끄기 전에 잘 생각해 주세요.</p></div></details>
+<details><summary>설치는 됐는데 큐보드 창이 안 보여요</summary><div><div class="g-steps"><figure><a href="s-install-7.webp"><img src="s-install-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 화살표"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>시계 옆 화살표를 눌러요.</span></span></figcaption></figure><figure><a href="s-install-8.webp"><img src="s-install-8.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 그림"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>큐보드 그림을 누르면 창이 다시 열려요.</span></span></figcaption></figure></div></div></details></div>
 <h4>OBS</h4>
-<div class="fix">
-<details><summary>"OBS 연결 안 됨"이라고 나와요</summary><div><p>OBS가 켜져 있는지 보고, <a href="#obs">3번</a>의 'WebSocket 서버 사용'이 체크되어 있는지 봐요. 큐보드의 '연동'을 열면 무엇이 문제인지 글로 나와요.</p></div></details>
+<div class="fix"><details><summary>"OBS 연결 안 됨"이라고 나와요</summary><div><p>OBS가 켜져 있는지 보고, 아래를 차례로 봐요.</p><div class="g-steps"><figure><a href="s-obs-1.webp"><img src="s-obs-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 도구, 2번 WebSocket 서버 설정"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>OBS 맨 위의 <kbd>도구</kbd>를 눌러요.</span></span><span class="g-cap"><b class="g-n">2</b><span><kbd>WebSocket 서버 설정</kbd>을 눌러요.</span></span></figcaption></figure><figure><a href="s-obs-2.webp"><img src="s-obs-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 WebSocket 서버 사용"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>여기가 체크되어 있어야 해요.</span></span></figcaption></figure></div></div></details>
 <details><summary>"OBS 설정을 찾지 못했어요"</summary><div><p>이 PC에서 OBS 28 이상을 한 번 켜 주세요. 큐보드와 OBS는 같은 PC, 같은 윈도우 계정에 있어야 해요.</p></div></details>
 <details><summary>"OBS의 WebSocket 비밀번호가 맞지 않아요"</summary><div><p>OBS를 껐다 켜 주세요.</p></div></details>
-<details><summary>"OBS에 없는 장면", "OBS에 없는 소리"</summary><div><p>OBS에서 이름을 바꿨거나 지운 거예요. 큐보드의 버튼판에서 그 버튼을 누르고 오른쪽에서 다시 골라요. 많이 바뀌었으면 '연동'의 <kbd>버튼판 처음부터 다시 만들기</kbd>를 써도 돼요. 꾸민 버튼은 사라지지만 되돌릴 수 있어요.</p></div></details>
-<details><summary>방송이 시작되지 않아요</summary><div><p>OBS에 안내 창이 떠 있는지 봐요. OBS 설정의 스트림 키와 인터넷 연결도 확인해 주세요.</p></div></details>
-</div>
-
+<details><summary>"OBS에 없는 장면", "OBS에 없는 소리"</summary><div><p>OBS에서 이름을 바꿨거나 지운 거예요. 큐보드에서 그 버튼을 누르고 다시 골라요.</p><div class="g-steps"><figure><a href="s-fix-2.webp"><img src="s-fix-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 게임"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>버튼을 누르고, 여기에서 다시 골라요.</span></span></figcaption></figure></div><p>많이 바뀌었으면 <kbd>연동</kbd>의 <kbd>버튼판 처음부터 다시 만들기</kbd>를 써도 돼요. 꾸민 버튼은 사라지지만 되돌릴 수 있어요.</p></div></details>
+<details><summary>방송이 시작되지 않아요</summary><div><p>OBS에 안내 창이 떠 있는지 봐요. OBS 설정의 스트림 키와 인터넷 연결도 확인해 주세요.</p></div></details></div>
 <h4>폰 연결</h4>
-<div class="fix">
-<details><summary>폰이 PC를 못 찾아요</summary><div><ol>
-  <li>PC에서 큐보드가 켜져 있나요? 시계 옆 그림을 봐요.</li>
-  <li>폰이 PC와 같은 공유기에 붙어 있나요? 손님용 와이파이나 이동통신을 쓰고 있으면 안 돼요.</li>
-  <li>PC나 폰에서 VPN을 쓰고 있으면 꺼 보세요.</li>
-  <li>큐보드의 '기기'에 방화벽 안내가 나오면 <kbd>허용하기</kbd>를 누르고, 윈도우가 묻는 창에서 <kbd>예</kbd>를 눌러요.</li>
-  <li>공유기를 바꿨으면 QR을 다시 찍어요.</li>
-</ol></div></details>
-<details><summary>QR은 읽었는데 연결이 안 돼요</summary><div><p>대개 방화벽이나 다른 와이파이 때문이에요. 바로 위 '폰이 PC를 못 찾아요'를 차례로 봐 주세요.</p></div></details>
-<details><summary>QR이 안 찍혀요</summary><div><p>폰의 기본 카메라가 아니라 큐보드 앱의 <kbd>QR 찍기</kbd>로 찍어야 해요. 앱이 QR 기능을 처음 쓸 때는 인터넷이 필요할 수 있어요. 그래도 안 되면 <kbd>숫자로 등록하기</kbd>를 쓰세요.</p></div></details>
+<div class="fix"><details><summary>폰이 PC를 못 찾아요, QR은 읽었는데 연결이 안 돼요</summary><div><div class="g-steps"><figure><a href="s-fix-3.webp"><img src="s-fix-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 그림"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>PC에서 큐보드가 켜져 있는지 시계 옆을 봐요.</span></span></figcaption></figure><figure><a href="s-fix-4.webp"><img src="s-fix-4.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 같은 공유기"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>폰이 PC와 같은 공유기에 붙어 있는지 봐요.</span></span></figcaption></figure><figure><a href="s-fix-5.webp"><img src="s-fix-5.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 허용"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>이 창이 나오면 <kbd>허용</kbd>을 눌러요. 큐보드에 방화벽 안내가 나와도 <kbd>허용하기</kbd>를 눌러요.</span></span></figcaption></figure></div><p>손님용 와이파이나 이동통신을 쓰고 있으면 안 돼요. PC나 폰에서 VPN을 쓰고 있으면 꺼 보세요. 공유기를 바꿨으면 QR을 다시 찍어요.</p></div></details>
+<details><summary>QR이 안 찍혀요</summary><div><p>폰의 기본 카메라가 아니라 큐보드 앱으로 찍어야 해요. 앱이 QR 기능을 처음 쓸 때는 인터넷이 필요할 수 있어요.</p><div class="g-steps"><figure><a href="s-fix-6.webp"><img src="s-fix-6.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 QR 찍기, 2번 숫자로 등록하기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>큐보드 앱의 <kbd>QR 찍기</kbd>로 찍어요.</span></span><span class="g-cap"><b class="g-n">2</b><span>그래도 안 되면 <kbd>숫자로 등록하기</kbd>를 써요.</span></span></figcaption></figure></div></div></details>
 <details><summary>방송 중에 "PC와 연결이 끊겼어요"가 나왔어요</summary><div><p>방송은 그대로 나가고 있어요. 다시 이어지면 저절로 붙으니 잠시 기다려 주세요. 급하면 PC에서 <kbd>PC 버튼판 열기</kbd>를 눌러 마우스로 쓰세요.</p></div></details>
-<details><summary>"가려졌는지 몰라요"가 나왔어요</summary><div><p>긴급 가림을 눌렀는데 PC나 OBS와 이어져 있지 않은 거예요. <b>OBS에서 직접 장면을 바꾸고 마이크를 꺼 주세요.</b></p></div></details>
-<details><summary>앱이나 PC를 업데이트하라고 나와요</summary><div><p>PC와 폰의 큐보드 버전이 서로 달라요. 둘 다 <a href="../">가장 새 버전</a>으로 설치해 주세요.</p></div></details>
-</div>
-
+<details><summary>"가려졌는지 몰라요"가 나왔어요</summary><div><p>긴급 가림을 눌렀는데 PC나 OBS와 이어져 있지 않은 거예요. OBS에서 직접 장면을 바꾸고 마이크를 꺼 주세요.</p></div></details>
+<details><summary>앱이나 PC를 업데이트하라고 나와요</summary><div><p>PC와 폰의 큐보드 버전이 서로 달라요. 둘 다 <a href="../">가장 새 버전</a>으로 설치해 주세요.</p></div></details></div>
 <h4>버튼과 소리</h4>
-<div class="fix">
-<details><summary>노래 버튼에 "노래 없음"이라고 나와요</summary><div><p>노래를 한 번 튼 뒤 다시 눌러 주세요. 그래도 안 되면 버튼의 '끄는 방법'을 <kbd>소리만 끄기</kbd>로 바꿔 보세요.</p></div></details>
-<details><summary>효과음이 방송에 안 나가요</summary><div><p>OBS '오디오 믹서'에서 '데스크탑 오디오'가 켜져 있는지 봐요. 큐보드의 '설정'에서 '효과음이 나갈 곳'이 '윈도우 기본 장치'인지도 봐요.</p></div></details>
-<details><summary>"소리 파일 없음"이라고 나와요</summary><div><p>버튼을 누르고 <kbd>소리 파일 고르기</kbd>로 파일을 다시 골라 주세요.</p></div></details>
-<details><summary>게임에서 단축키 버튼이 안 먹혀요</summary><div><p>큐보드의 '설정'에서 <kbd>관리자 권한으로 다시 켜기</kbd>를 눌러 주세요. 게임 보안 프로그램이 막는 경우도 있어요.</p></div></details>
+<div class="fix"><details><summary>노래 버튼에 "노래 없음"이라고 나와요</summary><div><p>노래를 한 번 튼 뒤 다시 눌러 주세요. 그래도 안 되면 '끄는 방법'을 바꿔 보세요.</p><div class="g-steps"><figure><a href="s-fix-7.webp"><img src="s-fix-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 노래 멈추기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>소리만 끄기</kbd>로 바꿔요.</span></span></figcaption></figure></div></div></details>
+<details><summary>효과음이 방송에 안 나가요</summary><div><p>OBS '오디오 믹서'에서 '데스크탑 오디오'가 켜져 있는지 봐요.</p><div class="g-steps"><figure><a href="s-fix-8.webp"><img src="s-fix-8.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 윈도우 기본 장치"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>큐보드의 <kbd>설정</kbd>에서 '윈도우 기본 장치'인지 봐요.</span></span></figcaption></figure></div></div></details>
+<details><summary>"소리 파일 없음"이라고 나와요</summary><div><div class="g-steps"><figure><a href="s-fix-9.webp"><img src="s-fix-9.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 소리 파일 고르기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>버튼을 누르고 <kbd>소리 파일 고르기</kbd>로 다시 골라요.</span></span></figcaption></figure></div></div></details>
+<details><summary>게임에서 단축키 버튼이 안 먹혀요</summary><div><div class="g-steps"><figure><a href="s-keys-7.webp"><img src="s-keys-7.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 관리자 권한으로 다시 켜기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>설정</kbd>에서 <kbd>관리자 권한으로 다시 켜기</kbd>를 눌러요.</span></span></figcaption></figure></div><p>게임 보안 프로그램이 막는 경우도 있어요.</p></div></details>
 <details><summary>명장면이 저장되지 않아요</summary><div><p>리플레이 버튼이 켜져 있어야 해요. 켜지지 않으면 <a href="#replay">명장면 저장</a>의 OBS 설정을 다시 봐 주세요.</p></div></details>
-<details><summary>말하지 않았는데 "마이크가 꺼져 있어요"라고 나와요</summary><div><p>키보드나 스피커 소리가 마이크에 크게 들어가면 말로 들을 수 있어요. 자주 그러면 PC 큐보드의 '설정'에서 <kbd>마이크를 꺼 둔 채 말할 때</kbd>의 체크를 풀어 주세요.</p></div></details>
-<details><summary>물결이 느려요</summary><div><p>폰의 설정에서 '물유리의 물결'을 끄거나, 가장 빠른 '글자' 디자인으로 바꿔 보세요.</p></div></details>
-</div>
-
+<details><summary>말하지 않았는데 "마이크가 꺼져 있어요"라고 나와요</summary><div><div class="g-steps"><figure><a href="s-fix-10.webp"><img src="s-fix-10.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 마이크를 꺼 둔 채 말할 때"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>설정</kbd>에서 이 체크를 풀어요.</span></span></figcaption></figure></div></div></details>
+<details><summary>물결이 느려요</summary><div><div class="g-steps"><figure><a href="s-fix-11.webp"><img src="s-fix-11.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 물유리의 물결"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>폰의 설정에서 <kbd>물유리의 물결</kbd>을 꺼요.</span></span></figcaption></figure></div><p>가장 빠른 '글자' 디자인으로 바꿔도 돼요.</p></div></details></div>
 <h4>얼굴 보정</h4>
 <p>더 많은 경우는 <a href="cam/#fix">큐보드 캠 사용법</a>에 있어요.</p>
-<div class="fix">
-<details><summary>큐보드 캠을 켰는데 얼굴이 안 나와요</summary><div><ol>
-  <li>큐보드 캠 화면의 맨 위에 나온 글을 봐요. 무엇이 문제인지 적혀 있어요.</li>
-  <li>YY캠, 화상 회의, 카메라 앱처럼 같은 웹캠을 쓰는 프로그램을 꺼요. OBS에 같은 웹캠이 다른 이름으로 또 있으면 그것도 꺼요.</li>
-  <li>'카메라'에서 내 웹캠을 직접 골라요.</li>
-  <li>PC 큐보드가 1.7.0이면 1.7.1로 올려요. 1.7.0은 큐보드 화면을 OBS에 많이 넣으면 얼굴이 안 나왔어요.</li>
-  <li>윈도우 '설정'의 '개인 정보 및 보안', '카메라'에서 데스크톱 앱이 카메라를 쓸 수 있는지 봐요.</li>
-</ol></div></details>
-<details><summary>입 모양이 목소리보다 늦어요</summary><div><p><kbd>버튼판</kbd>에서 '소리 싱크 맞추기' 버튼을 넣어 마이크를 조금 늦춰 주세요.</p></div></details>
-<details><summary>게임이 느려졌어요</summary><div><p>큐보드 캠의 '크기'를 낮추거나 <kbd>보정 켜기</kbd>를 꺼 보세요. 그래도 느리면 <kbd>원래 카메라로 돌려놓기</kbd>를 눌러 주세요.</p></div></details>
-</div>
-
+<div class="fix"><details><summary>큐보드 캠을 켰는데 얼굴이 안 나와요</summary><div><div class="g-steps"><figure><a href="s-fix-12.webp"><img src="s-fix-12.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 잘 나오고 있어요. (1280×720)"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>큐보드 캠 화면의 맨 위에 나온 글을 봐요.</span></span></figcaption></figure><figure><a href="s-fix-13.webp"><img src="s-fix-13.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 처음 찾은 카메라"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>'카메라'에서 내 웹캠을 직접 골라요.</span></span></figcaption></figure></div><p>YY캠, 화상 회의처럼 같은 웹캠을 쓰는 프로그램을 꺼요. PC 큐보드가 1.7.0이면 1.7.1로 올려요. 윈도우 '설정'의 '개인 정보 및 보안', '카메라'도 봐요.</p></div></details>
+<details><summary>입 모양이 목소리보다 늦어요</summary><div><div class="g-steps"><figure><a href="s-fix-14.webp"><img src="s-fix-14.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 10ms 늦게"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>소리 싱크 맞추기</kbd> 버튼을 넣어 마이크를 조금 늦춰요.</span></span></figcaption></figure></div></div></details>
+<details><summary>게임이 느려졌어요</summary><div><div class="g-steps"><figure><a href="s-fix-15.webp"><img src="s-fix-15.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 720p (권장), 2번 원래 카메라로 돌려놓기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>큐보드 캠의 '크기'를 낮춰요.</span></span><span class="g-cap"><b class="g-n">2</b><span>그래도 느리면 원래 카메라로 돌려놓아요.</span></span></figcaption></figure></div></div></details></div>
 <h4>치지직</h4>
-<div class="fix">
-<details><summary>"로그인 필요"라고 나와요</summary><div><p>큐보드의 '연동'에서 <kbd>치지직에 로그인</kbd>을 다시 눌러 주세요.</p></div></details>
-<details><summary>로그인 창에서 오류가 나요</summary><div><p>개발자 센터의 '로그인 리디렉션 URL'이 큐보드에 나온 주소와 글자까지 똑같은지 봐요. 권한 일곱 가지를 다 골랐는지도 봐 주세요.</p></div></details>
-</div>
-<p>그래도 안 되면 TOOL-BOX 디스코드의 '버그-제보'에 폰이나 PC에 나온 글을 그대로 적어 주세요. 비밀번호나 Client Secret, 스트림 키가 사진에 나오지 않았는지 먼저 확인해 주세요.</p>
+<div class="fix"><details><summary>"로그인 필요"라고 나와요</summary><div><div class="g-steps"><figure><a href="s-fix-16.webp"><img src="s-fix-16.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 치지직에 로그인"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>연동</kbd>에서 다시 로그인해요.</span></span></figcaption></figure></div></div></details>
+<details><summary>로그인 창에서 오류가 나요</summary><div><div class="g-steps"><figure><a href="s-fix-17.webp"><img src="s-fix-17.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 http://localhost:47813/chzzk"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>개발자 센터의 '로그인 리디렉션 URL'이 이 주소와 똑같은지 봐요.</span></span></figcaption></figure></div><p>권한 열한 가지를 다 골랐는지도 봐 주세요.</p></div></details></div>
+<p>그래도 안 되면 TOOL-BOX 디스코드의 '버그-제보'에 화면에 나온 글을 그대로 적어 주세요. 비밀번호나 Client Secret, 스트림 키가 사진에 나오지 않았는지 먼저 확인해 주세요.</p>
 </article>
 
 <article class="job" id="move">
 <h3>백업과 PC 옮기기</h3>
-<dl>
-  <div><dt>예전 버튼판으로 돌아가기</dt><dd>고치기 전 버튼판을 10개까지 저절로 남겨 둬요. 큐보드의 <kbd>설정</kbd>에서 날짜를 보고 골라요.</dd></div>
-  <div><dt>파일로 백업하기</dt><dd><kbd>설정</kbd>의 <kbd>파일로 내보내기</kbd>를 누르면 버튼과 그림, 효과음이 파일 하나에 담겨요.</dd></div>
-  <div><dt>다른 PC로 옮기기</dt><dd>새 PC에 큐보드를 설치하고 <kbd>파일에서 가져오기</kbd>로 그 파일을 골라요. OBS의 장면과 소리는 이름이 같아야 이어져요. 폰은 새 PC에 다시 등록하고, 치지직도 다시 로그인해야 해요.</dd></div>
-</dl>
-<div class="box"><p>파일에는 버튼에 적어 둔 글과 열 주소도 들어가요. 다른 사람에게 주기 전에 확인하고, 받은 파일은 아는 사람이 준 것만 가져오세요.</p></div>
+<div class="g-steps"><figure><a href="s-move-1.webp"><img src="s-move-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 파일로 내보내기"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span><kbd>설정</kbd>의 <kbd>파일로 내보내기</kbd>를 누르면 파일 하나에 담겨요.</span></span></figcaption></figure><figure><a href="s-move-2.webp"><img src="s-move-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 파일에서 가져오기"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>새 PC에서는 <kbd>파일에서 가져오기</kbd>로 그 파일을 골라요.</span></span></figcaption></figure><figure><a href="s-move-3.webp"><img src="s-move-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 예전 버튼판으로 돌아가기"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>예전 버튼판은 여기에서 날짜를 보고 골라요. 10개까지 남아요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>OBS의 장면과 소리는 이름이 같아야 이어져요. 폰은 새 PC에 다시 등록하고, 치지직도 다시 로그인해야 해요.</p><p>파일에는 버튼에 적어 둔 글과 열 주소도 들어가요. 다른 사람에게 주기 전에 확인하고, 받은 파일은 아는 사람이 준 것만 가져오세요.</p></div></details>
 </article>
 
 <article class="job" id="update">
 <h3>업데이트와 지우기</h3>
-<dl>
-  <div><dt>새 버전 알림</dt><dd>1.2.0부터는 새 버전이 나오면 PC 큐보드의 왼쪽 아래에 <kbd>새 버전 받기</kbd> 단추가 생겨요. 누르면 받는 곳이 열려요. 스스로 받거나 깔지는 않아요. 폰의 앱이 오래됐으면 <kbd>기기</kbd> 화면에 "새 앱 있음"이라고 나와요.</dd></div>
-  <div><dt>PC 업데이트</dt><dd>새 설치 파일을 받아 그대로 열면 돼요. 지금 것을 지우지 않아도 되고, 버튼판과 등록한 기기는 그대로 이어져요.</dd></div>
-  <div><dt>폰 업데이트</dt><dd>새 앱 파일을 받아 설치하면 그 위에 덮어써요. 다시 등록하지 않아도 돼요.</dd></div>
-  <div><dt>지우기</dt><dd>윈도우 <kbd>설정</kbd>, <kbd>앱</kbd>, <kbd>설치된 앱</kbd>에서 큐보드를 지워요. 버튼판은 남아 있어서 다시 설치하면 이어서 쓸 수 있어요. 버튼판까지 지우려면 <code>%APPDATA%\CueBoard</code> 폴더를 지워요.</dd></div>
-  <div><dt>잃어버린 폰 막기</dt><dd>큐보드의 <kbd>기기</kbd>에서 그 폰의 <kbd>등록 지우기</kbd>를 누르면 더는 버튼을 누를 수 없어요.</dd></div>
-</dl>
+<p>새 파일을 받아 그대로 열면 돼요. 버튼판과 등록한 폰은 그대로 남아요.</p>
+<div class="g-steps"><figure><a href="s-update-1.webp"><img src="s-update-1.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 1번 지금 확인"></a><figcaption><span class="g-cap"><b class="g-n">1</b><span>새 버전이 나왔는지 <kbd>설정</kbd>의 맨 아래에서 봐요.</span></span></figcaption></figure><figure><a href="s-update-2.webp"><img src="s-update-2.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 2번 파일"></a><figcaption><span class="g-cap"><b class="g-n">2</b><span>새 파일을 받아 두 번 눌러요. 지금 것을 지우지 않아도 돼요.</span></span></figcaption></figure><figure><a href="s-app-3.webp"><img src="s-app-3.webp" width="960" height="720" loading="lazy" alt="빨간 테두리로 표시한 곳: 3번 설치"></a><figcaption><span class="g-cap"><b class="g-n">3</b><span>폰도 새 앱 파일을 받아 <kbd>설치</kbd>를 눌러요.</span></span></figcaption></figure></div>
+<details class="g-more"><summary>더 알아보기</summary><div><p>새 버전이 나오면 PC 큐보드의 왼쪽 아래에 <kbd>새 버전 받기</kbd> 단추가 생겨요. 스스로 받거나 깔지는 않아요. 폰의 앱이 오래됐으면 <kbd>기기</kbd> 화면에 "새 앱 있음"이라고 나와요.</p><p><b>지우기.</b> 윈도우 <kbd>설정</kbd>, <kbd>앱</kbd>, <kbd>설치된 앱</kbd>에서 큐보드를 지워요. 버튼판까지 지우려면 <code>%APPDATA%\CueBoard</code> 폴더를 지워요.</p><p><b>잃어버린 폰 막기.</b> 큐보드의 <kbd>기기</kbd>에서 그 폰의 <kbd>등록 지우기</kbd>를 누르면 더는 버튼을 누를 수 없어요.</p></div></details>
 </article>
 </section>
 </main>
