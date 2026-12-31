@@ -18,10 +18,60 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sunflower:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/home.css?v=2">
 <link rel="stylesheet" href="../assets/page.css?v=2">
+<style>
+/* PC의 QR을 폰 카메라로 찍고 들어왔을 때만 화면 전체를 덮는 안내. 하늘빛은 page.css의 한낮(data-hour="2")을 쓴다 */
+.pair { width: 100%; max-width: none; height: 100%; max-height: none; border: 0; padding: max(18px, env(safe-area-inset-top)) var(--edge) max(24px, env(safe-area-inset-bottom)); color: #0d2036; background: linear-gradient(#fff, var(--tint) 40%, var(--hor)); overflow: auto; }
+.pair::backdrop { background: #dff1fc; }
+.pair[open] { display: grid; align-content: start; justify-items: center; gap: 0; }
+.pair > * { width: min(100%, 430px); }
+.pair .shut { justify-self: end; width: auto; min-height: 48px; padding: 0 16px; border-radius: 99px; font-weight: 600; }
+.pair h2 { outline: none; margin: clamp(10px, 5svh, 60px) 0 22px; font-size: clamp(2.1rem, 9.4vw, 2.9rem); line-height: 1.15; }
+.pair .get, .pair .have { display: grid; place-content: center; min-height: 76px; padding: 12px 24px; text-align: center; font-size: 1.4rem; font-weight: 700; }
+.pair .get span { font-size: .95rem; }
+.pair .have { min-height: 60px; margin-top: 26px; border-radius: 99px; background: #fff; text-decoration: none; font-size: 1.2rem; }
+.pair p { margin: 14px 0 0; font-size: 1.1rem; }
+.pair .no { padding: 14px 18px; border-radius: 18px; background: #fff1dc; color: #5a3a08; font-weight: 600; }
+.pair [hidden] { display: none; }
+html:has(.pair[open]) { overflow: hidden; }
+</style>
 <!-- 물을 그릴 수 있는 기기에서만 움직이는 화면을 쓴다 -->
 <script>if (window.WebGL2RenderingContext) document.documentElement.classList.add('gl');</script>
 </head>
 <body class="page">
+<!-- PC의 QR은 이 페이지 주소 뒤에 #CUE1~…가 붙은 것이다. 그 글자는 서버로 가지 않고, 이 폰 안에서 앱에 건네주는 데만 쓴다 -->
+<dialog class="pair" data-hour="2" aria-labelledby="pair-name">
+  <button type="button" class="shut">닫기</button>
+  <h2 id="pair-name" tabindex="-1" autofocus>큐보드 앱을<br>깔아 주세요</h2>
+  <div class="android">
+    <a class="get" data-repo="Zaloking/cueboard" data-tag="v" data-file=".apk" href="https://github.com/Zaloking/cueboard/releases/download/v1.8.0/CueBoard-1.8.0.apk">앱 받기<span>1.8.0, 약 5MB</span></a>
+    <p>받은 뒤에 막는 창이 나오면 '설정'을 누르고 '허용'을 켜 주세요.</p>
+    <p>다 깔고 앱을 열면 PC를 저절로 찾아요.</p>
+    <a class="have" href="#">이미 깔았어요</a>
+    <p class="no" role="status" hidden>앱이 없거나 옛 버전이에요. 위의 '앱 받기'로 새로 깔아 주세요.</p>
+  </div>
+  <div class="apple" hidden>
+    <p>큐보드 앱은 안드로이드 폰과 태블릿에서만 돼요. 아이폰과 아이패드용 앱은 없어요.</p>
+    <p>안드로이드 기기가 없으면 PC의 큐보드에서 '이&nbsp;PC에&nbsp;띄우기'를 눌러 마우스로 눌러 주세요.</p>
+  </div>
+</dialog>
+<script>
+(() => {
+  const box = document.querySelector(".pair"), find = (s) => box.querySelector(s), home = location.origin + location.pathname;
+  const open = () => {
+    let code = ""; try { code = decodeURIComponent(location.hash.slice(1)); } catch { /* 큐보드 QR이 아니다 */ }
+    if (!/^CUE1~\d{1,3}(\.\d{1,3}){3}(,\d{1,3}(\.\d{1,3}){3}){0,7}~\d{1,5}~[\w-]{43}~[\w-]{22}$/.test(code) || !box.showModal) return;
+    // 아이패드는 자기를 맥이라고 말하지만, 맥에는 터치 화면이 없다
+    const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    find(".android").hidden = apple; find(".apple").hidden = !apple; if (apple) find("h2").innerHTML = "이 기기에서는<br>쓸 수 없어요";
+    // 앱이 없거나 이 링크를 모르는 1.7까지의 앱이면 크롬이 browser_fallback_url로 돌아온다. 그때 까닭을 보여 준다
+    find(".have").href = `intent://pair?q=${encodeURIComponent(code)}#Intent;scheme=cueboard;package=kr.jayland.cueboard;S.browser_fallback_url=${encodeURIComponent(home + "?no-app#" + code)};end`;
+    find(".no").hidden = location.search !== "?no-app"; if (!box.open) box.showModal();
+  };
+  box.addEventListener("close", () => history.replaceState(null, "", home)); // 새로 고쳐도 원래 페이지가 나오게 한다
+  find(".shut").addEventListener("click", () => box.close());
+  addEventListener("hashchange", open); open();
+})();
+</script>
 <main>
 <div class="film"><div class="stage">
   <canvas aria-hidden="true"></canvas>
@@ -34,8 +84,8 @@
       <div class="panel">
         <p class="tell">안드로이드 태블릿이나 폰을 방송 버튼판으로 써요. OBS 장면과 소리, 노래, 효과음, 치지직까지 버튼 하나로 움직이고, 안드로이드 기기가 없으면 PC 창에서 눌러요.</p>
         <div class="gets">
-          <a class="get" data-repo="Zaloking/cueboard" data-tag="v" data-file=".msi" href="https://github.com/Zaloking/cueboard/releases/download/v1.7.1/CueBoard-1.7.1-x64.msi">윈도우용 받기<span>1.7.1, 약 84MB</span></a>
-          <a class="get" data-repo="Zaloking/cueboard" data-tag="v" data-file=".apk" href="https://github.com/Zaloking/cueboard/releases/download/v1.7.1/CueBoard-1.7.1.apk">안드로이드용 받기<span>1.7.1, 약 5MB</span></a>
+          <a class="get" data-repo="Zaloking/cueboard" data-tag="v" data-file=".msi" href="https://github.com/Zaloking/cueboard/releases/download/v1.8.0/CueBoard-1.8.0-x64.msi">윈도우용 받기<span>1.8.0, 약 90MB</span></a>
+          <a class="get" data-repo="Zaloking/cueboard" data-tag="v" data-file=".apk" href="https://github.com/Zaloking/cueboard/releases/download/v1.8.0/CueBoard-1.8.0.apk">안드로이드용 받기<span>1.8.0, 약 5MB</span></a>
         </div>
         <p class="more"><a href="guide/">세팅 가이드 보기</a>&emsp;<a href="#can">할 수 있는 일 보기</a></p>
       </div>
@@ -49,7 +99,8 @@
         <button type="button" aria-pressed="false" data-img="../images/cueboard-view.jpg" data-alt="장면 셋이 크게 보이는 멀티뷰 디자인 버튼판" data-text="장면을 큰 화면으로 나란히 보면서 골라요.">멀티뷰</button>
         <button type="button" aria-pressed="false" data-img="../images/cueboard-sticker.jpg" data-alt="표정 있는 스티커 모양 버튼판" data-text="켜지면 웃고, 꺼지면 잠들어요.">스티커</button>
         <button type="button" aria-pressed="false" data-img="../images/cueboard-type.jpg" data-alt="큰 글자로 채운 버튼판" data-text="글자가 버튼을 꽉 채워서 멀리서도 읽혀요.">글자</button>
-        <button type="button" aria-pressed="false" data-img="../images/cueboard-edit.jpg" data-alt="왼쪽에 동작 목록, 가운데 버튼판, 오른쪽에 버튼 설정이 있는 PC 화면" data-text="PC에서 버튼을 끌어다 놓고, 이름과 색과 동작을 정해요.">꾸미기</button>
+        <button type="button" aria-pressed="false" data-img="../images/cueboard-edit.jpg" data-alt="가운데에 버튼판, 오른쪽에 고른 버튼의 이름과 하는 일을 바꾸는 단추가 있는 PC 화면" data-text="PC에서 버튼을 누르고 이름과 그림, 하는 일을 바꿔요.">버튼 바꾸기</button>
+        <button type="button" aria-pressed="false" data-img="../images/cueboard-deco.jpg" data-alt="대기 화면, 후원 목표, 룰렛 같은 것이 그림과 스위치로 놓인 PC 화면" data-text="쓸 것의 스위치만 켜면 OBS에 들어가고 버튼도 생겨요.">방송 꾸미기</button>
       </div>
     </div>
   </section>
@@ -62,7 +113,7 @@
   <div class="can">
     <div><h3>긴급 가림</h3><p>보이면 안 되는 것이 떴을 때 한 번 누르면 화면과 마이크, PC 소리를 한꺼번에 막아요. 다시 누르면 막기 전으로 돌아가요.</p></div>
     <div><h3>OBS 다루기</h3><p>장면을 바꾸고, 카메라와 소리와 필터를 켜고 꺼요. 방송, 녹화, 명장면 저장도 버튼으로 해요. OBS에서 직접 바꿔도 버튼의 불빛이 따라와요.</p></div>
-    <div><h3>방송 화면</h3><p>대기 화면, 쉬는 시간, 종료 화면을 버튼 하나로 바꿔요. 디자인은 스무 가지예요. 남은 시간과 후원 목표, 노래 제목도 보여 줘요.</p></div>
+    <div><h3>대기 화면</h3><p>방송 전, 쉬는 시간, 방송 끝에 나오는 화면을 버튼 하나로 바꿔요. 디자인은 스무 가지예요. 남은 시간과 후원 목표, 노래 제목도 보여 줘요.</p></div>
     <div><h3>룰렛과 핀볼</h3><p>벌칙이나 노래를 버튼 하나로 뽑아요. 룰렛을 돌리거나 핀볼을 떨어뜨리고, 항목마다 확률을 정해요.</p></div>
     <div><h3>얼굴 보정</h3><p>웹캠의 얼굴을 매끈하고 화사하게 다듬어 OBS로 보내요. 세기는 폰에서 바꾸고, 영상은 PC 밖으로 나가지 않아요.</p></div>
     <div><h3>점수판과 리액션</h3><p>대결 점수, 밀린 리액션, 후원 리액션표, 큰손 네임택을 게임 화면 위에 얹어요. 카메라에는 테두리를 둘러요.</p></div>
@@ -82,8 +133,8 @@
   <dl class="know">
     <div><dt>윈도우 PC</dt><dd>64비트 Windows 10(1809) 이상이 필요해요. 관리자 권한 없이 내 계정에 설치돼요. 방송 기능에는 OBS 28 이상이 필요해요.</dd></div>
     <div><dt>안드로이드 기기</dt><dd>안드로이드 8 이상 태블릿과 폰에서 쓸 수 있어요. 아이폰과 아이패드용 앱은 없어요.</dd></div>
-    <div><dt>연결</dt><dd>PC와 같은 와이파이에 있으면 돼요. 와이파이를 쓸 수 없을 때는 USB 케이블을 꽂고 폰의 USB 테더링을 켜는 길도 있어요(시험 중). PC에 나온 QR을 찍어 등록한 기기만 버튼을 누를 수 있어요. 처음 켤 때 윈도우 방화벽이 물으면 허용해 주세요.</dd></div>
-    <div><dt>치지직 연동</dt><dd>아직 실제 방송에서 확인하고 있는 기능이에요. 치지직 개발자 센터에서 내 열쇠를 만들어 넣어야 해요. 만드는 순서는 프로그램 안과 <a href="guide/#chzzk">세팅 가이드</a>에 적혀 있어요. 치지직과 네이버가 만든 프로그램은 아니에요.</dd></div>
+    <div><dt>연결</dt><dd>PC와 같은 와이파이에 있으면 돼요. 와이파이를 쓸 수 없을 때는 USB 케이블을 꽂고 폰의 USB 테더링을 켜는 길도 있어요(시험 중). PC에서 '같아요'를 눌러 준 기기만 버튼을 누를 수 있어요. 처음 켤 때 윈도우 방화벽이 물으면 허용해 주세요.</dd></div>
+    <div><dt>치지직</dt><dd>아직 실제 방송에서 확인하고 있는 기능이에요. 치지직 개발자 센터에서 내 열쇠를 만들어 넣어야 해요. 만드는 순서는 프로그램 안과 <a href="guide/#chzzk">세팅 가이드</a>에 적혀 있어요. 치지직과 네이버가 만든 프로그램은 아니에요.</dd></div>
     <div><dt>"Windows의 PC 보호" 창</dt><dd>유료 인증서 서명이 없어서 처음에 한 번 물어볼 수 있어요. [추가 정보]를 누른 다음 [실행]을 누르세요. "스마트 앱 컨트롤"이 켜진 PC에는 설치할 수 없어요. 안드로이드에서도 "출처를 알 수 없는 앱"을 한 번 허용해야 해요.</dd></div>
   </dl>
 </section>
