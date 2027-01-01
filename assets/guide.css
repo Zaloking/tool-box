@@ -79,3 +79,6 @@ figcaption { margin-top: .75em; font-size: clamp(.95rem, .92rem + .1vw, 1.05rem)
 .fix .g-steps { max-width: 46em; margin-top: .9em; } .fix details > div > .g-steps + p { margin-top: 1.2em; }
 .sheet.pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 26px 22px; max-width: none; } .sheet.pics label { display: block; padding: 0; } .sheet.pics img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); } .sheet.pics .row { display: grid; grid-template-columns: auto 1fr; gap: .8em; margin-top: .8em; } .sheet.pics label:has(:checked) img { opacity: .5; } .sheet.pics button { grid-column: 1 / -1; justify-self: start; margin: 0; }
 @media (max-width: 700px) { .g-side { grid-template-columns: minmax(0, 1fr); } .g-side figure { max-width: 300px; margin-inline: auto; } }
+/* 글자가 작은 넓은 화면은 두 칸을 다 쓴다 */
+.g-steps .g-row { grid-column: 1 / -1; }
+.g-more .g-steps:has(.g-row) { max-width: none; }
